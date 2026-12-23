@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2026.12-v1",
+  "stores": [
+    {
+      "storeId": "TAS",
+      "displayName": "台北城市店-小巨蛋",
+      "shortLabel": "TAS",
+      "status": "active",
+      "surveyProfile": "default_v1"
+    },
+    {
+      "storeId": "PUOP",
+      "displayName": "Pick-up & Order Point",
+      "shortLabel": "PUOP",
+      "status": "active",
+      "surveyProfile": "default_v1"
+    },
+    {
+      "storeId": "CYC",
+      "displayName": "嘉義店",
+      "shortLabel": "CYC",
+      "status": "active",
+      "surveyProfile": "default_v1"
+    },
+    {
+      "storeId": "Tainan",
+      "displayName": "台南店",
+      "shortLabel": "南紡",
+      "status": "active",
+      "surveyProfile": "default_v1"
+    }
+  ],
+  "interviewModes": [
+    "面對面",
+    "視訊 TEAMS"
+  ],
+  "ageRanges": [
+    "Below 24",
+    "25-34",
+    "35-44",
+    "45-54",
+    "55-64",
+    "Above 65"
+  ],
+  "sources": [
+    "1111",
+    "104/打工探吉",
+    "50+",
+    "SO主辦實習或參訪或招募會",
+    "Store自行參加校園或外部招募會或店內招募會",
+    "內部員工轉調",
+    "回任員工",
+    "店內招募看板",
+    "員工介紹"
+  ]
+}
