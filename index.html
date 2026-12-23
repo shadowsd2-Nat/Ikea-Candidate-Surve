@@ -6,8 +6,6 @@
     <title>IKEA Taiwan 求職者體驗問卷調查 | Candidate Experience Survey</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- QRCode.js for instant printable QR Codes in HR Admin -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <!-- Google Fonts: Inter & Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,17 +61,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- HR Preview Mode Floating Pill (Only visible when HR clicks "預覽頁面" inside HR Admin) -->
-    <div id="hr-preview-banner" class="hidden bg-gray-900 text-white px-4 py-2 text-xs flex items-center justify-between gap-2 z-50 border-b border-gray-700">
-        <div class="flex items-center gap-2">
-            <span class="bg-ikea-yellow text-ikea-text font-black px-2 py-0.5 rounded">HR 預覽模式</span>
-            <span>目前模擬網址參數：<code id="preview-url-param" class="text-ikea-yellow font-mono">?store=TCS</code></span>
-        </div>
-        <button type="button" id="btn-exit-preview" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1 rounded-full transition cursor-pointer">
-            退出預覽 / 返回管理後台
-        </button>
-    </div>
-
     <!-- Pure Candidate Top Header (Zero HR buttons) -->
     <header class="bg-ikea-blue text-white sticky top-0 z-40 shadow-md">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
@@ -85,7 +72,8 @@
                     <h1 id="header-main-title" class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">
                         IKEA Taiwan 求職者體驗問卷調查
                     </h1>
-                    <p id="header-sub-title" class="text-xs text-blue-100">                    
+                    <p id="header-sub-title" class="text-xs text-blue-100">
+                        Candidate Experience Survey · 完全匿名回饋
                     </p>
                 </div>
             </div>
@@ -109,20 +97,17 @@
     <!-- Main Content Area -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <!-- VIEW A: ROOT ENTRY STORE SELECTOR (Only shown when URL has NO ?store=CODE parameter) -->
+        <!-- VIEW A: MISSING / INVALID STORE LINK NOTICE (NO store picker for candidates) -->
         <section id="root-store-landing" class="hidden space-y-6 animate-section">
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 relative overflow-hidden">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 relative overflow-hidden text-center">
                 <div class="absolute top-0 left-0 w-2 h-full bg-ikea-yellow"></div>
-                <span class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                <span class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3 py-1 rounded-full mb-3">
                     Hej! 歡迎參與 IKEA Taiwan 招募體驗回饋
                 </span>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-ikea-text">請選擇你本次面談的工作地點 / 分店</h2>
-                <p class="text-sm text-ikea-subtext mt-2 leading-relaxed">
-                    此頁僅供管理員／測試切換；正式發放請直接使用各店專屬網址（例如 <code class="font-mono">?store=tcs</code> 或 <code class="font-mono">#/store/tas</code>），進入後會直接鎖定該店且無下拉選單。
+                <h2 class="text-xl sm:text-2xl font-extrabold text-ikea-text">請使用面試據點專屬連結或 QR Code 開啟問卷</h2>
+                <p class="text-sm text-ikea-subtext mt-2 max-w-lg mx-auto leading-relaxed">
+                    本問卷採「一店一頁」專屬網址設計，不提供求職者自行選擇分店。請向面試接待人員索取您本次面談據點的專屬連結。
                 </p>
-
-                <div id="landing-region-tabs" class="flex flex-wrap gap-2 mt-5 mb-4"></div>
-                <div id="landing-stores-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
         </section>
 
@@ -152,6 +137,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                     </svg>
                     <p id="ui-privacy-notice" class="text-xs sm:text-sm text-emerald-900 font-medium leading-relaxed">
+                        本問卷採完全匿名填寫，不會收集您的姓名、電話、Email 或身分證字號，填寫結果僅供招募體驗優化分析，絕不影響您的面試與錄取評估。
                     </p>
                 </div>
             </div>
@@ -322,257 +308,11 @@
         </div>
     </main>
 
-    <!-- Minimalist Footer with Discreet HR Admin Link -->
     <footer class="border-t border-gray-200 bg-white mt-auto">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
-            <div>© Inter IKEA Systems B.V. · IKEA Taiwan People & Culture</div>
-            <div>
-                <button type="button" id="btn-open-hr-admin" class="text-gray-400 hover:text-gray-700 underline underline-offset-2 transition cursor-pointer">
-                    HR 後台數據檢視
-                </button>
-            </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 text-xs text-gray-400 text-center">
+            © Inter IKEA Systems B.V. · IKEA Taiwan People &amp; Culture
         </div>
     </footer>
-
-    <!-- =========================================================================
-         HR ADMIN MODAL (3 TABS: DATA & CLOUD SYNC, STORE LINKS & QR, TEXT & QUESTION EDITOR)
-         ========================================================================= -->
-    <div id="hr-admin-modal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-5xl w-full h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-section">
-            <div class="bg-ikea-blue text-white px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <span class="bg-ikea-yellow text-ikea-text font-black text-xs px-2.5 py-1 rounded-md">HR ADMIN</span>
-                    <div>
-                        <h3 class="font-extrabold text-base sm:text-lg leading-tight">HR 後台數據檢視與問卷設定</h3>
-                        <p class="text-xs text-blue-100">雲端/離線佇列回覆 · CSV/JSON 匯出 · 各店 QR Code · 視覺化題庫編輯</p>
-                    </div>
-                </div>
-                <button type="button" id="btn-close-hr-admin" class="text-white/80 hover:text-white text-2xl font-bold leading-none px-2 cursor-pointer">&times;</button>
-            </div>
-
-            <!-- Admin Tabs Bar -->
-            <div class="bg-gray-100 px-4 sm:px-6 pt-3 border-b border-gray-200 flex flex-wrap gap-2 shrink-0">
-                <button type="button" data-admin-tab="data" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-ikea-blue border-t border-x border-gray-200 -mb-px cursor-pointer">
-                    📊 1. 回覆數據與雲端同步
-                </button>
-                <button type="button" data-admin-tab="links" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 cursor-pointer">
-                    🔗 2. 各店專屬網址與 QR Code
-                </button>
-                <button type="button" data-admin-tab="editor" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 cursor-pointer">
-                    ✏️ 3. 文字與題目編輯器
-                </button>
-            </div>
-
-            <!-- Admin Tab Contents -->
-            <div class="p-5 sm:p-6 overflow-y-auto flex-grow bg-gray-50/50">
-
-                <!-- TAB 1: DATA, FIREBASE CLOUD & OFFLINE RETRY QUEUE -->
-                <div id="admin-panel-data" class="space-y-5">
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h4 class="font-extrabold text-base text-ikea-text">☁️ Firebase Firestore 雲端收件設定（GitHub Pages 適用）</h4>
-                                <p class="text-xs text-gray-500 mt-0.5">貼入 Firebase Web Config JSON 後，求職者送出會直接寫入 Firestore；若未設定或斷線，會自動寫入離線重試佇列。</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="cloud-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
-                                    本機備援模式（未設定 Firebase）
-                                </span>
-                                <button type="button" id="btn-retry-queue" class="px-3 py-1.5 rounded-xl bg-ikea-blue hover:bg-ikea-blueDark text-white text-xs font-extrabold cursor-pointer">
-                                    🔄 重試佇列 (<span id="retry-queue-count">0</span>)
-                                </button>
-                            </div>
-                        </div>
-                        <textarea id="input-firebase-config" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
-                            class="w-full rounded-xl border border-gray-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ikea-blue"></textarea>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-[11px] text-gray-500">集合路徑：<code class="font-mono">artifacts/ikea-tw-survey/public/data/submissions</code></span>
-                            <div class="flex gap-2">
-                                <button type="button" id="btn-clear-firebase" class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">
-                                    清除設定
-                                </button>
-                                <button type="button" id="btn-save-firebase" class="px-5 py-2 rounded-xl bg-ikea-blue hover:bg-ikea-blueDark text-white font-extrabold text-xs cursor-pointer">
-                                    儲存並連線 Firestore
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-3">
-                                <h4 class="font-extrabold text-base text-ikea-text">已收集問卷紀錄</h4>
-                                <select id="data-filter-store" class="rounded-xl border border-gray-300 px-3 py-1.5 text-xs font-bold bg-white">
-                                    <option value="ALL">全部據點</option>
-                                </select>
-                                <button type="button" id="btn-refresh-cloud" class="px-3 py-1.5 rounded-xl border border-gray-300 bg-gray-50 hover:bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">
-                                    重新同步雲端
-                                </button>
-                            </div>
-                            <div class="flex gap-2">
-                                <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs cursor-pointer">
-                                    匯出 JSON
-                                </button>
-                                <button type="button" id="btn-export-csv" class="px-4 py-2 rounded-full bg-ikea-yellow hover:bg-ikea-yellowDark text-ikea-text font-extrabold text-xs shadow-2xs transition cursor-pointer">
-                                    📥 匯出 Excel CSV
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="border border-gray-200 rounded-xl overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-xs">
-                                <thead>
-                                    <tr class="bg-gray-100 text-gray-700 border-b border-gray-200">
-                                        <th class="py-2.5 px-3 font-bold">填寫時間</th>
-                                        <th class="py-2.5 px-3 font-bold">狀態</th>
-                                        <th class="py-2.5 px-3 font-bold">據點</th>
-                                        <th class="py-2.5 px-3 font-bold">應徵部門</th>
-                                        <th class="py-2.5 px-3 font-bold">職級 / 類別</th>
-                                        <th class="py-2.5 px-3 font-bold">共通均分</th>
-                                        <th class="py-2.5 px-3 font-bold">回答明細摘要</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-submissions-tbody" class="divide-y divide-gray-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 2: STORE LINKS & QR CODE GENERATOR -->
-                <div id="admin-panel-links" class="hidden space-y-5">
-                    <div class="bg-ikea-blueLight border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-ikea-blue space-y-1">
-                        <p class="font-extrabold">💡 各店獨立專屬頁面運作說明：</p>
-                        <p class="text-gray-700">
-                            每間店各自擁有獨立專屬網址（支援 <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-ikea-blue">?store=代碼</code> 與 <code class="font-mono">#/store/代碼</code>，未來若要拆成獨立子路徑 <code class="font-mono">/store/tcs/</code> 也可直接對應）。求職者開啟專屬連結後會直接鎖定該店，不會出現下拉選店。
-                        </p>
-                    </div>
-                    <div id="admin-store-links-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-                </div>
-
-                <!-- TAB 3: VISUAL TEXT & QUESTION EDITOR -->
-                <div id="admin-panel-editor" class="hidden space-y-6">
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-4">
-                        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-                            <h4 class="font-extrabold text-base text-ikea-text">A. 自訂頁面文字與說明內容</h4>
-                            <button type="button" id="btn-save-copy" class="px-4 py-2 rounded-full bg-ikea-blue hover:bg-ikea-blueDark text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
-                                💾 儲存文字變更
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">問卷主標題</label>
-                                <input type="text" id="edit-main-title" class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">副標題</label>
-                                <input type="text" id="edit-sub-title" class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">歡迎區大標題</label>
-                                <input type="text" id="edit-welcome-heading" class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1">送出成功感謝標題</label>
-                                <input type="text" id="edit-thankyou-heading" class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">歡迎說明內文</label>
-                                <textarea id="edit-welcome-desc" rows="2" class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ikea-blue"></textarea>
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">匿名與零個資保護聲明</label>
-                                <textarea id="edit-privacy-notice" rows="2" class="w-full rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ikea-blue"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
-                            <div>
-                                <h4 class="font-extrabold text-base text-ikea-text">B. 題目與選項管理（全站共通題 & 各店專屬題）</h4>
-                                <p class="text-xs text-gray-500 mt-0.5">可即時新增、修改、排序或刪除題目，並支援 JSON 匯出/匯入</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <label for="editor-scope-select" class="text-xs font-bold text-gray-700">編輯範圍：</label>
-                                <select id="editor-scope-select" class="rounded-xl border-2 border-ikea-blue px-3 py-1.5 text-xs sm:text-sm font-extrabold text-ikea-blue bg-ikea-blueLight focus:outline-none">
-                                    <option value="COMMON">🌐 全站共通題組</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div id="editor-questions-list" class="space-y-3"></div>
-
-                        <div class="bg-ikea-yellowLight/60 border-2 border-dashed border-ikea-yellow rounded-xl p-4 space-y-3">
-                            <h5 class="text-xs sm:text-sm font-extrabold text-ikea-text">➕ 新增題目到此範圍</h5>
-                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-                                <div class="md:col-span-2">
-                                    <label class="block text-xs font-bold text-gray-700 mb-1">題目文字 *</label>
-                                    <input type="text" id="new-q-text" placeholder="請輸入題目內容..." class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-gray-700 mb-1">題型</label>
-                                    <select id="new-q-type" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white">
-                                        <option value="likert">5 點量表 (1~5分)</option>
-                                        <option value="radio">單選題 (Radio)</option>
-                                        <option value="checkbox">多選題 (Checkbox)</option>
-                                        <option value="text">開放簡答題 (Textarea)</option>
-                                    </select>
-                                </div>
-                                <div class="flex items-end gap-3">
-                                    <label class="flex items-center gap-2 text-xs font-bold text-gray-700 py-2.5 cursor-pointer">
-                                        <input type="checkbox" id="new-q-required" checked class="w-4 h-4 accent-ikea-blue">
-                                        必填
-                                    </label>
-                                    <button type="button" id="btn-add-question" class="flex-grow py-2 px-4 rounded-xl bg-ikea-blue hover:bg-ikea-blueDark text-white font-extrabold text-xs shadow-xs transition cursor-pointer">
-                                        加入題目
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="new-q-options-wrap" class="hidden">
-                                <label class="block text-xs font-bold text-gray-700 mb-1">選項設定（以逗號分隔）</label>
-                                <input type="text" id="new-q-options" placeholder="例如：非常滿意, 滿意, 普通, 需改進" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm bg-white">
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-100">
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" id="btn-export-config" class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">
-                                    📤 匯出設定檔 (.json)
-                                </button>
-                                <label class="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-xs font-bold text-gray-700 cursor-pointer">
-                                    📥 匯入設定檔 (.json)
-                                    <input type="file" id="input-import-config" accept=".json" class="hidden">
-                                </label>
-                            </div>
-                            <button type="button" id="btn-reset-default-config" class="px-3.5 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 cursor-pointer">
-                                ↺ 恢復系統預設題庫
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- QR Code Printable Modal -->
-    <div id="qr-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl animate-section">
-            <div class="inline-block bg-ikea-blue text-ikea-yellow font-black px-3 py-1 rounded-full text-sm">IKEA</div>
-            <h4 id="qr-modal-title" class="text-lg font-extrabold text-ikea-text">台中店 (TCS) 專屬問卷 QR Code</h4>
-            <p class="text-xs text-gray-500">請求職者使用手機相機掃描，即可直接進入該分店匿名問卷</p>
-            <div id="qrcode-canvas-box" class="flex items-center justify-center p-4 bg-white border-2 border-gray-200 rounded-2xl mx-auto w-fit"></div>
-            <p id="qr-modal-url" class="text-[11px] font-mono text-gray-500 break-all bg-gray-50 p-2 rounded-lg border border-gray-200"></p>
-            <div class="flex gap-2 pt-2">
-                <button type="button" id="btn-print-qr" class="flex-1 py-2.5 rounded-full bg-ikea-blue text-white font-bold text-xs hover:bg-ikea-blueDark cursor-pointer">
-                    🖨️ 列印此頁
-                </button>
-                <button type="button" id="btn-close-qr" class="flex-1 py-2.5 rounded-full bg-gray-200 text-gray-800 font-bold text-xs hover:bg-gray-300 cursor-pointer">
-                    關閉
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Floating Toast -->
     <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
@@ -586,13 +326,11 @@
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const STORAGE_MODE = 'FIREBASE';
+        // 選填：若直接寫入 Firestore 暫存收件箱，填入 Firebase Web Config（建議只開 create 權限）
+        const FIREBASE_CONFIG = null;
         const APP_ID = 'ikea-tw-survey';
-        const STORAGE_KEY_CONFIG = 'iktw_survey_config_v3';
-        const STORAGE_KEY_FIREBASE_CFG = 'iktw_firebase_config_v1';
-        const STORAGE_KEY_SUBMISSIONS = 'iktw_survey_submissions_v3';
         const STORAGE_KEY_RETRY_QUEUE = 'iktw_survey_retry_queue_v1';
 
         const STORES = [
@@ -620,162 +358,112 @@
         const EMP_TYPES = ['全職', '兼職', '短期兼職', '實習'];
         const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
-        function getDefaultConfig() {
-            return {
-                copy: {
-                    mainTitle: 'IKEA Taiwan 求職者體驗問卷調查',
-                    subTitle: 'Candidate Experience Survey · 完全匿名回饋',
-                    welcomeHeading: '你的真實感受，幫助我們創造更好的工作體驗',
-                    welcomeDesc: '感謝你撥冗參與面試！請依據你本次的真實感受填寫以下問卷，整個過程僅需約 3 分鐘。',
-                    privacyNotice: '本問卷採完全匿名填寫，不會收集您的姓名、電話、Email 或身分證字號，填寫結果僅供招募體驗優化分析，絕不影響您的面試與錄取評估。',
-                    thankYouHeading: '非常感謝你的寶貴回饋！'
-                },
-                questions: {
-                    COMMON: [
-                        { id: 'c_1', type: 'likert', text: '整個職位申請過程方便且有效率', required: true },
-                        { id: 'c_2', type: 'likert', text: '抵達面試現場（或視訊會議）時，感受到溫暖與受歡迎的氛圍', required: true },
-                        { id: 'c_3', type: 'likert', text: '面試過程中，我有充足的機會展現自己的能力與優點', required: true },
-                        { id: 'c_4', type: 'likert', text: '整體面試過程讓我感到滿意且自在', required: true },
-                        { id: 'c_5', type: 'likert', text: '招募資訊與職務內容的傳達清楚明確', required: true },
-                        { id: 'c_6', type: 'likert', text: '面試結束後，我非常希望能加入 IKEA 並願意推薦給親友', required: true },
-                        { id: 'c_7', type: 'text', text: '其他想對招募團隊或面試官說的建議與鼓勵（選填）', required: false }
-                    ],
-                    TCS: [
-                        { id: 'tcs_1', type: 'likert', text: '面試官準備度：面試官是否做好充足準備，且互動親切有溫度？', required: true },
-                        { id: 'tcs_2', type: 'radio', text: '測驗與筆試體驗：本次面試若有筆試/線上測驗，時間安排與現場環境是否合宜？', options: ['非常合宜，時間與環境都很舒適', '尚可，時間略緊湊或設備有改善空間', '本次面試無安排測驗'], required: true },
-                        { id: 'tcs_3', type: 'text', text: '在台中店面試過程中，是否有讓你印象深刻的地方？（選填）', required: false }
-                    ],
-                    KHS: [
-                        { id: 'khs_1', type: 'radio', text: '面試前你逛過 IKEA 高雄店嗎？', options: ['有逛過', '沒有逛過'], required: true },
-                        { id: 'khs_2', type: 'khs_conditional', text: '面談結束了，你願意加入 IKEA 嗎？', options: ['願意', '考慮中', '不願意'], required: true },
-                        { id: 'khs_3', type: 'text', text: '請用一句話或一個詞，來形容你對 IKEA 的感覺：', required: false }
-                    ],
-                    SO: [
-                        { id: 'so_1', type: 'radio', text: '本次總辦公室面談屬於哪一個招募階段？', options: ['初試 (HR 招募團隊)', '二試 (用人主管)', '決選 (高階主管 / 跨部門)', '多輪整合面談'], required: true },
-                        { id: 'so_2', type: 'likert', text: '跨部門或視訊面談的連線品質、時程協調與職責範疇 (JD) 說明是否清晰順暢？', required: true }
-                    ],
-                    FFC: [
-                        { id: 'ffc_1', type: 'radio', text: '觀音物流中心的班別（早/中/夜班與津貼）、作業環境與安全規範說明是否清楚？', options: ['非常清楚，皆已充分了解', '部分清楚，希望更深入了解現場環境', '說明尚不夠明確'], required: true },
-                        { id: 'ffc_2', type: 'radio', text: '交通車接駁路線與員工供餐福利說明是否清楚？', options: ['非常清楚', '尚可，仍想確認接駁細節', '面試中較少提及'], required: true }
-                    ],
-                    TAS: [
-                        { id: 'tas_1', type: 'radio', text: '前往敦化店面試時，商場報到動線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                        { id: 'tas_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-                    ],
-                    NHS: [
-                        { id: 'nhs_1', type: 'radio', text: '前往內湖店面試時，員工通道與警衛室報到指引是否清晰？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                        { id: 'nhs_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表與聯絡窗口？', options: ['有明確告知時間與窗口', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-                    ],
-                    HCS: [
-                        { id: 'hcs_1', type: 'radio', text: '前往新莊店面試時，報到路線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                        { id: 'hcs_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-                    ],
-                    XDS: [
-                        { id: 'xds_1', type: 'radio', text: '前往新店店（捷運共構商場）面試時，報到路線指引是否清晰？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                        { id: 'xds_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-                    ],
-                    TYS: [
-                        { id: 'tys_1', type: 'radio', text: '前往桃園店面試時，報到動線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                        { id: 'tys_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-                    ],
-                    PUOP: [
-                        { id: 'puop_1', type: 'likert', text: 'Pick-up & Order Point 據點的交通便利性與面談環境讓你感到舒適自在', required: true },
-                        { id: 'puop_2', type: 'radio', text: '面試中對於排班制度與團隊合作模式的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
-                    ],
-                    CYC: [
-                        { id: 'cy_1', type: 'likert', text: '嘉義店據點的交通便利性與面談環境讓你感到舒適自在', required: true },
-                        { id: 'cy_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
-                    ],
-                    '南紡': [
-                        { id: 'tn_1', type: 'likert', text: '台南店（南紡購物中心）據點的報到指引與面談環境讓你感到舒適自在', required: true },
-                        { id: 'tn_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
-                    ]
-                }
-            };
-        }
+        const DEFAULT_COPY = {
+            mainTitle: 'IKEA Taiwan 求職者體驗問卷調查',
+            subTitle: 'Candidate Experience Survey · 完全匿名回饋',
+            welcomeHeading: '你的真實感受，幫助我們創造更好的工作體驗',
+            welcomeDesc: '感謝你撥冗參與面試！請依據你本次的真實感受填寫以下問卷，整個過程僅需約 3 分鐘。',
+            privacyNotice: '本問卷採完全匿名填寫，不會收集您的姓名、電話、Email 或身分證字號，填寫結果僅供招募體驗優化分析，絕不影響您的面試與錄取評估。',
+            thankYouHeading: '非常感謝你的寶貴回饋！'
+        };
 
-        let appConfig = loadConfig();
-        let submissionsList = loadJsonStorage(STORAGE_KEY_SUBMISSIONS, []);
-        let retryQueue = loadJsonStorage(STORAGE_KEY_RETRY_QUEUE, []);
+        const DEFAULT_QUESTIONS = {
+            COMMON: [
+                { id: 'c_1', type: 'likert', text: '整個職位申請過程方便且有效率', required: true },
+                { id: 'c_2', type: 'likert', text: '抵達面試現場（或視訊會議）時，感受到溫暖與受歡迎的氛圍', required: true },
+                { id: 'c_3', type: 'likert', text: '面試過程中，我有充足的機會展現自己的能力與優點', required: true },
+                { id: 'c_4', type: 'likert', text: '整體面試過程讓我感到滿意且自在', required: true },
+                { id: 'c_5', type: 'likert', text: '招募資訊與職務內容的傳達清楚明確', required: true },
+                { id: 'c_6', type: 'likert', text: '面試結束後，我非常希望能加入 IKEA 並願意推薦給親友', required: true },
+                { id: 'c_7', type: 'text', text: '其他想對招募團隊或面試官說的建議與鼓勵（選填）', required: false }
+            ],
+            TCS: [
+                { id: 'tcs_1', type: 'likert', text: '面試官準備度：面試官是否做好充足準備，且互動親切有溫度？', required: true },
+                { id: 'tcs_2', type: 'radio', text: '測驗與筆試體驗：本次面試若有筆試/線上測驗，時間安排與現場環境是否合宜？', options: ['非常合宜，時間與環境都很舒適', '尚可，時間略緊湊或設備有改善空間', '本次面試無安排測驗'], required: true },
+                { id: 'tcs_3', type: 'text', text: '在台中店面試過程中，是否有讓你印象深刻的地方？（選填）', required: false }
+            ],
+            KHS: [
+                { id: 'khs_1', type: 'radio', text: '面試前你逛過 IKEA 高雄店嗎？', options: ['有逛過', '沒有逛過'], required: true },
+                { id: 'khs_2', type: 'khs_conditional', text: '面談結束了，你願意加入 IKEA 嗎？', options: ['願意', '考慮中', '不願意'], required: true },
+                { id: 'khs_3', type: 'text', text: '請用一句話或一個詞，來形容你對 IKEA 的感覺：', required: false }
+            ],
+            SO: [
+                { id: 'so_1', type: 'radio', text: '本次總辦公室面談屬於哪一個招募階段？', options: ['初試 (HR 招募團隊)', '二試 (用人主管)', '決選 (高階主管 / 跨部門)', '多輪整合面談'], required: true },
+                { id: 'so_2', type: 'likert', text: '跨部門或視訊面談的連線品質、時程協調與職責範疇 (JD) 說明是否清晰順暢？', required: true }
+            ],
+            FFC: [
+                { id: 'ffc_1', type: 'radio', text: '觀音物流中心的班別（早/中/夜班與津貼）、作業環境與安全規範說明是否清楚？', options: ['非常清楚，皆已充分了解', '部分清楚，希望更深入了解現場環境', '說明尚不夠明確'], required: true },
+                { id: 'ffc_2', type: 'radio', text: '交通車接駁路線與員工供餐福利說明是否清楚？', options: ['非常清楚', '尚可，仍想確認接駁細節', '面試中較少提及'], required: true }
+            ],
+            TAS: [
+                { id: 'tas_1', type: 'radio', text: '前往台北城市店-小巨蛋面試時，報到動線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
+                { id: 'tas_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
+            ],
+            NHS: [
+                { id: 'nhs_1', type: 'radio', text: '前往內湖店面試時，員工通道與警衛室報到指引是否清晰？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
+                { id: 'nhs_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表與聯絡窗口？', options: ['有明確告知時間與窗口', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
+            ],
+            HCS: [
+                { id: 'hcs_1', type: 'radio', text: '前往新莊店面試時，報到路線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
+                { id: 'hcs_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
+            ],
+            XDS: [
+                { id: 'xds_1', type: 'radio', text: '前往新店店（捷運共構商場）面試時，報到路線指引是否清晰？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
+                { id: 'xds_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
+            ],
+            TYS: [
+                { id: 'tys_1', type: 'radio', text: '前往桃園店面試時，報到動線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
+                { id: 'tys_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
+            ],
+            PUOP: [
+                { id: 'puop_1', type: 'likert', text: 'Pick-up & Order Point 據點的交通便利性與面談環境讓你感到舒適自在', required: true },
+                { id: 'puop_2', type: 'radio', text: '面試中對於排班制度與團隊合作模式的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
+            ],
+            CYC: [
+                { id: 'cy_1', type: 'likert', text: '嘉義店據點的交通便利性與面談環境讓你感到舒適自在', required: true },
+                { id: 'cy_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
+            ],
+            '南紡': [
+                { id: 'tn_1', type: 'likert', text: '台南店（南紡購物中心）據點的報到指引與面談環境讓你感到舒適自在', required: true },
+                { id: 'tn_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
+            ]
+        };
+
+        let retryQueue = loadRetryQueue();
         let firestoreDb = null;
         let firestoreReady = false;
 
         const runtimeState = {
             activeStore: null,
-            isUrlLocked: false,
-            isHrPreviewMode: false,
             landingRegion: '全部據點',
-            editorScope: 'COMMON',
             answers: { department: '', jobLevel: '', empType: '', format: '', dynamic: {} }
         };
 
-        function loadJsonStorage(key, fallback) {
+        function loadRetryQueue() {
             try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
+                const raw = localStorage.getItem(STORAGE_KEY_RETRY_QUEUE);
+                return raw ? JSON.parse(raw) : [];
             } catch (_) {
-                return fallback;
+                return [];
             }
-        }
-
-        function loadConfig() {
-            const saved = loadJsonStorage(STORAGE_KEY_CONFIG, null);
-            return saved && saved.copy && saved.questions ? saved : getDefaultConfig();
-        }
-
-        function saveConfig() {
-            localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
-        }
-
-        function saveSubmissions() {
-            localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(submissionsList));
         }
 
         function saveRetryQueue() {
             localStorage.setItem(STORAGE_KEY_RETRY_QUEUE, JSON.stringify(retryQueue));
-            updateQueueBadge();
-        }
-
-        function updateQueueBadge() {
-            const el = document.getElementById('retry-queue-count');
-            if (el) el.textContent = String(retryQueue.length);
         }
 
         async function initFirebaseIfConfigured() {
-            const rawCfg = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG);
-            if (!rawCfg) {
-                firestoreReady = false;
-                firestoreDb = null;
-                updateCloudBadge();
-                return;
-            }
+            if (!FIREBASE_CONFIG || !FIREBASE_CONFIG.projectId || !FIREBASE_CONFIG.apiKey) return;
             try {
-                const cfg = JSON.parse(rawCfg);
-                if (!cfg || !cfg.projectId || !cfg.apiKey) throw new Error('Invalid Firebase config');
-                const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+                const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
                 const auth = getAuth(app);
                 await signInAnonymously(auth);
                 firestoreDb = getFirestore(app);
                 firestoreReady = true;
-                updateCloudBadge();
                 await flushRetryQueue();
-                await syncSubmissionsFromCloud(true);
             } catch (err) {
                 console.warn('Firebase init fallback:', err);
                 firestoreReady = false;
-                updateCloudBadge();
-            }
-        }
-
-        function updateCloudBadge() {
-            const badge = document.getElementById('cloud-status-badge');
-            if (!badge) return;
-            if (firestoreReady) {
-                badge.textContent = `✅ 已連線 Firestore (${STORAGE_MODE})`;
-                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
-            } else {
-                badge.textContent = '本機備援模式（未設定 Firebase）';
-                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900';
             }
         }
 
@@ -787,50 +475,17 @@
         }
 
         async function flushRetryQueue() {
-            if (!firestoreReady || !firestoreDb || retryQueue.length === 0) return 0;
+            if (!firestoreReady || !firestoreDb || retryQueue.length === 0) return;
             const remaining = [];
-            let synced = 0;
             for (const item of retryQueue) {
                 try {
-                    const payload = { ...item, syncStatus: 'synced' };
-                    await writeSubmissionToCloud(payload);
-                    synced++;
-                    submissionsList = submissionsList.map(s => s.id === item.id ? payload : s);
+                    await writeSubmissionToCloud({ ...item, syncStatus: 'synced' });
                 } catch (_) {
                     remaining.push(item);
                 }
             }
             retryQueue = remaining;
             saveRetryQueue();
-            saveSubmissions();
-            return synced;
-        }
-
-        async function syncSubmissionsFromCloud(silent = false) {
-            if (!firestoreReady || !firestoreDb) {
-                renderAdminSubmissionsTable();
-                return;
-            }
-            try {
-                const colRef = collection(firestoreDb, 'artifacts', APP_ID, 'public', 'data', 'submissions');
-                const snap = await getDocs(colRef);
-                const cloudDocs = [];
-                snap.forEach(docSnap => {
-                    const d = docSnap.data();
-                    cloudDocs.push({ ...d, id: d.id || docSnap.id, syncStatus: 'synced' });
-                });
-                const mergedMap = new Map();
-                cloudDocs.forEach(d => mergedMap.set(d.id, d));
-                retryQueue.forEach(d => mergedMap.set(d.id, { ...d, syncStatus: 'queued' }));
-                submissionsList = Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                saveSubmissions();
-                renderAdminSubmissionsTable();
-                if (!silent) showToast(`已同步 ${cloudDocs.length} 筆雲端回覆`);
-            } catch (err) {
-                console.warn('Cloud read failed:', err);
-                renderAdminSubmissionsTable();
-                if (!silent) showToast('雲端讀取失敗，顯示本機備援資料');
-            }
         }
 
         function findStoreByParam(param) {
@@ -863,9 +518,8 @@
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            applyCustomCopyToUI();
+            applyCopyToUI();
             bindCoreUIEvents();
-            updateQueueBadge();
             resolveInitialRoute();
             window.addEventListener('hashchange', resolveInitialRoute);
             await initFirebaseIfConfigured();
@@ -874,7 +528,7 @@
         function resolveInitialRoute() {
             const matchedStore = findStoreByParam(extractStoreFromLocation());
             if (matchedStore) {
-                enterDedicatedStoreMode(matchedStore, true, false);
+                enterDedicatedStoreMode(matchedStore);
             } else {
                 showRootStoreLanding();
             }
@@ -882,68 +536,47 @@
 
         function showRootStoreLanding() {
             runtimeState.activeStore = null;
-            runtimeState.isUrlLocked = false;
-            runtimeState.isHrPreviewMode = false;
-
-            document.getElementById('hr-preview-banner').classList.add('hidden');
             document.getElementById('header-store-badge').classList.add('hidden');
             document.getElementById('progress-bar-container').classList.add('hidden');
             document.getElementById('dedicated-survey-view').classList.add('hidden');
             document.getElementById('thank-you-view').classList.add('hidden');
             document.getElementById('root-store-landing').classList.remove('hidden');
-
-            applyCustomCopyToUI();
-            renderLandingRegionTabs();
-            renderLandingStoreCards();
+            applyCopyToUI();
         }
 
-        function enterDedicatedStoreMode(store, lockedByUrl, hrPreview) {
+        function enterDedicatedStoreMode(store) {
             runtimeState.activeStore = store;
-            runtimeState.isUrlLocked = lockedByUrl;
-            runtimeState.isHrPreviewMode = hrPreview;
             resetCandidateAnswers();
 
             document.getElementById('root-store-landing').classList.add('hidden');
             document.getElementById('thank-you-view').classList.add('hidden');
             document.getElementById('dedicated-survey-view').classList.remove('hidden');
 
-            if (hrPreview) {
-                document.getElementById('hr-preview-banner').classList.remove('hidden');
-                document.getElementById('preview-url-param').textContent = `?store=${store.code}`;
-            } else {
-                document.getElementById('hr-preview-banner').classList.add('hidden');
-            }
-
-            document.getElementById('header-main-title').textContent = `IKEA ${store.name}｜${appConfig.copy.mainTitle.replace(/^IKEA Taiwan\s*/i, '')}`;
+            document.getElementById('header-main-title').textContent = `IKEA ${store.name}｜${DEFAULT_COPY.mainTitle.replace(/^IKEA Taiwan\s*/i, '')}`;
             document.getElementById('header-store-badge').classList.remove('hidden');
             document.getElementById('header-store-badge').classList.add('flex');
             document.getElementById('header-store-label').textContent = `${store.name} (${store.code})`;
             document.getElementById('progress-bar-container').classList.remove('hidden');
 
-            document.getElementById('btn-switch-store-fallback').classList.toggle('hidden', lockedByUrl || hrPreview);
-
             renderSection1Fields(store);
-            renderDynamicQuestionList('store-specific-questions-container', appConfig.questions[store.code] || [], true);
+            renderDynamicQuestionList('store-specific-questions-container', DEFAULT_QUESTIONS[store.code] || []);
             document.getElementById('store-specific-heading').textContent = `${store.name} (${store.code}) 專屬體驗問題`;
             document.getElementById('store-specific-badge').textContent = `${store.name} 專屬題組`;
 
-            renderDynamicQuestionList('common-questions-container', appConfig.questions.COMMON || [], false);
+            renderDynamicQuestionList('common-questions-container', DEFAULT_QUESTIONS.COMMON || []);
             updateProgress();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function applyCustomCopyToUI() {
-            const c = appConfig.copy;
-            if (!runtimeState.activeStore) {
-                document.getElementById('header-main-title').textContent = c.mainTitle;
-            } else {
-                document.getElementById('header-main-title').textContent = `IKEA ${runtimeState.activeStore.name}｜${c.mainTitle.replace(/^IKEA Taiwan\s*/i, '')}`;
-            }
-            document.getElementById('header-sub-title').textContent = c.subTitle;
-            document.getElementById('ui-welcome-heading').textContent = c.welcomeHeading;
-            document.getElementById('ui-welcome-desc').textContent = c.welcomeDesc;
-            document.getElementById('ui-privacy-notice').textContent = c.privacyNotice;
-            document.getElementById('ui-thankyou-heading').textContent = c.thankYouHeading;
+        function applyCopyToUI() {
+            document.getElementById('header-main-title').textContent = runtimeState.activeStore
+                ? `IKEA ${runtimeState.activeStore.name}｜${DEFAULT_COPY.mainTitle.replace(/^IKEA Taiwan\s*/i, '')}`
+                : DEFAULT_COPY.mainTitle;
+            document.getElementById('header-sub-title').textContent = DEFAULT_COPY.subTitle;
+            document.getElementById('ui-welcome-heading').textContent = DEFAULT_COPY.welcomeHeading;
+            document.getElementById('ui-welcome-desc').textContent = DEFAULT_COPY.welcomeDesc;
+            document.getElementById('ui-privacy-notice').textContent = DEFAULT_COPY.privacyNotice;
+            document.getElementById('ui-thankyou-heading').textContent = DEFAULT_COPY.thankYouHeading;
         }
 
         function renderLandingRegionTabs() {
@@ -985,7 +618,7 @@
                     </div>
                     <span class="text-ikea-blue font-extrabold text-sm">進入 →</span>
                 `;
-                card.addEventListener('click', () => enterDedicatedStoreMode(store, false, false));
+                card.addEventListener('click', () => enterDedicatedStoreMode(store));
                 grid.appendChild(card);
             });
         }
@@ -1025,7 +658,7 @@
             });
         }
 
-        function renderDynamicQuestionList(containerId, questions, isStoreSpecific) {
+        function renderDynamicQuestionList(containerId, questions) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
             if (!questions || questions.length === 0) {
@@ -1058,7 +691,7 @@
                         btn.addEventListener('click', () => {
                             runtimeState.answers.dynamic[q.id] = score;
                             card.classList.remove('error-ring');
-                            renderDynamicQuestionList(containerId, questions, isStoreSpecific);
+                            renderDynamicQuestionList(containerId, questions);
                             updateProgress();
                         });
                         btns.appendChild(btn);
@@ -1081,7 +714,7 @@
                         btn.addEventListener('click', () => {
                             runtimeState.answers.dynamic[q.id] = opt;
                             card.classList.remove('error-ring');
-                            renderDynamicQuestionList(containerId, questions, isStoreSpecific);
+                            renderDynamicQuestionList(containerId, questions);
                             updateProgress();
                         });
                         grid.appendChild(btn);
@@ -1104,7 +737,7 @@
                             const next = checked ? currentArr.filter(x => x !== opt) : [...currentArr, opt];
                             runtimeState.answers.dynamic[q.id] = next;
                             card.classList.remove('error-ring');
-                            renderDynamicQuestionList(containerId, questions, isStoreSpecific);
+                            renderDynamicQuestionList(containerId, questions);
                             updateProgress();
                         });
                         grid.appendChild(btn);
@@ -1127,7 +760,7 @@
                         btn.addEventListener('click', () => {
                             runtimeState.answers.dynamic[q.id] = { choice: opt, reasons: [] };
                             card.classList.remove('error-ring');
-                            renderDynamicQuestionList(containerId, questions, isStoreSpecific);
+                            renderDynamicQuestionList(containerId, questions);
                             updateProgress();
                         });
                         tier1Grid.appendChild(btn);
@@ -1151,7 +784,7 @@
                             rBtn.addEventListener('click', () => {
                                 const nextReasons = checked ? currentObj.reasons.filter(r => r !== reason) : [...(currentObj.reasons || []), reason];
                                 runtimeState.answers.dynamic[q.id] = { choice: currentObj.choice, reasons: nextReasons };
-                                renderDynamicQuestionList(containerId, questions, isStoreSpecific);
+                                renderDynamicQuestionList(containerId, questions);
                                 updateProgress();
                             });
                             reasonGrid.appendChild(rBtn);
@@ -1179,8 +812,8 @@
 
         function updateProgress() {
             if (!runtimeState.activeStore) return;
-            const storeQs = appConfig.questions[runtimeState.activeStore.code] || [];
-            const commonQs = appConfig.questions.COMMON || [];
+            const storeQs = DEFAULT_QUESTIONS[runtimeState.activeStore.code] || [];
+            const commonQs = DEFAULT_QUESTIONS.COMMON || [];
             const allReq = [...storeQs, ...commonQs].filter(q => q.required);
             const totalReq = 5 + allReq.length;
             let completed = 0;
@@ -1230,8 +863,8 @@
             }
 
             const store = runtimeState.activeStore;
-            const storeQs = appConfig.questions[store.code] || [];
-            const commonQs = appConfig.questions.COMMON || [];
+            const storeQs = DEFAULT_QUESTIONS[store.code] || [];
+            const commonQs = DEFAULT_QUESTIONS.COMMON || [];
             [...storeQs, ...commonQs].forEach(q => {
                 if (q.required && !isDynamicQuestionAnswered(q)) {
                     const card = document.getElementById(`q-card-${q.id}`);
@@ -1269,6 +902,7 @@
             });
 
             const record = {
+                submissionId: crypto.randomUUID(),
                 id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
                 createdAt: Date.now(),
                 time: new Date().toLocaleString('zh-TW', { hour12: false }),
@@ -1300,17 +934,11 @@
             }
 
             if (cloudOk) {
-                record.syncStatus = 'synced';
-                submissionsList.unshift(record);
-                saveSubmissions();
-                document.getElementById('submission-sync-status').textContent = '✓ 已即時同步至雲端資料庫';
+                document.getElementById('submission-sync-status').textContent = '✓ 已送出至中繼收件箱';
             } else {
-                record.syncStatus = 'queued';
-                submissionsList.unshift(record);
-                retryQueue.push(record);
-                saveSubmissions();
+                retryQueue.push({ ...record, syncStatus: 'queued' });
                 saveRetryQueue();
-                document.getElementById('submission-sync-status').textContent = '⚠️ 已存入本機備援與重試佇列（HR 後台可一鍵補傳）';
+                document.getElementById('submission-sync-status').textContent = '⚠️ 已暫存於本機重試佇列，下次連線時將自動補傳';
             }
 
             btn.disabled = false;
@@ -1338,18 +966,13 @@
             document.getElementById('candidate-survey-form').addEventListener('submit', handleSurveySubmit);
             document.getElementById('btn-clear-answers').addEventListener('click', () => {
                 if (runtimeState.activeStore) {
-                    enterDedicatedStoreMode(runtimeState.activeStore, runtimeState.isUrlLocked, runtimeState.isHrPreviewMode);
+                    enterDedicatedStoreMode(runtimeState.activeStore);
                     showToast('已清除所有填寫內容');
                 }
             });
             document.getElementById('btn-submit-another').addEventListener('click', () => {
-                if (runtimeState.activeStore) enterDedicatedStoreMode(runtimeState.activeStore, runtimeState.isUrlLocked, runtimeState.isHrPreviewMode);
+                if (runtimeState.activeStore) enterDedicatedStoreMode(runtimeState.activeStore);
                 else showRootStoreLanding();
-            });
-            document.getElementById('btn-switch-store-fallback').addEventListener('click', showRootStoreLanding);
-            document.getElementById('btn-exit-preview').addEventListener('click', () => {
-                showRootStoreLanding();
-                openHrAdminModal('links');
             });
             ['select-channel', 'select-age', 'select-wait', 'select-duration'].forEach(id => {
                 document.getElementById(id).addEventListener('change', () => {
@@ -1360,362 +983,6 @@
                     updateProgress();
                 });
             });
-
-            document.getElementById('btn-open-hr-admin').addEventListener('click', () => openHrAdminModal('data'));
-            document.getElementById('btn-close-hr-admin').addEventListener('click', closeHrAdminModal);
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab)));
-
-            // Admin Tab 1: Firebase & Queue
-            document.getElementById('btn-save-firebase').addEventListener('click', async () => {
-                const raw = document.getElementById('input-firebase-config').value.trim();
-                if (!raw) return showToast('請貼入 Firebase Config JSON');
-                try {
-                    JSON.parse(raw);
-                    localStorage.setItem(STORAGE_KEY_FIREBASE_CFG, raw);
-                    await initFirebaseIfConfigured();
-                    showToast(firestoreReady ? '已連線 Firebase Firestore' : '設定已儲存，但連線未成功');
-                } catch (_) {
-                    showToast('Firebase Config JSON 格式錯誤');
-                }
-            });
-            document.getElementById('btn-clear-firebase').addEventListener('click', async () => {
-                localStorage.removeItem(STORAGE_KEY_FIREBASE_CFG);
-                document.getElementById('input-firebase-config').value = '';
-                await initFirebaseIfConfigured();
-                showToast('已清除 Firebase 設定');
-            });
-            document.getElementById('btn-retry-queue').addEventListener('click', async () => {
-                if (!firestoreReady) return showToast('請先設定並連線 Firebase Firestore');
-                const synced = await flushRetryQueue();
-                renderAdminSubmissionsTable();
-                showToast(`已補傳 ${synced} 筆佇列資料`);
-            });
-            document.getElementById('btn-refresh-cloud').addEventListener('click', () => syncSubmissionsFromCloud(false));
-            document.getElementById('data-filter-store').addEventListener('change', renderAdminSubmissionsTable);
-            document.getElementById('btn-export-json').addEventListener('click', handleExportSubmissionsJson);
-            document.getElementById('btn-export-csv').addEventListener('click', handleExportSubmissionsCsv);
-
-            // Admin Tab 3: Editor
-            document.getElementById('btn-save-copy').addEventListener('click', handleSaveCustomCopy);
-            document.getElementById('editor-scope-select').addEventListener('change', (e) => {
-                runtimeState.editorScope = e.target.value;
-                renderEditorQuestionsList();
-            });
-            document.getElementById('new-q-type').addEventListener('change', (e) => {
-                document.getElementById('new-q-options-wrap').classList.toggle('hidden', !['radio', 'checkbox'].includes(e.target.value));
-            });
-            document.getElementById('btn-add-question').addEventListener('click', handleAddNewQuestion);
-            document.getElementById('btn-export-config').addEventListener('click', handleExportConfigJson);
-            document.getElementById('input-import-config').addEventListener('change', handleImportConfigJson);
-            document.getElementById('btn-reset-default-config').addEventListener('click', handleResetDefaultConfig);
-
-            document.getElementById('btn-close-qr').addEventListener('click', () => document.getElementById('qr-modal').classList.add('hidden'));
-            document.getElementById('btn-print-qr').addEventListener('click', () => window.print());
-        }
-
-        function openHrAdminModal(initialTab = 'data') {
-            document.getElementById('hr-admin-modal').classList.remove('hidden');
-            populateAdminSelectors();
-            switchAdminTab(initialTab);
-        }
-
-        function closeHrAdminModal() {
-            document.getElementById('hr-admin-modal').classList.add('hidden');
-            applyCustomCopyToUI();
-            if (runtimeState.activeStore) {
-                renderDynamicQuestionList('store-specific-questions-container', appConfig.questions[runtimeState.activeStore.code] || [], true);
-                renderDynamicQuestionList('common-questions-container', appConfig.questions.COMMON || [], false);
-                updateProgress();
-            }
-        }
-
-        function switchAdminTab(tabName) {
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                const isActive = btn.dataset.adminTab === tabName;
-                btn.className = isActive
-                    ? 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-ikea-blue border-t border-x border-gray-200 -mb-px cursor-pointer'
-                    : 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-gray-600 hover:text-gray-900 cursor-pointer';
-            });
-            document.getElementById('admin-panel-data').classList.toggle('hidden', tabName !== 'data');
-            document.getElementById('admin-panel-links').classList.toggle('hidden', tabName !== 'links');
-            document.getElementById('admin-panel-editor').classList.toggle('hidden', tabName !== 'editor');
-
-            if (tabName === 'data') {
-                document.getElementById('input-firebase-config').value = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG) || '';
-                updateCloudBadge();
-                updateQueueBadge();
-                renderAdminSubmissionsTable();
-            } else if (tabName === 'links') {
-                renderAdminStoreLinks();
-            } else if (tabName === 'editor') {
-                loadCopyIntoEditorInputs();
-                renderEditorQuestionsList();
-            }
-        }
-
-        function populateAdminSelectors() {
-            const scopeSelect = document.getElementById('editor-scope-select');
-            const filterSelect = document.getElementById('data-filter-store');
-            if (scopeSelect.options.length <= 1) {
-                STORES.forEach(s => {
-                    const opt = document.createElement('option');
-                    opt.value = s.code;
-                    opt.textContent = `🏬 ${s.name} (${s.code}) 專屬題組`;
-                    scopeSelect.appendChild(opt);
-                });
-            }
-            if (filterSelect.options.length <= 1) {
-                STORES.forEach(s => {
-                    const opt = document.createElement('option');
-                    opt.value = s.code;
-                    opt.textContent = `${s.name} (${s.code})`;
-                    filterSelect.appendChild(opt);
-                });
-            }
-        }
-
-        function getStoreDedicatedUrl(storeCode) {
-            const store = STORES.find(s => s.code === storeCode);
-            const slug = store ? (store.slug || store.code.toLowerCase()) : storeCode.toLowerCase();
-            const base = window.location.href.split('?')[0].split('#')[0];
-            return `${base}?store=${encodeURIComponent(slug)}`;
-        }
-
-        function renderAdminStoreLinks() {
-            const grid = document.getElementById('admin-store-links-grid');
-            grid.innerHTML = '';
-            STORES.forEach(store => {
-                const fullUrl = getStoreDedicatedUrl(store.code);
-                const qCount = (appConfig.questions[store.code] || []).length;
-                const card = document.createElement('div');
-                card.className = 'bg-white p-4 rounded-xl border border-gray-200 shadow-2xs flex flex-col justify-between gap-3';
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between">
-                            <span class="font-extrabold text-base text-ikea-text">${store.name} <span class="text-ikea-blue">(${store.code})</span></span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-ikea-blueLight text-ikea-blue">${qCount} 題專屬題</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mt-0.5">${store.enName} · ${store.region}</p>
-                        <div class="mt-2 bg-gray-50 px-2.5 py-1.5 rounded-lg border border-gray-200 text-[11px] font-mono text-gray-600 truncate">?store=${store.code === '南紡' ? 'Nanfang' : store.code}</div>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5 pt-1">
-                        <button type="button" class="btn-copy-link py-2 px-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs cursor-pointer">複製網址</button>
-                        <button type="button" class="btn-show-qr py-2 px-2 rounded-lg bg-ikea-yellowLight hover:bg-ikea-yellow text-amber-950 font-bold text-xs cursor-pointer">QR Code</button>
-                        <button type="button" class="btn-preview-store py-2 px-2 rounded-lg bg-ikea-blue hover:bg-ikea-blueDark text-white font-bold text-xs cursor-pointer">預覽頁面</button>
-                    </div>
-                `;
-                card.querySelector('.btn-copy-link').addEventListener('click', () => {
-                    copyTextFallback(fullUrl);
-                    showToast(`已複製【${store.name}】專屬問卷網址`);
-                });
-                card.querySelector('.btn-show-qr').addEventListener('click', () => openQrModal(store, fullUrl));
-                card.querySelector('.btn-preview-store').addEventListener('click', () => {
-                    closeHrAdminModal();
-                    enterDedicatedStoreMode(store, true, true);
-                });
-                grid.appendChild(card);
-            });
-        }
-
-        function openQrModal(store, url) {
-            document.getElementById('qr-modal-title').textContent = `IKEA ${store.name} (${store.code}) 專屬問卷 QR Code`;
-            document.getElementById('qr-modal-url').textContent = url;
-            const box = document.getElementById('qrcode-canvas-box');
-            box.innerHTML = '';
-            if (typeof QRCode !== 'undefined') {
-                new QRCode(box, { text: url, width: 190, height: 190, colorDark: '#0058A3', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-            } else {
-                box.innerHTML = `<div class="p-4 text-xs text-gray-500">網址：${url}</div>`;
-            }
-            document.getElementById('qr-modal').classList.remove('hidden');
-        }
-
-        function loadCopyIntoEditorInputs() {
-            const c = appConfig.copy;
-            document.getElementById('edit-main-title').value = c.mainTitle;
-            document.getElementById('edit-sub-title').value = c.subTitle;
-            document.getElementById('edit-welcome-heading').value = c.welcomeHeading;
-            document.getElementById('edit-thankyou-heading').value = c.thankYouHeading;
-            document.getElementById('edit-welcome-desc').value = c.welcomeDesc;
-            document.getElementById('edit-privacy-notice').value = c.privacyNotice;
-        }
-
-        function handleSaveCustomCopy() {
-            appConfig.copy.mainTitle = document.getElementById('edit-main-title').value.trim() || 'IKEA Taiwan 求職者體驗問卷調查';
-            appConfig.copy.subTitle = document.getElementById('edit-sub-title').value.trim();
-            appConfig.copy.welcomeHeading = document.getElementById('edit-welcome-heading').value.trim();
-            appConfig.copy.thankYouHeading = document.getElementById('edit-thankyou-heading').value.trim();
-            appConfig.copy.welcomeDesc = document.getElementById('edit-welcome-desc').value.trim();
-            appConfig.copy.privacyNotice = document.getElementById('edit-privacy-notice').value.trim();
-            saveConfig();
-            applyCustomCopyToUI();
-            showToast('已儲存頁面文字設定並即時套用');
-        }
-
-        function renderEditorQuestionsList() {
-            const scope = runtimeState.editorScope;
-            const list = appConfig.questions[scope] || [];
-            const container = document.getElementById('editor-questions-list');
-            container.innerHTML = '';
-            if (list.length === 0) {
-                container.innerHTML = `<div class="p-4 rounded-xl bg-gray-50 text-center text-xs text-gray-500">此範圍目前沒有自訂題目，請使用下方表單新增。</div>`;
-                return;
-            }
-            const typeLabels = { likert: '5點量表', radio: '單選題', checkbox: '多選題', text: '開放簡答', khs_conditional: '高雄店二層連動題' };
-            list.forEach((q, index) => {
-                const row = document.createElement('div');
-                row.className = 'p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-2.5';
-                const showOptInput = ['radio', 'checkbox'].includes(q.type);
-                row.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="bg-ikea-blue text-white text-[11px] font-extrabold px-2 py-0.5 rounded">#${index + 1}</span>
-                            <span class="bg-white border border-gray-300 text-gray-700 text-[11px] font-bold px-2 py-0.5 rounded">${typeLabels[q.type] || q.type}</span>
-                            <label class="flex items-center gap-1 text-xs font-bold text-gray-600 cursor-pointer"><input type="checkbox" class="q-req-toggle accent-ikea-blue" ${q.required ? 'checked' : ''}> 必填</label>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <button type="button" class="q-move-up px-2 py-1 rounded bg-white border border-gray-300 text-xs font-bold hover:bg-gray-100 cursor-pointer" ${index === 0 ? 'disabled' : ''}>↑</button>
-                            <button type="button" class="q-move-down px-2 py-1 rounded bg-white border border-gray-300 text-xs font-bold hover:bg-gray-100 cursor-pointer" ${index === list.length - 1 ? 'disabled' : ''}>↓</button>
-                            <button type="button" class="q-delete px-2.5 py-1 rounded bg-red-50 text-red-600 border border-red-200 text-xs font-bold hover:bg-red-100 cursor-pointer">刪除</button>
-                        </div>
-                    </div>
-                    <input type="text" class="q-text-input w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-bold bg-white" value="${q.text.replace(/"/g, '&quot;')}">
-                    ${showOptInput ? `<div class="flex items-center gap-2"><span class="text-xs font-bold text-gray-500 whitespace-nowrap">選項：</span><input type="text" class="q-opts-input w-full rounded-lg border border-gray-300 px-3 py-1 text-xs bg-white" value="${(q.options || []).join(', ').replace(/"/g, '&quot;')}"></div>` : ''}
-                `;
-                row.querySelector('.q-text-input').addEventListener('change', (e) => { q.text = e.target.value.trim() || q.text; saveConfig(); showToast('已更新題目文字'); });
-                row.querySelector('.q-req-toggle').addEventListener('change', (e) => { q.required = e.target.checked; saveConfig(); showToast('已更新必填設定'); });
-                const optsInput = row.querySelector('.q-opts-input');
-                if (optsInput) optsInput.addEventListener('change', (e) => { q.options = e.target.value.split(/[,，]/).map(s => s.trim()).filter(Boolean); saveConfig(); showToast('已更新選項內容'); });
-                row.querySelector('.q-move-up').addEventListener('click', () => { if (index > 0) { [list[index - 1], list[index]] = [list[index], list[index - 1]]; saveConfig(); renderEditorQuestionsList(); } });
-                row.querySelector('.q-move-down').addEventListener('click', () => { if (index < list.length - 1) { [list[index], list[index + 1]] = [list[index + 1], list[index]]; saveConfig(); renderEditorQuestionsList(); } });
-                row.querySelector('.q-delete').addEventListener('click', () => { appConfig.questions[scope] = list.filter(item => item.id !== q.id); saveConfig(); renderEditorQuestionsList(); showToast('已刪除該題目'); });
-                container.appendChild(row);
-            });
-        }
-
-        function handleAddNewQuestion() {
-            const text = document.getElementById('new-q-text').value.trim();
-            const type = document.getElementById('new-q-type').value;
-            const required = document.getElementById('new-q-required').checked;
-            const rawOpts = document.getElementById('new-q-options').value;
-            if (!text) return showToast('請輸入新題目的文字內容');
-            const newQ = { id: 'custom_' + Date.now(), type, text, required };
-            if (['radio', 'checkbox'].includes(type)) {
-                const parsedOpts = rawOpts.split(/[,，]/).map(s => s.trim()).filter(Boolean);
-                if (parsedOpts.length < 2) return showToast('單選或多選題請至少輸入兩個選項');
-                newQ.options = parsedOpts;
-            }
-            const scope = runtimeState.editorScope;
-            if (!appConfig.questions[scope]) appConfig.questions[scope] = [];
-            appConfig.questions[scope].push(newQ);
-            saveConfig();
-            document.getElementById('new-q-text').value = '';
-            document.getElementById('new-q-options').value = '';
-            renderEditorQuestionsList();
-            showToast('已成功新增題目！');
-        }
-
-        function handleExportConfigJson() {
-            downloadBlob(JSON.stringify(appConfig, null, 2), `IKEA_TW_Survey_Config_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
-            showToast('已匯出問卷設定檔 (.json)');
-        }
-
-        function handleImportConfigJson(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (evt) => {
-                try {
-                    const parsed = JSON.parse(evt.target.result);
-                    if (parsed && parsed.copy && parsed.questions) {
-                        appConfig = parsed;
-                        saveConfig();
-                        loadCopyIntoEditorInputs();
-                        renderEditorQuestionsList();
-                        showToast('設定檔匯入成功！');
-                    } else showToast('設定檔格式不正確');
-                } catch (_) { showToast('無法解析 JSON 檔案'); }
-            };
-            reader.readAsText(file);
-        }
-
-        function handleResetDefaultConfig() {
-            appConfig = getDefaultConfig();
-            saveConfig();
-            loadCopyIntoEditorInputs();
-            renderEditorQuestionsList();
-            showToast('已恢復為系統預設題庫與文字');
-        }
-
-        function getFilteredSubmissions() {
-            const filterCode = document.getElementById('data-filter-store').value;
-            return filterCode === 'ALL' ? submissionsList : submissionsList.filter(s => s.storeCode === filterCode);
-        }
-
-        function renderAdminSubmissionsTable() {
-            const tbody = document.getElementById('admin-submissions-tbody');
-            tbody.innerHTML = '';
-            const filtered = getFilteredSubmissions();
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-gray-400">目前尚無符合條件的問卷紀錄</td></tr>`;
-                return;
-            }
-            filtered.forEach(s => {
-                const statusBadge = s.syncStatus === 'synced'
-                    ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">雲端已同步</span>'
-                    : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">待重試佇列</span>';
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-gray-50';
-                tr.innerHTML = `
-                    <td class="py-2.5 px-3 whitespace-nowrap text-gray-500">${s.time}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">${statusBadge}</td>
-                    <td class="py-2.5 px-3 font-extrabold text-ikea-blue whitespace-nowrap">${s.storeName} (${s.storeCode})</td>
-                    <td class="py-2.5 px-3 font-medium">${s.department}</td>
-                    <td class="py-2.5 px-3 text-gray-600">${s.roleInfo}</td>
-                    <td class="py-2.5 px-3 font-extrabold text-emerald-700">${s.commonAvg}</td>
-                    <td class="py-2.5 px-3 text-gray-700">${s.detailSummary}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function handleExportSubmissionsJson() {
-            downloadBlob(JSON.stringify(getFilteredSubmissions(), null, 2), `IKEA_TW_Candidate_Feedback_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
-            showToast('已匯出 JSON 報表');
-        }
-
-        function handleExportSubmissionsCsv() {
-            const headers = ['填寫時間', '同步狀態', '據點代碼', '分店名稱', '應徵部門', '職級與類別', '招募管道', '面試方式', '共通量表均分', '回答明細摘要'];
-            const rows = getFilteredSubmissions().map(s => [
-                `"${s.time}"`, `"${s.syncStatus || 'queued'}"`, `"${s.storeCode}"`, `"${s.storeName}"`,
-                `"${s.department}"`, `"${s.roleInfo}"`, `"${s.channel || ''}"`, `"${s.format || ''}"`,
-                `"${s.commonAvg}"`, `"${(s.detailSummary || '').replace(/"/g, '""')}"`
-            ].join(','));
-            downloadBlob('\uFEFF' + [headers.join(','), ...rows].join('\n'), `IKEA_TW_Candidate_Feedback_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
-            showToast('已匯出 CSV 報表');
-        }
-
-        function downloadBlob(content, filename, mimeType) {
-            const blob = new Blob([content], { type: mimeType });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        function copyTextFallback(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
         }
 
         let toastTimer = null;
