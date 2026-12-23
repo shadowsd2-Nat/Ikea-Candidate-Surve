@@ -85,8 +85,7 @@
                     <h1 id="header-main-title" class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">
                         IKEA Taiwan 求職者體驗問卷調查
                     </h1>
-                    <p id="header-sub-title" class="text-xs text-blue-100">
-                        Candidate Experience Survey · 完全匿名回饋
+                    <p id="header-sub-title" class="text-xs text-blue-100">                    
                     </p>
                 </div>
             </div>
@@ -119,7 +118,7 @@
                 </span>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-ikea-text">請選擇你本次面談的工作地點 / 分店</h2>
                 <p class="text-sm text-ikea-subtext mt-2 leading-relaxed">
-                    點選你面談的據點後，系統將進入該分店專屬的匿名體驗問卷頁面。
+                    此頁僅供管理員／測試切換；正式發放請直接使用各店專屬網址（例如 <code class="font-mono">?store=tcs</code> 或 <code class="font-mono">#/store/tas</code>），進入後會直接鎖定該店且無下拉選單。
                 </p>
 
                 <div id="landing-region-tabs" class="flex flex-wrap gap-2 mt-5 mb-4"></div>
@@ -153,7 +152,6 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                     </svg>
                     <p id="ui-privacy-notice" class="text-xs sm:text-sm text-emerald-900 font-medium leading-relaxed">
-                        本問卷採完全匿名填寫，不會收集您的姓名、電話、Email 或身分證字號，填寫結果僅供招募體驗優化分析，絕不影響您的面試與錄取評估。
                     </p>
                 </div>
             </div>
@@ -349,10 +347,7 @@
                         <p class="text-xs text-blue-100">雲端/離線佇列回覆 · CSV/JSON 匯出 · 各店 QR Code · 視覺化題庫編輯</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" id="btn-lock-hr-admin" class="text-xs font-bold bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full transition cursor-pointer">鎖定後台</button>
-                    <button type="button" id="btn-close-hr-admin" class="text-white/80 hover:text-white text-2xl font-bold leading-none px-2 cursor-pointer">&times;</button>
-                </div>
+                <button type="button" id="btn-close-hr-admin" class="text-white/80 hover:text-white text-2xl font-bold leading-none px-2 cursor-pointer">&times;</button>
             </div>
 
             <!-- Admin Tabs Bar -->
@@ -448,7 +443,7 @@
                     <div class="bg-ikea-blueLight border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-ikea-blue space-y-1">
                         <p class="font-extrabold">💡 各店獨立專屬頁面運作說明：</p>
                         <p class="text-gray-700">
-                            網址帶上 <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-ikea-blue">?store=店別代碼</code>（例如 <code class="font-mono">?store=TCS</code>、<code class="font-mono">?store=KHS</code>、<code class="font-mono">?store=Nanfang</code>）即可直接鎖定該分店頁面與專屬題組，求職者無需選店。
+                            每間店各自擁有獨立專屬網址（支援 <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-mono text-ikea-blue">?store=代碼</code> 與 <code class="font-mono">#/store/代碼</code>，未來若要拆成獨立子路徑 <code class="font-mono">/store/tcs/</code> 也可直接對應）。求職者開啟專屬連結後會直接鎖定該店，不會出現下拉選店。
                         </p>
                     </div>
                     <div id="admin-store-links-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -600,34 +595,19 @@
         const STORAGE_KEY_SUBMISSIONS = 'iktw_survey_submissions_v3';
         const STORAGE_KEY_RETRY_QUEUE = 'iktw_survey_retry_queue_v1';
 
-        const DEFAULT_FIREBASE_CONFIG = {
-            apiKey: 'AIzaSyDQmQJRACWAg9c6Z_8dvuzyJu8GOXMrulk',
-            authDomain: 'ikea-tw-survey.firebaseapp.com',
-            projectId: 'ikea-tw-survey',
-            storageBucket: 'ikea-tw-survey.firebasestorage.app',
-            messagingSenderId: '993595495840',
-            appId: '1:993595495840:web:ffbbdfd5edb19b243900c5'
-        };
-
-        // 預設 HR PIN: 123456（部署前請改為你們自己的 SHA-256 雜湊）
-        const HR_ADMIN_PIN_HASH = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
-        const HR_SESSION_KEY = 'iktw_hr_auth_until';
-        let hrFailedAttempts = 0;
-        let hrLockUntil = 0;
-
         const STORES = [
-            { code: 'TAS', aliases: ['tas'], name: '敦化店', enName: 'Taipei City Shop', region: '北區', deptType: 'STORE' },
-            { code: 'NHS', aliases: ['nhs'], name: '內湖店', enName: 'Neihu Store', region: '北區', deptType: 'STORE' },
-            { code: 'HCS', aliases: ['hcs'], name: '新莊店', enName: 'Hsinchuang Store', region: '北區', deptType: 'STORE' },
-            { code: 'XDS', aliases: ['xds'], name: '新店店', enName: 'Xindian Store', region: '北區', deptType: 'STORE' },
-            { code: 'TYS', aliases: ['tys'], name: '桃園店', enName: 'Taoyuan Store', region: '桃竹區', deptType: 'STORE' },
-            { code: 'PUOP', aliases: ['puop'], name: '新竹店', enName: 'Hsinchu Pick-up & Order Point', region: '桃竹區', deptType: 'STORE' },
-            { code: 'TCS', aliases: ['tcs'], name: '台中店', enName: 'Taichung Store', region: '中區', deptType: 'STORE' },
-            { code: 'Chiayi', aliases: ['chiayi'], name: '嘉義店', enName: 'Chiayi City Shop', region: '南區', deptType: 'STORE' },
-            { code: 'KHS', aliases: ['khs'], name: '高雄店', enName: 'Kaohsiung Store', region: '南區', deptType: 'STORE' },
-            { code: '南紡', aliases: ['nanfang', 'tn', 'tainan', '南紡'], name: '台南店', enName: 'Tainan Store', region: '南區', deptType: 'STORE' },
-            { code: 'FFC', aliases: ['ffc'], name: '觀音物流中心', enName: 'Guanyin Central Fulfillment', region: '物流中心', deptType: 'FFC' },
-            { code: 'SO', aliases: ['so'], name: '總辦公室', enName: 'Service Office', region: '總辦公室', deptType: 'SO' }
+            { code: 'TAS', aliases: ['tas'], name: '台北城市店-小巨蛋', enName: 'Taipei City Shop', region: '北區', deptType: 'STORE', slug: 'tas', active: true },
+            { code: 'NHS', aliases: ['nhs'], name: '內湖店', enName: 'Neihu Store', region: '北區', deptType: 'STORE', slug: 'nhs', active: true },
+            { code: 'HCS', aliases: ['hcs'], name: '新莊店', enName: 'Hsinchuang Store', region: '北區', deptType: 'STORE', slug: 'hcs', active: true },
+            { code: 'XDS', aliases: ['xds'], name: '新店店', enName: 'Xindian Store', region: '北區', deptType: 'STORE', slug: 'xds', active: true },
+            { code: 'TYS', aliases: ['tys'], name: '桃園店', enName: 'Taoyuan Store', region: '桃竹區', deptType: 'STORE', slug: 'tys', active: true },
+            { code: 'PUOP', aliases: ['puop'], name: 'Pick-up & Order Point', enName: 'Pick-up & Order Point', region: '桃竹區', deptType: 'STORE', slug: 'puop', active: true },
+            { code: 'TCS', aliases: ['tcs'], name: '台中店', enName: 'Taichung Store', region: '中區', deptType: 'STORE', slug: 'tcs', active: true },
+            { code: 'CYC', aliases: ['cyc', 'chiayi'], name: '嘉義店', enName: 'Chiayi City Shop', region: '南區', deptType: 'STORE', slug: 'cyc', active: true },
+            { code: 'KHS', aliases: ['khs'], name: '高雄店', enName: 'Kaohsiung Store', region: '南區', deptType: 'STORE', slug: 'khs', active: true },
+            { code: '南紡', aliases: ['nanfang', 'tn', 'tainan', '南紡'], name: '台南店', enName: 'Tainan Store', region: '南區', deptType: 'STORE', slug: 'nanfang', active: true },
+            { code: 'FFC', aliases: ['ffc'], name: '觀音物流中心', enName: 'Guanyin Central Fulfillment', region: '物流中心', deptType: 'FFC', slug: 'ffc', active: true },
+            { code: 'SO', aliases: ['so'], name: '總辦公室', enName: 'Service Office', region: '總辦公室', deptType: 'SO', slug: 'so', active: true }
         ];
 
         const DEPARTMENTS_BY_TYPE = {
@@ -638,7 +618,7 @@
 
         const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', 'Leadership Team'];
         const EMP_TYPES = ['全職', '兼職', '短期兼職', '實習'];
-        const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS', '兩者皆是'];
+        const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
         function getDefaultConfig() {
             return {
@@ -699,10 +679,10 @@
                         { id: 'tys_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
                     ],
                     PUOP: [
-                        { id: 'puop_1', type: 'likert', text: '新竹店據點的交通便利性與面談環境讓你感到舒適自在', required: true },
+                        { id: 'puop_1', type: 'likert', text: 'Pick-up & Order Point 據點的交通便利性與面談環境讓你感到舒適自在', required: true },
                         { id: 'puop_2', type: 'radio', text: '面試中對於排班制度與團隊合作模式的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
                     ],
-                    Chiayi: [
+                    CYC: [
                         { id: 'cy_1', type: 'likert', text: '嘉義店據點的交通便利性與面談環境讓你感到舒適自在', required: true },
                         { id: 'cy_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
                     ],
@@ -763,32 +743,26 @@
 
         async function initFirebaseIfConfigured() {
             const rawCfg = localStorage.getItem(STORAGE_KEY_FIREBASE_CFG);
-            let cfg = DEFAULT_FIREBASE_CONFIG;
-            if (rawCfg) {
-                try {
-                    const parsed = JSON.parse(rawCfg);
-                    if (parsed && parsed.projectId && parsed.apiKey) cfg = parsed;
-                } catch (_) {}
+            if (!rawCfg) {
+                firestoreReady = false;
+                firestoreDb = null;
+                updateCloudBadge();
+                return;
             }
             try {
+                const cfg = JSON.parse(rawCfg);
+                if (!cfg || !cfg.projectId || !cfg.apiKey) throw new Error('Invalid Firebase config');
                 const app = getApps().length ? getApps()[0] : initializeApp(cfg);
+                const auth = getAuth(app);
+                await signInAnonymously(auth);
                 firestoreDb = getFirestore(app);
                 firestoreReady = true;
-
-                try {
-                    const auth = getAuth(app);
-                    await signInAnonymously(auth);
-                } catch (authErr) {
-                    console.warn('Auth 略過（不中斷 Firestore）:', authErr?.code || authErr?.message);
-                }
-
                 updateCloudBadge();
                 await flushRetryQueue();
                 await syncSubmissionsFromCloud(true);
             } catch (err) {
                 console.warn('Firebase init fallback:', err);
                 firestoreReady = false;
-                firestoreDb = null;
                 updateCloudBadge();
             }
         }
@@ -861,8 +835,31 @@
 
         function findStoreByParam(param) {
             if (!param) return null;
-            const norm = param.trim().toLowerCase();
-            return STORES.find(s => s.code.toLowerCase() === norm || (s.aliases || []).includes(norm)) || null;
+            const norm = decodeURIComponent(param).trim().toLowerCase();
+            return STORES.find(s =>
+                (s.active !== false) && (
+                    s.code.toLowerCase() === norm ||
+                    (s.slug && s.slug.toLowerCase() === norm) ||
+                    (s.aliases || []).includes(norm)
+                )
+            ) || null;
+        }
+
+        function extractStoreFromLocation() {
+            const params = new URLSearchParams(window.location.search);
+            const fromQuery = params.get('store');
+            if (fromQuery) return fromQuery;
+
+            const hash = (window.location.hash || '').replace(/^#/, '');
+            const hashMatch = hash.match(/^(?:\/?store[=/])?([a-zA-Z0-9_-]+)$/i);
+            if (hashMatch) return hashMatch[1];
+
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            const storeIdx = pathParts.findIndex(p => p.toLowerCase() === 'store' || p.toLowerCase() === 's');
+            if (storeIdx !== -1 && pathParts[storeIdx + 1]) {
+                return pathParts[storeIdx + 1];
+            }
+            return null;
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -870,12 +867,12 @@
             bindCoreUIEvents();
             updateQueueBadge();
             resolveInitialRoute();
+            window.addEventListener('hashchange', resolveInitialRoute);
             await initFirebaseIfConfigured();
         });
 
         function resolveInitialRoute() {
-            const params = new URLSearchParams(window.location.search);
-            const matchedStore = findStoreByParam(params.get('store'));
+            const matchedStore = findStoreByParam(extractStoreFromLocation());
             if (matchedStore) {
                 enterDedicatedStoreMode(matchedStore, true, false);
             } else {
@@ -1365,11 +1362,6 @@
             });
 
             document.getElementById('btn-open-hr-admin').addEventListener('click', () => openHrAdminModal('data'));
-            document.getElementById('btn-lock-hr-admin').addEventListener('click', () => {
-                sessionStorage.removeItem(HR_SESSION_KEY);
-                document.getElementById('hr-admin-modal').classList.add('hidden');
-                showToast('已鎖定 HR 後台');
-            });
             document.getElementById('btn-close-hr-admin').addEventListener('click', closeHrAdminModal);
             document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab)));
 
@@ -1388,9 +1380,9 @@
             });
             document.getElementById('btn-clear-firebase').addEventListener('click', async () => {
                 localStorage.removeItem(STORAGE_KEY_FIREBASE_CFG);
-                document.getElementById('input-firebase-config').value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+                document.getElementById('input-firebase-config').value = '';
                 await initFirebaseIfConfigured();
-                showToast('已清除自訂設定並還原預設 Firebase 連線');
+                showToast('已清除 Firebase 設定');
             });
             document.getElementById('btn-retry-queue').addEventListener('click', async () => {
                 if (!firestoreReady) return showToast('請先設定並連線 Firebase Firestore');
@@ -1421,36 +1413,7 @@
             document.getElementById('btn-print-qr').addEventListener('click', () => window.print());
         }
 
-        async function sha256Hex(str) {
-            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function isHrSessionValid() {
-            const until = Number(sessionStorage.getItem(HR_SESSION_KEY) || '0');
-            return Date.now() < until;
-        }
-
-        async function openHrAdminModal(initialTab = 'data') {
-            if (!isHrSessionValid()) {
-                if (Date.now() < hrLockUntil) {
-                    const sec = Math.ceil((hrLockUntil - Date.now()) / 1000);
-                    return showToast(`嘗試次數過多，請 ${sec} 秒後再試`);
-                }
-                const inputPin = window.prompt('請輸入 HR 後台 PIN 碼：');
-                if (inputPin === null) return;
-                const hash = await sha256Hex(inputPin.trim());
-                if (hash !== HR_ADMIN_PIN_HASH) {
-                    hrFailedAttempts++;
-                    if (hrFailedAttempts >= 5) {
-                        hrLockUntil = Date.now() + 60000;
-                        hrFailedAttempts = 0;
-                    }
-                    return showToast('PIN 碼錯誤');
-                }
-                hrFailedAttempts = 0;
-                sessionStorage.setItem(HR_SESSION_KEY, String(Date.now() + 30 * 60 * 1000));
-            }
+        function openHrAdminModal(initialTab = 'data') {
             document.getElementById('hr-admin-modal').classList.remove('hidden');
             populateAdminSelectors();
             switchAdminTab(initialTab);
@@ -1512,9 +1475,10 @@
         }
 
         function getStoreDedicatedUrl(storeCode) {
+            const store = STORES.find(s => s.code === storeCode);
+            const slug = store ? (store.slug || store.code.toLowerCase()) : storeCode.toLowerCase();
             const base = window.location.href.split('?')[0].split('#')[0];
-            const queryCode = storeCode === '南紡' ? 'Nanfang' : storeCode;
-            return `${base}?store=${encodeURIComponent(queryCode)}`;
+            return `${base}?store=${encodeURIComponent(slug)}`;
         }
 
         function renderAdminStoreLinks() {
