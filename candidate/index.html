@@ -73,7 +73,7 @@
                         IKEA Taiwan 求職者體驗問卷調查
                     </h1>
                     <p id="header-sub-title" class="text-xs text-blue-100">
-                        Candidate Experience Survey · 完全匿名回饋
+                        Candidate Experience Survey · 招募體驗回饋
                     </p>
                 </div>
             </div>
@@ -137,7 +137,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                     </svg>
                     <p id="ui-privacy-notice" class="text-xs sm:text-sm text-emerald-900 font-medium leading-relaxed">
-                        本問卷採完全匿名填寫，不會收集您的姓名、電話、Email 或身分證字號，填寫結果僅供招募體驗優化分析，絕不影響您的面試與錄取評估。
+                        本問卷採填寫結果僅供招募體驗優化分析，不會影響您的面試與錄取評估。
                     </p>
                 </div>
             </div>
@@ -239,10 +239,10 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
                             <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
-                            <h3 id="store-specific-heading" class="text-lg sm:text-xl font-extrabold text-ikea-text">分店專屬體驗問題</h3>
+                            <h3 id="store-specific-heading" class="text-lg sm:text-xl font-extrabold text-ikea-text">分店補充體驗問題</h3>
                         </div>
                         <span id="store-specific-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-ikea-yellowLight text-amber-900 border border-amber-300">
-                            專屬題組
+                            補充題組
                         </span>
                     </div>
                     <div id="store-specific-questions-container" class="space-y-5"></div>
@@ -270,7 +270,7 @@
                     </button>
                     <button type="submit" id="btn-submit-survey"
                         class="w-full sm:w-auto px-10 py-4 rounded-full bg-ikea-blue hover:bg-ikea-blueDark text-white font-extrabold text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span id="submit-btn-label">送出匿名體驗問卷</span>
+                        <span id="submit-btn-label"></span>
                         <svg class="w-5 h-5 text-ikea-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                         </svg>
@@ -292,7 +292,7 @@
                 </span>
                 <h2 id="ui-thankyou-heading" class="text-2xl sm:text-3xl font-extrabold text-ikea-text">非常感謝你的寶貴回饋！</h2>
                 <p id="ui-thankyou-desc" class="text-sm text-ikea-subtext mt-2 max-w-lg mx-auto leading-relaxed">
-                    我們已收到你的匿名面試回饋。你的每一則意見都將幫助 IKEA 持續打造更溫暖、透明的求職體驗。
+你的每一則意見都將幫助 IKEA 持續打造更溫暖、透明的求職體驗。
                 </p>
                 <p id="submission-sync-status" class="text-xs font-bold text-emerald-700 mt-2"></p>
             </div>
@@ -367,73 +367,195 @@
 
         const DEFAULT_COPY = {
             mainTitle: 'IKEA Taiwan 求職者體驗問卷調查',
-            subTitle: 'Candidate Experience Survey · 完全匿名回饋',
+            subTitle: 'Candidate Experience Survey · 招募體驗回饋',
             welcomeHeading: '你的真實感受，幫助我們創造更好的工作體驗',
             welcomeDesc: '感謝你撥冗參與面試！請依據你本次的真實感受填寫以下問卷，整個過程僅需約 3 分鐘。',
-            privacyNotice: '本問卷採完全匿名填寫，不會收集您的姓名、電話、Email 或身分證字號，填寫結果僅供招募體驗優化分析，絕不影響您的面試與錄取評估。',
+            privacyNotice: '本問卷採填寫結果僅供招募體驗優化分析，不會影響您的面試與錄取評估。',
             thankYouHeading: '非常感謝你的寶貴回饋！'
         };
 
         const DEFAULT_QUESTIONS = {
             COMMON: [
-                { id: 'c_1', type: 'likert', text: '整個職位申請過程方便且有效率', required: true },
-                { id: 'c_2', type: 'likert', text: '抵達面試現場（或視訊會議）時，感受到溫暖與受歡迎的氛圍', required: true },
-                { id: 'c_3', type: 'likert', text: '面試過程中，我有充足的機會展現自己的能力與優點', required: true },
-                { id: 'c_4', type: 'likert', text: '整體面試過程讓我感到滿意且自在', required: true },
-                { id: 'c_5', type: 'likert', text: '招募資訊與職務內容的傳達清楚明確', required: true },
-                { id: 'c_6', type: 'likert', text: '面試結束後，我非常希望能加入 IKEA 並願意推薦給親友', required: true },
-                { id: 'c_7', type: 'text', text: '其他想對招募團隊或面試官說的建議與鼓勵（選填）', required: false }
-            ],
-            TCS: [
-                { id: 'tcs_1', type: 'likert', text: '面試官準備度：面試官是否做好充足準備，且互動親切有溫度？', required: true },
-                { id: 'tcs_2', type: 'radio', text: '測驗與筆試體驗：本次面試若有筆試/線上測驗，時間安排與現場環境是否合宜？', options: ['非常合宜，時間與環境都很舒適', '尚可，時間略緊湊或設備有改善空間', '本次面試無安排測驗'], required: true },
-                { id: 'tcs_3', type: 'text', text: '在台中店面試過程中，是否有讓你印象深刻的地方？（選填）', required: false }
-            ],
-            KHS: [
-                { id: 'khs_1', type: 'radio', text: '面試前你逛過 IKEA 高雄店嗎？', options: ['有逛過', '沒有逛過'], required: true },
-                { id: 'khs_2', type: 'khs_conditional', text: '面談結束了，你願意加入 IKEA 嗎？', options: ['願意', '考慮中', '不願意'], required: true },
-                { id: 'khs_3', type: 'text', text: '請用一句話或一個詞，來形容你對 IKEA 的感覺：', required: false }
-            ],
-            SO: [
-                { id: 'so_1', type: 'radio', text: '本次總辦公室面談屬於哪一個招募階段？', options: ['初試 (HR 招募團隊)', '二試 (用人主管)', '決選 (高階主管 / 跨部門)', '多輪整合面談'], required: true },
-                { id: 'so_2', type: 'likert', text: '跨部門或視訊面談的連線品質、時程協調與職責範疇 (JD) 說明是否清晰順暢？', required: true }
-            ],
-            FFC: [
-                { id: 'ffc_1', type: 'radio', text: '觀音物流中心的班別（早/中/夜班與津貼）、作業環境與安全規範說明是否清楚？', options: ['非常清楚，皆已充分了解', '部分清楚，希望更深入了解現場環境', '說明尚不夠明確'], required: true },
-                { id: 'ffc_2', type: 'radio', text: '交通車接駁路線與員工供餐福利說明是否清楚？', options: ['非常清楚', '尚可，仍想確認接駁細節', '面試中較少提及'], required: true }
-            ],
-            TAS: [
-                { id: 'tas_1', type: 'radio', text: '前往台北城市店-小巨蛋面試時，報到動線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                { id: 'tas_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-            ],
-            NHS: [
-                { id: 'nhs_1', type: 'radio', text: '前往內湖店面試時，員工通道與警衛室報到指引是否清晰？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                { id: 'nhs_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表與聯絡窗口？', options: ['有明確告知時間與窗口', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-            ],
-            HCS: [
-                { id: 'hcs_1', type: 'radio', text: '前往新莊店面試時，報到路線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                { id: 'hcs_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-            ],
-            XDS: [
-                { id: 'xds_1', type: 'radio', text: '前往新店店（捷運共構商場）面試時，報到路線指引是否清晰？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                { id: 'xds_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-            ],
-            TYS: [
-                { id: 'tys_1', type: 'radio', text: '前往桃園店面試時，報到動線指引是否清晰好找？', options: ['非常清晰好找', '稍微花了一點時間尋找', '本次為視訊面試'], required: true },
-                { id: 'tys_2', type: 'radio', text: '面試結束時，是否有明確告知後續錄取通知時間表？', options: ['有明確告知時間表', '有提及會再聯繫，但無明確日期', '未特別說明'], required: true }
-            ],
-            PUOP: [
-                { id: 'puop_1', type: 'likert', text: 'Pick-up & Order Point 據點的交通便利性與面談環境讓你感到舒適自在', required: true },
-                { id: 'puop_2', type: 'radio', text: '面試中對於排班制度與團隊合作模式的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
-            ],
-            CYC: [
-                { id: 'cy_1', type: 'likert', text: '嘉義店據點的交通便利性與面談環境讓你感到舒適自在', required: true },
-                { id: 'cy_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
-            ],
-            '南紡': [
-                { id: 'tn_1', type: 'likert', text: '台南店（南紡購物中心）據點的報到指引與面談環境讓你感到舒適自在', required: true },
-                { id: 'tn_2', type: 'radio', text: '面試中對於排班制度與工作內容的說明是否清楚？', options: ['非常清楚', '大致了解', '仍有疑問'], required: true }
-            ]
+            {
+                        "id": "c_1",
+                        "type": "likert",
+                        "text": "我認為申請職位過程中十分方便及有效率 (I found the application process convenient and efficient)",
+                        "required": true
+            },
+            {
+                        "id": "c_2",
+                        "type": "likert",
+                        "text": "抵達面試地點時，感受到溫暖歡迎的氛圍 (I feel welcome when I arrive to the interview venue)",
+                        "required": true
+            },
+            {
+                        "id": "c_3",
+                        "type": "likert",
+                        "text": "在面試過程中我有機會展現自己的能力和優點 (I get a chance to demonstrate my ability and strength during the interview)",
+                        "required": true
+            },
+            {
+                        "id": "c_4",
+                        "type": "likert",
+                        "text": "整體而言，我對這次面試的經驗感到滿意和自在 (Overall, I found the interview experience satisfied and comfortable)",
+                        "required": true
+            },
+            {
+                        "id": "c_5",
+                        "type": "likert",
+                        "text": "面試後我很想加入 IKEA (I am keen on joining IKEA family after the interview)",
+                        "required": true
+            },
+            {
+                        "id": "c_6",
+                        "type": "likert",
+                        "text": "整體而言，我在整個由了解 IKEA 職位描述到面試的招募過程中獲得了很好的體驗",
+                        "required": true
+            },
+            {
+                        "id": "c_7",
+                        "type": "likert",
+                        "text": "我會推薦 IKEA 作為理想工作的地方 (I would recommend IKEA as a great place to work)",
+                        "required": true
+            },
+            {
+                        "id": "q_mode",
+                        "type": "radio",
+                        "text": "你是採用甚麼方式進行面試？ (Which kind of interview have you conducted?)",
+                        "options": [
+                                    "面對面面試 Face to face interview",
+                                    "視訊面試 TEAMS interview",
+                                    "兩者皆是 Both"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "q_jd_ad",
+                        "type": "likert",
+                        "text": "清楚了解職位說明與要求：招募廣告 (Job advertisement)",
+                        "required": true
+            },
+            {
+                        "id": "q_jd_pc",
+                        "type": "likert",
+                        "text": "清楚了解職位說明與要求：收到人才與文化部的電話/email/簡訊",
+                        "required": true
+            },
+            {
+                        "id": "q_jd_int",
+                        "type": "likert",
+                        "text": "清楚了解職位說明與要求：面試期間 (During the Interview)",
+                        "required": true
+            },
+            {
+                        "id": "q_info_sched",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：面試安排 (Interview schedule)",
+                        "required": true
+            },
+            {
+                        "id": "q_info_loc",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：面試地點 (Interview location)",
+                        "required": true
+            },
+            {
+                        "id": "q_info_val",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：IKEA 文化與價值觀 (IKEA Culture & Value)",
+                        "required": true
+            },
+            {
+                        "id": "q_info_next",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：面試後下一步的招募流程（申請狀態或時間表）",
+                        "required": true
+            },
+            {
+                        "id": "q_platform",
+                        "type": "checkbox",
+                        "text": "你在哪些平台上申請職位？ (On which platforms did you apply for this job role?)",
+                        "options": [
+                                    "就業博覽會",
+                                    "104",
+                                    "其他 Others",
+                                    "1111",
+                                    "內部員工介紹",
+                                    "LinkedIn",
+                                    "學校招募會/就業輔導處",
+                                    "各縣市就業服務處",
+                                    "小雞上工"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "q_wait_time",
+                        "type": "radio",
+                        "text": "從職位申請到收到面試邀請，整個過程一共花了多久時間？",
+                        "options": [
+                                    "少於一星期 Less than 1 week",
+                                    "一至兩星期 1-2 weeks",
+                                    "超過兩星期 More than 2 weeks"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "q_duration",
+                        "type": "radio",
+                        "text": "這次的面試一共花了多長時間？ (How long did it take for the interview?)",
+                        "options": [
+                                    "1.5小時或以上 1.5 hours or above",
+                                    "30分鐘 以內 within 30 minutes",
+                                    "30分鐘至1小時 30 minutes to 1 hour",
+                                    "1小時至1.5小時 1 hour to 1.5 hours"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "q_grade",
+                        "type": "radio",
+                        "text": "你申請的職位類型 (Job Grade you applied)",
+                        "options": [
+                                    "Team Leader (Store) / Leader (Service Office)",
+                                    "Co-worker/ Specialist/ Assistant",
+                                    "Shopkeeper/Manager",
+                                    "Leadership Team (Director/Dept. Head)"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "q_emp",
+                        "type": "radio",
+                        "text": "你申請的職位類別 (Employment Type you applied)",
+                        "options": [
+                                    "全職 Full Time",
+                                    "兼職 Part Time",
+                                    "短期兼職Temporary Part Time",
+                                    "實習 Internship"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "q_age",
+                        "type": "radio",
+                        "text": "年齡 (Age Group)",
+                        "options": [
+                                    "25-34",
+                                    "45-54",
+                                    "<24",
+                                    "55-64",
+                                    "35-44",
+                                    "65+"
+                        ],
+                        "required": true
+            },
+            {
+                        "id": "c_7_comment",
+                        "type": "text",
+                        "text": "你認為整體的招募體驗如何？（最欣賞的地方、需要改進的地方等）",
+                        "required": false
+            }
+]
         };
 
         let retryQueue = loadRetryQueue();
@@ -631,9 +753,9 @@
             document.getElementById('progress-bar-container').classList.remove('hidden');
 
             renderSection1Fields(store);
-            renderDynamicQuestionList('store-specific-questions-container', DEFAULT_QUESTIONS[store.code] || []);
-            document.getElementById('store-specific-heading').textContent = `${store.name} (${store.code}) 專屬體驗問題`;
-            document.getElementById('store-specific-badge').textContent = `${store.name} 專屬題組`;
+            const storeSpecificEl = document.getElementById('store-specific-questions-container')?.closest('section,div[id*="store-specific"]'); if (storeSpecificEl) storeSpecificEl.classList.add('hidden');
+            document.getElementById('store-specific-heading').textContent = `${store.name} (${store.code}) 補充體驗問題`;
+            document.getElementById('store-specific-badge').textContent = `${store.name} 補充題組`;
 
             renderDynamicQuestionList('common-questions-container', DEFAULT_QUESTIONS.COMMON || []);
             updateProgress();
@@ -884,7 +1006,7 @@
 
         function updateProgress() {
             if (!runtimeState.activeStore) return;
-            const storeQs = DEFAULT_QUESTIONS[runtimeState.activeStore.code] || [];
+            const storeQs = [];
             const commonQs = DEFAULT_QUESTIONS.COMMON || [];
             const allReq = [...storeQs, ...commonQs].filter(q => q.required);
             const totalReq = 5 + allReq.length;
@@ -935,7 +1057,7 @@
             }
 
             const store = runtimeState.activeStore;
-            const storeQs = DEFAULT_QUESTIONS[store.code] || [];
+            const storeQs = [];
             const commonQs = DEFAULT_QUESTIONS.COMMON || [];
             [...storeQs, ...commonQs].forEach(q => {
                 if (q.required && !isDynamicQuestionAnswered(q)) {
@@ -1014,7 +1136,7 @@
             }
 
             btn.disabled = false;
-            label.textContent = '送出匿名體驗問卷';
+
 
             document.getElementById('dedicated-survey-view').classList.add('hidden');
             document.getElementById('thank-you-view').classList.remove('hidden');
@@ -1022,7 +1144,7 @@
                 <div class="flex justify-between border-b border-gray-200 pb-2"><span class="text-gray-500">面談據點</span><span class="font-extrabold text-ikea-blue">${record.storeName} (${record.storeCode})</span></div>
                 <div class="flex justify-between border-b border-gray-200 pb-2"><span class="text-gray-500">應徵部門</span><span class="font-bold text-ikea-text">${record.department}</span></div>
                 <div class="flex justify-between border-b border-gray-200 pb-2"><span class="text-gray-500">共通體驗均分</span><span class="font-extrabold text-emerald-700">${record.commonAvg} / 5.00 分</span></div>
-                <div class="pt-1"><span class="text-gray-500 block mb-1">填寫摘要（完全匿名）</span><span class="text-xs font-bold text-gray-800 bg-white p-2.5 rounded-lg border border-gray-200 block">${record.detailSummary}</span></div>
+                <div class="pt-1"><span class="text-gray-500 block mb-1">填寫摘要（體驗回饋）</span><span class="text-xs font-bold text-gray-800 bg-white p-2.5 rounded-lg border border-gray-200 block">${record.detailSummary}</span></div>
             `;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
