@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan HR 後台管理中心 v3 | Role-Based Portal</title>
+    <title>IKEA Taiwan HR 後台管理中心 v6 | Role-Based Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
             <div class="flex items-center gap-3">
                 <span class="border-2 border-ikea-yellow text-ikea-yellow font-black px-3 py-0.5 rounded-full text-lg">IKEA</span>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v3）</h1>
+                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v6）</h1>
                     <p class="text-xs text-blue-100">全部據點連結與 QR Code · 逐題分數展開 · 共通＋單店題庫彈性擴充</p>
                 </div>
             </div>
@@ -66,9 +66,13 @@
                         <h2 class="text-base font-extrabold text-ikea-blue">各據點問卷連結與 QR Code</h2>
                         <p class="text-xs text-gray-500">可一鍵複製專屬連結或產生 QR Code 供現場張貼（依目前登入角色顯示授權據點）。</p>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <label class="text-xs font-bold text-gray-600">基底網址：</label>
-                        <input id="base-survey-url" type="text" class="rounded-lg border border-gray-300 px-2.5 py-1.5 text-xs w-72 sm:w-96 bg-gray-50" value="https://shadowsd2-nat.github.io/Ikea-Candidate-Surve/">
+                        <input id="base-survey-url" type="text" class="rounded-lg border border-gray-300 px-2.5 py-1.5 text-xs w-64 sm:w-80 bg-gray-50" value="https://shadowsd2-nat.github.io/Ikea-Candidate-Surve/">
+                        <select id="link-mode" class="rounded-lg border border-gray-300 px-2 py-1.5 text-xs font-bold bg-white">
+                            <option value="dynamic" selected>動態參數 (?store=)</option>
+                            <option value="legacy">舊版靜態 (/stores/*.html)</option>
+                        </select>
                         <button type="button" id="btn-rebuild-links" class="px-3 py-1.5 rounded-lg bg-ikea-blueLight text-ikea-blue text-xs font-extrabold cursor-pointer">更新連結</button>
                     </div>
                 </div>
@@ -400,8 +404,12 @@
 
         function buildStoreUrl(code) {
             const base = document.getElementById('base-survey-url').value.trim().replace(/\/+$/, '');
-            const slug = STORE_SLUGS[code] || code.toLowerCase();
-            return `${base}/candidate/stores/${slug}.html`;
+            const mode = document.getElementById('link-mode')?.value || 'dynamic';
+            if (mode === 'legacy') {
+                const slug = STORE_SLUGS[code] || code.toLowerCase();
+                return `${base}/candidate/stores/${slug}.html`;
+            }
+            return `${base}/candidate/index.html?store=${encodeURIComponent(code)}`;
         }
 
         function renderStoreLinksGrid() {
