@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan HR 後台管理中心 | Role-Based Portal</title>
+    <title>IKEA Taiwan HR 後台管理中心 v3 | Role-Based Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -21,12 +22,12 @@
 </head>
 <body class="bg-ikea-bg text-gray-900 min-h-screen flex flex-col">
     <header class="bg-ikea-blue text-white sticky top-0 z-30 shadow">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <span class="border-2 border-ikea-yellow text-ikea-yellow font-black px-3 py-0.5 rounded-full text-lg">IKEA</span>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版）</h1>
-                    <p class="text-xs text-blue-100">Firestore RBAC · 動態查詢、題庫管理與分權指派</p>
+                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v3）</h1>
+                    <p class="text-xs text-blue-100">全部據點連結與 QR Code · 逐題分數展開 · 共通＋單店題庫彈性擴充</p>
                 </div>
             </div>
             <div id="auth-bar" class="hidden items-center gap-3">
@@ -37,7 +38,7 @@
         </div>
     </header>
 
-    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-grow">
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-grow space-y-6">
         <!-- Login View -->
         <section id="login-view" class="max-w-md mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow border border-gray-200 mt-8">
             <h2 class="text-xl font-extrabold text-ikea-blue mb-1">HR 後台登入</h2>
@@ -58,7 +59,23 @@
 
         <!-- Dashboard View -->
         <section id="dashboard-view" class="hidden space-y-6">
-            <!-- Dynamic Query Panel (No KPI summary cards) -->
+            <!-- 1. 全部據點連結與 QR Code 總覽 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-xs space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-extrabold text-ikea-blue">各據點問卷連結與 QR Code</h2>
+                        <p class="text-xs text-gray-500">可一鍵複製專屬連結或產生 QR Code 供現場張貼（依目前登入角色顯示授權據點）。</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-bold text-gray-600">基底網址：</label>
+                        <input id="base-survey-url" type="text" class="rounded-lg border border-gray-300 px-2.5 py-1.5 text-xs w-72 sm:w-96 bg-gray-50" value="https://shadowsd2-nat.github.io/Ikea-Candidate-Surve/">
+                        <button type="button" id="btn-rebuild-links" class="px-3 py-1.5 rounded-lg bg-ikea-blueLight text-ikea-blue text-xs font-extrabold cursor-pointer">更新連結</button>
+                    </div>
+                </div>
+                <div id="store-links-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- 動態條件查詢列 -->
             <div class="bg-white rounded-2xl p-5 border-l-4 border-ikea-yellow shadow-xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="text-sm">
@@ -68,7 +85,7 @@
                     <div class="flex items-center gap-2">
                         <button id="btn-query" class="px-4 py-2 rounded-xl bg-ikea-blue hover:bg-ikea-blueDark text-white text-xs font-extrabold cursor-pointer">執行查詢</button>
                         <button id="btn-reset-query" class="px-3 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold cursor-pointer">重設條件</button>
-                        <button id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">匯出查詢結果 CSV</button>
+                        <button id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">匯出逐題 CSV</button>
                     </div>
                 </div>
 
@@ -99,32 +116,37 @@
                     </div>
                 </div>
 
-                <div id="query-summary" class="text-xs text-gray-600 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                <div class="text-xs text-gray-600 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
                     <span id="query-result-count">尚未查詢</span>
-                    <span id="query-avg-note">共通體驗均分：-</span>
+                    <span id="query-avg-note">查詢區間均分：-</span>
                 </div>
             </div>
 
-            <!-- Super Admin Only Tabs: Questions Editor & RBAC -->
+            <!-- Super Admin Only Tabs -->
             <div id="super-admin-panel" class="hidden space-y-4">
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" data-tab="questions" class="admin-tab px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold cursor-pointer">題目管理（全店／各店題庫）</button>
+                    <button type="button" data-tab="questions" class="admin-tab px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold cursor-pointer">題目管理（共通＋單店擴充）</button>
                     <button type="button" data-tab="rbac" class="admin-tab px-4 py-2 rounded-xl bg-white border border-gray-300 text-gray-700 text-xs font-bold cursor-pointer">各店管理員權限指派</button>
                 </div>
 
-                <!-- Question Bank Editor -->
+                <!-- 3. 題庫管理：明確區分「全店共通 (COMMON)」與「單店專屬/加題」，並支援題項數動態擴充 -->
                 <div id="tab-questions" class="bg-white rounded-2xl p-5 border-2 border-ikea-blue/30 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-base font-extrabold text-ikea-blue">總管理員專區：問卷題目設定（survey_config/questions）</h2>
-                            <p class="text-xs text-gray-500">修改後寫入 Firestore，前台開啟或重新整理時會優先讀取最新題庫。</p>
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <h2 class="text-base font-extrabold text-ikea-blue">總管理員專區：問卷題庫設定（共通 1~7 + 單店 8, 9, 10... 彈性擴充）</h2>
+                            <p class="text-xs text-gray-600">
+                                <b>套用範圍說明：</b>選擇「全店共通」會套用到所有據點；選擇「單店」則只影響該店（可在既有共通題之外往下新增第 8、9、10 題）。
+                                <b>題項數不會被鎖死</b>——報表與 CSV 會依實際出現的最大題號（如 Q1~Q10）動態展開欄位，未填題目顯示 <code>-</code>。
+                            </p>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <select id="qbank-scope" class="rounded-xl border border-gray-300 px-3 py-2 text-xs font-bold bg-white"></select>
+                            <span id="qbank-scope-badge" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-ikea-yellow text-gray-900">全店套用</span>
                             <button type="button" id="btn-add-question" class="px-3.5 py-2 rounded-xl bg-ikea-yellow text-gray-900 text-xs font-black cursor-pointer">+ 新增題目</button>
                             <button type="button" id="btn-save-qbank" class="px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold cursor-pointer">儲存題庫</button>
                         </div>
                     </div>
+                    <div id="qbank-status" class="text-xs font-bold hidden"></div>
                     <div id="qbank-list" class="space-y-2.5"></div>
                 </div>
 
@@ -148,25 +170,30 @@
                 </div>
             </div>
 
-            <!-- Dynamic Query Results Table -->
+            <!-- 2. 逐題分數展開表格（不串在一起，每題獨立一欄） -->
             <div class="bg-white rounded-2xl border border-gray-200 overflow-x-auto">
-                <table class="w-full text-left text-xs sm:text-sm">
-                    <thead class="bg-gray-50 border-b border-gray-200 text-gray-600">
-                        <tr>
-                            <th class="p-3">填寫日期</th>
-                            <th class="p-3">據點</th>
-                            <th class="p-3">部門</th>
-                            <th class="p-3">職級 / 僱用</th>
-                            <th class="p-3">均分</th>
-                            <th class="p-3">摘要</th>
-                            <th id="th-actions" class="p-3 hidden">管理</th>
-                        </tr>
-                    </thead>
+                <table class="w-full text-left text-xs sm:text-sm whitespace-nowrap">
+                    <thead id="submissions-thead" class="bg-gray-50 border-b border-gray-200 text-gray-600"></thead>
                     <tbody id="submissions-tbody" class="divide-y divide-gray-100"></tbody>
                 </table>
             </div>
         </section>
     </main>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl text-center">
+            <h3 id="qr-modal-title" class="text-base font-extrabold text-ikea-blue">據點 QR Code</h3>
+            <p id="qr-modal-url" class="text-[11px] text-gray-500 break-all bg-gray-50 p-2 rounded-lg border"></p>
+            <div class="flex justify-center py-2">
+                <canvas id="qr-canvas"></canvas>
+            </div>
+            <div class="flex justify-center gap-2">
+                <a id="qr-download-link" download="ikea-survey-qr.png" class="px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold">下載 PNG</a>
+                <button type="button" id="qr-close-btn" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold cursor-pointer">關閉</button>
+            </div>
+        </div>
+    </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -189,20 +216,25 @@
             KHS: '高雄店', '南紡': '台南店', FFC: '觀音物流中心', SO: '總辦公室'
         };
 
+        const STORE_SLUGS = {
+            TAS: 'tas', NHS: 'nhs', HCS: 'hcs', XDS: 'xds',
+            TYS: 'tys', PUOP: 'puop', TCS: 'tcs', CYC: 'cyc',
+            KHS: 'khs', '南紡': 'nanfang', FFC: 'ffc', SO: 'so'
+        };
+
         const DEFAULT_QUESTION_BANK = {
             COMMON: [
-                { id: 'c_1', type: 'likert', text: '整個職位申請過程方便且有效率', required: true },
-                { id: 'c_2', type: 'likert', text: '抵達面試現場（或視訊會議）時，感受到溫暖與受歡迎的氛圍', required: true },
-                { id: 'c_3', type: 'likert', text: '面試過程中，我有充足的機會展現自己的能力與優點', required: true },
-                { id: 'c_4', type: 'likert', text: '整體面試過程讓我感到滿意且自在', required: true },
-                { id: 'c_5', type: 'likert', text: '招募資訊與職務內容的傳達清楚明確', required: true },
-                { id: 'c_6', type: 'likert', text: '面試結束後，我非常希望能加入 IKEA 並願意推薦給親友', required: true },
-                { id: 'c_7', type: 'text', text: '其他想對招募團隊或面試官說的建議與鼓勵（選填）', required: false }
+                { id: 'c_1', type: 'likert', text: 'Q1 申請流程方便有效率', required: true },
+                { id: 'c_2', type: 'likert', text: 'Q2 現場/視訊接待溫暖', required: true },
+                { id: 'c_3', type: 'likert', text: 'Q3 充分展現能力與優點', required: true },
+                { id: 'c_4', type: 'likert', text: 'Q4 整體面試滿意自在', required: true },
+                { id: 'c_5', type: 'likert', text: 'Q5 招募與職務資訊清楚', required: true },
+                { id: 'c_6', type: 'likert', text: 'Q6 願意加入並推薦親友', required: true },
+                { id: 'c_7', type: 'text', text: 'Q7 建議與鼓勵（選填）', required: false }
             ],
-            TCS: [
-                { id: 'tcs_1', type: 'likert', text: '面試官準備度：面試官是否做好充足準備，且互動親切有溫度？', required: true },
-                { id: 'tcs_2', type: 'radio', text: '測驗與筆試體驗：本次面試若有筆試/線上測驗，時間安排與現場環境是否合宜？', options: ['非常合宜，時間與環境都很舒適', '尚可，時間略緊湊或設備有改善空間', '本次面試無安排測驗'], required: true },
-                { id: 'tcs_3', type: 'text', text: '在台中店面試過程中，是否有讓你印象深刻的地方？（選填）', required: false }
+            KHS: [
+                { id: 'khs_8', type: 'radio', text: 'Q8 面試前是否逛過高雄店', options: ['有逛過', '沒有逛過'], required: true },
+                { id: 'khs_9', type: 'khs_conditional', text: 'Q9 面談後是否願意加入', options: ['願意', '考慮中', '不願意'], required: true }
             ]
         };
 
@@ -227,6 +259,7 @@
         });
 
         document.getElementById('btn-logout').addEventListener('click', () => signOut(auth));
+        document.getElementById('btn-rebuild-links').addEventListener('click', renderStoreLinksGrid);
         document.getElementById('btn-query').addEventListener('click', runDynamicQuery);
         document.getElementById('btn-reset-query').addEventListener('click', () => {
             document.getElementById('q-date-from').value = '';
@@ -235,7 +268,12 @@
             document.getElementById('q-role-emp').value = 'ALL';
             runDynamicQuery();
         });
-        document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+        document.getElementById('btn-export-csv').addEventListener('click', exportPerQuestionCsv);
+
+        document.getElementById('qr-close-btn').addEventListener('click', () => {
+            document.getElementById('qr-modal').classList.add('hidden');
+            document.getElementById('qr-modal').classList.remove('flex');
+        });
 
         document.querySelectorAll('.admin-tab').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -277,9 +315,9 @@
             const isSuper = currentUserProfile.role === 'super_admin';
             document.getElementById('role-badge').textContent = isSuper ? '總管理員 (Super Admin)' : '各店管理員 (Store Manager)';
             document.getElementById('super-admin-panel').classList.toggle('hidden', !isSuper);
-            document.getElementById('th-actions').classList.toggle('hidden', !isSuper);
 
             setupStoreFilterOptions();
+            renderStoreLinksGrid();
             if (isSuper) {
                 setupQuestionBankScope();
                 await loadQuestionBank();
@@ -289,10 +327,68 @@
             await runDynamicQuery();
         });
 
+        function getAllowedStores() {
+            const isSuper = currentUserProfile?.role === 'super_admin';
+            return isSuper ? Object.keys(STORE_NAMES) : (currentUserProfile?.allowedStores || []);
+        }
+
+        function buildStoreUrl(code) {
+            const base = document.getElementById('base-survey-url').value.trim().replace(/\/+$/, '');
+            const slug = STORE_SLUGS[code] || code.toLowerCase();
+            return `${base}/candidate/stores/${slug}.html`;
+        }
+
+        function renderStoreLinksGrid() {
+            const allowed = getAllowedStores();
+            const grid = document.getElementById('store-links-grid');
+            grid.innerHTML = allowed.map(code => {
+                const url = buildStoreUrl(code);
+                return `
+                    <div class="p-3 rounded-xl border border-gray-200 bg-gray-50 flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-extrabold text-ikea-blue">${esc(STORE_NAMES[code] || code)} (${esc(code)})</div>
+                            <a href="${esc(url)}" target="_blank" rel="noopener" class="text-[11px] text-gray-600 hover:underline break-all">${esc(url)}</a>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-url="${esc(url)}" class="btn-copy px-2.5 py-1 rounded-lg bg-white border border-gray-300 text-[11px] font-bold hover:bg-gray-100 cursor-pointer">複製連結</button>
+                            <button type="button" data-code="${esc(code)}" data-url="${esc(url)}" class="btn-qr px-2.5 py-1 rounded-lg bg-ikea-yellow text-gray-900 text-[11px] font-black cursor-pointer">產 QR</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.btn-copy').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    await navigator.clipboard.writeText(btn.dataset.url);
+                    btn.textContent = '已複製';
+                    setTimeout(() => { btn.textContent = '複製連結'; }, 1200);
+                });
+            });
+
+            grid.querySelectorAll('.btn-qr').forEach(btn => {
+                btn.addEventListener('click', () => openQrModal(btn.dataset.code, btn.dataset.url));
+            });
+        }
+
+        function openQrModal(code, url) {
+            document.getElementById('qr-modal-title').textContent = `${STORE_NAMES[code] || code} (${code}) 問卷 QR Code`;
+            document.getElementById('qr-modal-url').textContent = url;
+            const canvas = document.getElementById('qr-canvas');
+            const dl = document.getElementById('qr-download-link');
+            if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
+                window.QRCode.toCanvas(canvas, url, { width: 220, margin: 2 }, (err) => {
+                    if (!err) dl.href = canvas.toDataURL('image/png');
+                });
+            }
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
         function setupStoreFilterOptions() {
             const sel = document.getElementById('filter-store');
             const isSuper = currentUserProfile.role === 'super_admin';
-            const allowed = isSuper ? Object.keys(STORE_NAMES) : (currentUserProfile.allowedStores || []);
+            const allowed = getAllowedStores();
 
             sel.innerHTML = '';
             if (isSuper) {
@@ -309,7 +405,7 @@
             });
 
             document.getElementById('scope-text').textContent = isSuper
-                ? '全台全部據點（可動態查詢、改題目、匯出、刪除、指派管理員）'
+                ? '全台全部據點（逐題展開、共通＋單店題庫、RBAC）'
                 : `僅限授權據點：${allowed.map(c => `${STORE_NAMES[c] || c}(${c})`).join('、')}`;
         }
 
@@ -318,13 +414,10 @@
             const roleSel = document.getElementById('q-role-emp');
             const prevDept = deptSel.value;
             const prevRole = roleSel.value;
-
             const depts = [...new Set(rows.map(r => r.department).filter(Boolean))];
             const roles = [...new Set(rows.map(r => r.roleInfo).filter(Boolean))];
-
             deptSel.innerHTML = '<option value="ALL">全部部門</option>' + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
             roleSel.innerHTML = '<option value="ALL">全部職級與僱用</option>' + roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
-
             if (depts.includes(prevDept)) deptSel.value = prevDept;
             if (roles.includes(prevRole)) roleSel.value = prevRole;
         }
@@ -333,17 +426,14 @@
             if (!ts) return '';
             const d = new Date(Number(ts));
             if (Number.isNaN(d.getTime())) return '';
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${y}-${m}-${day}`;
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
         async function runDynamicQuery() {
             const colRef = collection(db, 'artifacts', APP_ID, 'public', 'data', 'submissions');
             const selectedStore = document.getElementById('filter-store').value;
             const isSuper = currentUserProfile.role === 'super_admin';
-            const allowed = isSuper ? Object.keys(STORE_NAMES) : (currentUserProfile.allowedStores || []);
+            const allowed = getAllowedStores();
 
             let q;
             if (isSuper && selectedStore === 'ALL') {
@@ -352,7 +442,7 @@
                 q = query(colRef, where('storeCode', '==', selectedStore), orderBy('createdAt', 'desc'));
             } else {
                 const targetCodes = selectedStore && allowed.includes(selectedStore) ? [selectedStore] : allowed.slice(0, 10);
-                if (!targetCodes.length) { currentRows = []; renderTable(); return; }
+                if (!targetCodes.length) { currentRows = []; renderPerQuestionTable(); return; }
                 q = query(colRef, where('storeCode', 'in', targetCodes), orderBy('createdAt', 'desc'));
             }
 
@@ -374,28 +464,70 @@
                 return true;
             });
 
-            renderTable();
+            renderPerQuestionTable();
         }
 
-        function renderTable() {
-            const tbody = document.getElementById('submissions-tbody');
+        function extractQuestionKeys(rows) {
+            const keys = new Set(['c_1','c_2','c_3','c_4','c_5','c_6','c_7']);
+            rows.forEach(r => {
+                const raw = r.rawAnswers || {};
+                Object.keys(raw).forEach(k => keys.add(k));
+            });
+            return [...keys].sort((a, b) => {
+                const numA = Number((a.match(/(\d+)$/) || [0, 999])[1]);
+                const numB = Number((b.match(/(\d+)$/) || [0, 999])[1]);
+                if (numA !== numB) return numA - numB;
+                return a.localeCompare(b);
+            });
+        }
+
+        function formatAnswerValue(val) {
+            if (val === undefined || val === null || val === '') return '-';
+            if (typeof val === 'object' && !Array.isArray(val)) {
+                const reasons = Array.isArray(val.reasons) && val.reasons.length ? ` (${val.reasons.join('、')})` : '';
+                return `${val.choice || '-'}${reasons}`;
+            }
+            if (Array.isArray(val)) return val.length ? val.join('、') : '-';
+            return String(val);
+        }
+
+        function renderPerQuestionTable() {
             const isSuper = currentUserProfile.role === 'super_admin';
-            document.getElementById('query-result-count').textContent = `符合條件筆數：${currentRows.length} 筆`;
+            const qKeys = extractQuestionKeys(currentRows);
+            document.getElementById('query-result-count').textContent = `符合條件筆數：${currentRows.length} 筆（動態展開 ${qKeys.length} 題）`;
+
             const scores = currentRows.map(r => Number(r.commonAvg)).filter(n => !Number.isNaN(n));
             const avgText = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '-';
             document.getElementById('query-avg-note').textContent = `查詢區間均分：${avgText}`;
 
-            tbody.innerHTML = currentRows.map(r => `
+            const thead = document.getElementById('submissions-thead');
+            thead.innerHTML = `
                 <tr>
-                    <td class="p-3 whitespace-nowrap text-xs">${esc(toDateStr(r.createdAt) || r.time || '')}</td>
-                    <td class="p-3 whitespace-nowrap font-bold">${esc(r.storeName || r.storeCode)} (${esc(r.storeCode)})</td>
-                    <td class="p-3">${esc(r.department || '')}</td>
-                    <td class="p-3 text-xs">${esc(r.roleInfo || '')}</td>
-                    <td class="p-3 font-extrabold text-emerald-700">${esc(r.commonAvg || '-')}</td>
-                    <td class="p-3 text-xs max-w-md">${esc(r.detailSummary || '')}</td>
-                    ${isSuper ? `<td class="p-3"><button data-id="${esc(r.id)}" class="btn-del text-red-600 hover:underline text-xs font-bold cursor-pointer">刪除</button></td>` : ''}
+                    <th class="p-3">日期</th>
+                    <th class="p-3">據點</th>
+                    <th class="p-3">部門</th>
+                    <th class="p-3">職級 / 僱用</th>
+                    <th class="p-3">均分</th>
+                    ${qKeys.map((k, i) => `<th class="p-3">Q${i + 1} (${esc(k)})</th>`).join('')}
+                    ${isSuper ? '<th class="p-3">管理</th>' : ''}
                 </tr>
-            `).join('') || `<tr><td colspan="7" class="p-6 text-center text-gray-400">查無符合條件的回收資料（若剛啟用前台，請確認前台已同步寫入 Firestore）</td></tr>`;
+            `;
+
+            const tbody = document.getElementById('submissions-tbody');
+            tbody.innerHTML = currentRows.map(r => {
+                const raw = r.rawAnswers || {};
+                return `
+                    <tr>
+                        <td class="p-3 text-xs">${esc(toDateStr(r.createdAt) || r.time || '')}</td>
+                        <td class="p-3 font-bold">${esc(r.storeName || r.storeCode)} (${esc(r.storeCode)})</td>
+                        <td class="p-3">${esc(r.department || '')}</td>
+                        <td class="p-3 text-xs">${esc(r.roleInfo || '')}</td>
+                        <td class="p-3 font-extrabold text-emerald-700">${esc(r.commonAvg || '-')}</td>
+                        ${qKeys.map(k => `<td class="p-3 text-xs">${esc(formatAnswerValue(raw[k]))}</td>`).join('')}
+                        ${isSuper ? `<td class="p-3"><button data-id="${esc(r.id)}" class="btn-del text-red-600 hover:underline text-xs font-bold cursor-pointer">刪除</button></td>` : ''}
+                    </tr>
+                `;
+            }).join('') || `<tr><td colspan="${6 + qKeys.length}" class="p-6 text-center text-gray-400">查無符合條件的回收資料</td></tr>`;
 
             if (isSuper) {
                 tbody.querySelectorAll('.btn-del').forEach(btn => {
@@ -411,7 +543,7 @@
         function setupQuestionBankScope() {
             const sel = document.getElementById('qbank-scope');
             sel.innerHTML = '<option value="COMMON">全店共通題組 (COMMON)</option>' +
-                Object.entries(STORE_NAMES).map(([code, name]) => `<option value="${code}">${name} (${code})</option>`).join('');
+                Object.entries(STORE_NAMES).map(([code, name]) => `<option value="${code}">單店加題／專屬：${name} (${code})</option>`).join('');
             sel.addEventListener('change', renderQuestionBankList);
         }
 
@@ -424,6 +556,9 @@
 
         function renderQuestionBankList() {
             const scope = document.getElementById('qbank-scope').value || 'COMMON';
+            const badge = document.getElementById('qbank-scope-badge');
+            badge.textContent = scope === 'COMMON' ? '全店套用（共通題）' : `僅套用 ${STORE_NAMES[scope] || scope}（可接續 8, 9, 10...）`;
+
             const list = questionBank[scope] || [];
             const container = document.getElementById('qbank-list');
             container.innerHTML = list.map((q, idx) => `
@@ -435,13 +570,17 @@
                         <option value="checkbox" ${q.type === 'checkbox' ? 'selected' : ''}>複選</option>
                         <option value="text" ${q.type === 'text' ? 'selected' : ''}>簡答</option>
                     </select>
-                    <input data-idx="${idx}" class="q-text sm:col-span-6 rounded-lg border border-gray-300 px-3 py-1.5 text-xs bg-white" value="${esc(q.text || '')}" placeholder="題目內容">
-                    <label class="sm:col-span-2 flex items-center gap-1 text-xs font-bold">
+                    <input data-idx="${idx}" class="q-text sm:col-span-5 rounded-lg border border-gray-300 px-3 py-1.5 text-xs bg-white" value="${esc(q.text || '')}" placeholder="題目內容">
+                    <label class="sm:col-span-1 flex items-center gap-1 text-xs font-bold">
                         <input type="checkbox" data-idx="${idx}" class="q-req" ${q.required ? 'checked' : ''}> 必填
                     </label>
-                    <button type="button" data-idx="${idx}" class="q-del sm:col-span-1 text-red-600 text-xs font-bold hover:underline cursor-pointer">移除</button>
+                    <div class="sm:col-span-3 flex items-center justify-end gap-2 text-xs font-bold">
+                        <button type="button" data-idx="${idx}" class="q-up px-2 py-1 rounded border bg-white cursor-pointer">↑</button>
+                        <button type="button" data-idx="${idx}" class="q-down px-2 py-1 rounded border bg-white cursor-pointer">↓</button>
+                        <button type="button" data-idx="${idx}" class="q-del text-red-600 hover:underline cursor-pointer">移除</button>
+                    </div>
                 </div>
-            `).join('') || '<p class="text-xs text-gray-400">此據點目前無自訂題目，可按「+ 新增題目」。</p>';
+            `).join('') || '<p class="text-xs text-gray-400">此據點目前無額外題目，可按「+ 新增題目」新增第 8、9、10 題。</p>';
 
             container.querySelectorAll('.q-type').forEach(el => el.addEventListener('change', e => {
                 questionBank[scope][Number(e.target.dataset.idx)].type = e.target.value;
@@ -452,6 +591,20 @@
             container.querySelectorAll('.q-req').forEach(el => el.addEventListener('change', e => {
                 questionBank[scope][Number(e.target.dataset.idx)].required = e.target.checked;
             }));
+            container.querySelectorAll('.q-up').forEach(el => el.addEventListener('click', e => {
+                const i = Number(e.target.dataset.idx);
+                if (i <= 0) return;
+                const arr = questionBank[scope];
+                [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+                renderQuestionBankList();
+            }));
+            container.querySelectorAll('.q-down').forEach(el => el.addEventListener('click', e => {
+                const i = Number(e.target.dataset.idx);
+                const arr = questionBank[scope];
+                if (i >= arr.length - 1) return;
+                [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+                renderQuestionBankList();
+            }));
             container.querySelectorAll('.q-del').forEach(el => el.addEventListener('click', e => {
                 questionBank[scope].splice(Number(e.target.dataset.idx), 1);
                 renderQuestionBankList();
@@ -461,22 +614,31 @@
         document.getElementById('btn-add-question').addEventListener('click', () => {
             const scope = document.getElementById('qbank-scope').value || 'COMMON';
             questionBank[scope] = questionBank[scope] || [];
+            const nextNo = scope === 'COMMON' ? questionBank[scope].length + 1 : 7 + questionBank[scope].length + 1;
             questionBank[scope].push({
-                id: `${scope.toLowerCase()}_${Date.now()}`,
+                id: `${scope.toLowerCase()}_${nextNo}_${Date.now().toString().slice(-4)}`,
                 type: 'likert',
-                text: '新題目內容',
+                text: `Q${nextNo} 新題目內容`,
                 required: true
             });
             renderQuestionBankList();
         });
 
         document.getElementById('btn-save-qbank').addEventListener('click', async () => {
-            await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'config', 'questions'), {
-                bank: questionBank,
-                updatedAt: Date.now(),
-                updatedBy: currentUserProfile.email || currentUserProfile.uid
-            }, { merge: true });
-            alert('題庫已儲存至 Firestore（artifacts/ikea-tw-survey/public/config/questions）');
+            const statusEl = document.getElementById('qbank-status');
+            statusEl.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+            try {
+                await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'config', 'questions'), {
+                    bank: questionBank,
+                    updatedAt: Date.now(),
+                    updatedBy: currentUserProfile.email || currentUserProfile.uid
+                }, { merge: true });
+                statusEl.textContent = '✓ 已儲存至 Firestore（artifacts/ikea-tw-survey/public/config/questions）';
+                statusEl.classList.add('text-emerald-700');
+            } catch (err) {
+                statusEl.textContent = '✗ 儲存失敗（請檢查 Firestore Rules 是否允許 super_admin 寫入 config）：' + err.message;
+                statusEl.classList.add('text-red-600');
+            }
         });
 
         document.getElementById('role-assign-form').addEventListener('submit', async (e) => {
@@ -486,8 +648,7 @@
             const role = document.getElementById('target-role').value;
             const stores = document.getElementById('target-stores').value.split(',').map(s => s.trim()).filter(Boolean);
             await setDoc(doc(db, 'admin_users', uid), {
-                email,
-                role,
+                email, role,
                 allowedStores: role === 'super_admin' ? Object.keys(STORE_NAMES) : stores,
                 active: true,
                 updatedAt: Date.now()
@@ -504,17 +665,30 @@
             }).join('') || '尚無其他管理員紀錄';
         }
 
-        function exportCsv() {
-            const headers = ['time', 'storeCode', 'storeName', 'department', 'roleInfo', 'channel', 'format', 'commonAvg', 'detailSummary'];
+        function exportPerQuestionCsv() {
+            const qKeys = extractQuestionKeys(currentRows);
+            const headers = ['date', 'storeCode', 'storeName', 'department', 'roleInfo', 'channel', 'format', 'commonAvg', ...qKeys];
             const lines = [headers.join(',')];
             currentRows.forEach(r => {
-                const row = headers.map(h => `"${String(r[h] ?? '').replaceAll('"', '""')}"`);
+                const raw = r.rawAnswers || {};
+                const base = [
+                    toDateStr(r.createdAt) || r.time || '',
+                    r.storeCode || '',
+                    r.storeName || '',
+                    r.department || '',
+                    r.roleInfo || '',
+                    r.channel || '',
+                    r.format || '',
+                    r.commonAvg || ''
+                ];
+                const qVals = qKeys.map(k => formatAnswerValue(raw[k]));
+                const row = [...base, ...qVals].map(v => `"${String(v ?? '').replaceAll('"', '""')}"`);
                 lines.push(row.join(','));
             });
             const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `ikea_survey_query_${currentUserProfile.role}_${Date.now()}.csv`;
+            a.download = `ikea_survey_per_question_${currentUserProfile.role}_${Date.now()}.csv`;
             a.click();
         }
 
