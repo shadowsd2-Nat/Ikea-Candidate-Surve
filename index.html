@@ -175,7 +175,7 @@
 
                             <div id="block-emptype">
                                 <label class="block text-sm font-bold text-ikea-text mb-2.5">僱用類別 <span class="text-red-600">*</span></label>
-                                <div id="emptype-options-grid" class="grid grid-cols-2 gap-2"></div>
+                                <div id="emptype-options-grid" class="grid grid-cols-1 gap-2"></div>
                                 <p id="err-emptype" class="hidden text-red-600 text-xs font-bold mt-1.5">⚠️ 請選擇僱用類別</p>
                             </div>
                         </div>
@@ -183,15 +183,16 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div id="block-channel">
                                 <label for="select-channel" class="block text-sm font-bold text-ikea-text mb-2">你是從哪個管道看到招募訊息？ <span class="text-red-600">*</span></label>
-                                <select id="select-channel" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                                    <option value="">請選擇申請平台...</option>
-                                    <option value="104人力銀行">104 人力銀行</option>
-                                    <option value="LinkedIn / Cake">LinkedIn / Cake</option>
-                                    <option value="IKEA 官網招募專區">IKEA 官網招募專區</option>
-                                    <option value="內部員工介紹">內部員工介紹</option>
-                                    <option value="就業博覽會 / 學校招募會">就業博覽會 / 學校招募會</option>
-                                    <option value="分店現場海報 / 社群媒體">分店現場海報 / 社群媒體</option>
-                                </select>
+                                <div id="channel-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="104" class="rounded border-gray-300 text-ikea-blue">104</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="1111" class="rounded border-gray-300 text-ikea-blue">1111</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="LinkedIn" class="rounded border-gray-300 text-ikea-blue">LinkedIn</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="小雞上工" class="rounded border-gray-300 text-ikea-blue">小雞上工</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="內部員工介紹" class="rounded border-gray-300 text-ikea-blue">內部員工介紹</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="各縣市就業服務處" class="rounded border-gray-300 text-ikea-blue">各縣市就業服務處</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="其他 Others" class="rounded border-gray-300 text-ikea-blue">其他 Others</label>
+    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="就業博覽會" class="rounded border-gray-300 text-ikea-blue">就業博覽會</label>
+</div>
                                 <p id="err-channel" class="hidden text-red-600 text-xs font-bold mt-1.5">⚠️ 請選擇招募訊息來源</p>
                             </div>
 
