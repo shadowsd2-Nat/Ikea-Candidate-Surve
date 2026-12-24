@@ -345,7 +345,7 @@
             { code: 'HCS', aliases: ['hcs'], name: '新莊店', enName: 'Hsinchuang Store', region: '北區', deptType: 'STORE', slug: 'hcs', active: true },
             { code: 'XDS', aliases: ['xds'], name: '新店店', enName: 'Xindian Store', region: '北區', deptType: 'STORE', slug: 'xds', active: true },
             { code: 'TYS', aliases: ['tys'], name: '桃園店', enName: 'Taoyuan Store', region: '桃竹區', deptType: 'STORE', slug: 'tys', active: true },
-            { code: 'PUOP', aliases: ['puop'], name: 'Pick-up & Order Point', enName: 'Pick-up & Order Point', region: '桃竹區', deptType: 'STORE', slug: 'puop', active: true },
+            { code: 'PUOP', aliases: ['puop'], name: 'Pick-up & Order Point', enName: 'Pick-up & Order Point', region: '桃竹區', deptType: 'PUOP', slug: 'puop', active: true },
             { code: 'TCS', aliases: ['tcs'], name: '台中店', enName: 'Taichung Store', region: '中區', deptType: 'STORE', slug: 'tcs', active: true },
             { code: 'CYC', aliases: ['cyc', 'chiayi'], name: '嘉義店', enName: 'Chiayi City Shop', region: '南區', deptType: 'STORE', slug: 'cyc', active: true },
             { code: 'KHS', aliases: ['khs'], name: '高雄店', enName: 'Kaohsiung Store', region: '南區', deptType: 'STORE', slug: 'khs', active: true },
@@ -355,12 +355,39 @@
         ];
 
         const DEPARTMENTS_BY_TYPE = {
-            STORE: ['銷售部 Sales', '餐廳 IFB (IKEA Food)', '顧客關係部 CR', '物流部 In-store Logistics', '顧客支援中心 CSC', '設計部 Com&In', '分店辦公室 Store Office'],
-            SO: ['People & Culture', 'IT', 'Digital & Data', 'Marketing', 'Sales', 'Com&In', 'Customer Fulfilment', 'Sustainability', 'IKEA Food', 'Finance / Business Nav.'],
-            FFC: ['進貨與上架作業 Inbound', '揀貨與出貨作業 Outbound', '庫存與品質管理 Inventory & QA', '設備維護與廠務 Facility', '物流行政與支援 Admin']
-        };
+            "SO": [
+                        "財務暨行政管理部 Finance and Corporate Services",
+                        "人才與文化部 People & Culture",
+                        "資訊管理部 IT",
+                        "顧客配送暨服務部 Customer Fulfilment",
+                        "市場行銷部 Marketing",
+                        "銷售部 Sales",
+                        "室內設計暨宣傳部 Communication and Interior Design",
+                        "宜家餐飲總部 IKEA Food",
+                        "開發暨工務部 Property and Expansion",
+                        "顧客體驗部 Customer Experience",
+                        "永續發展部 Sustainability",
+                        "數位暨數據部 Digital & Data"
+            ],
+            "STORE": [
+                        "大台北市場 Taipei Market",
+                        "營運部 Business Navigation",
+                        "設計部 C&I",
+                        "顧客關係部 Customer Relations",
+                        "餐飲部 F&B",
+                        "人才與文化部 People & Culture",
+                        "後勤物流部 In-Store Logistics",
+                        "銷售部 Sales"
+            ],
+            "PUOP": [
+                        "訂購取貨中心 Pick-up & Order Point"
+            ],
+            "FFC": [
+                        "物流中心 Fulfilment Center (FFC)"
+            ]
+};
 
-        const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', 'Leadership Team'];
+        const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', ''];
         const EMP_TYPES = ['全職', '兼職', '', '實習'];
         const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
@@ -508,7 +535,7 @@
                                     "Team Leader (Store) / Leader (Service Office)",
                                     "Co-worker/ Specialist/ Assistant",
                                     "Shopkeeper/Manager",
-                                    "Leadership Team (Director/Dept. Head)"
+                                    ""
                         ],
                         "required": true
             },
@@ -800,7 +827,7 @@
 
         function renderSection1Fields(store) {
             const depts = DEPARTMENTS_BY_TYPE[store.deptType] || DEPARTMENTS_BY_TYPE.STORE;
-            const tagMap = { SO: '總辦公室部門架構', FFC: '物流中心作業架構', STORE: '門市營運部門架構' };
+            const tagMap = { SO: '總辦公室部門架構', FFC: '物流中心作業架構', PUOP: '訂購取貨中心（新竹）作業架構', STORE: '門市營運部門架構' };
             document.getElementById('dept-structure-tag').textContent = tagMap[store.deptType];
             document.getElementById('dept-field-label').innerHTML = `${store.name} 應徵部門 <span class="text-red-600">*</span>`;
 
@@ -876,7 +903,9 @@
                 } else if (q.type === 'radio') {
                     card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${q.text}${reqStar}</p>`;
                     const grid = document.createElement('div');
-                    const opts = q.options || [];
+                    const baseOpts = q.options || [];
+                const extraSoOpts = (runtimeState.activeStore?.deptType === 'SO' && Array.isArray(q.soOnlyOptions)) ? q.soOnlyOptions : [];
+                const opts = [...baseOpts, ...extraSoOpts];
                     grid.className = opts.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
                     opts.forEach(opt => {
                         const isSel = runtimeState.answers.dynamic[q.id] === opt;
