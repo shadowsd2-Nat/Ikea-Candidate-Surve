@@ -175,7 +175,7 @@
 
                             <div id="block-emptype">
                                 <label class="block text-sm font-bold text-ikea-text mb-2.5">僱用類別 <span class="text-red-600">*</span></label>
-                                <div id="emptype-options-grid" class="grid grid-cols-1 gap-2"></div>
+                                <div id="emptype-options-grid" class="grid grid-cols-2 gap-2"></div>
                                 <p id="err-emptype" class="hidden text-red-600 text-xs font-bold mt-1.5">⚠️ 請選擇僱用類別</p>
                             </div>
                         </div>
@@ -183,16 +183,15 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div id="block-channel">
                                 <label for="select-channel" class="block text-sm font-bold text-ikea-text mb-2">你是從哪個管道看到招募訊息？ <span class="text-red-600">*</span></label>
-                                <div id="channel-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="104" class="rounded border-gray-300 text-ikea-blue">104</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="1111" class="rounded border-gray-300 text-ikea-blue">1111</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="LinkedIn" class="rounded border-gray-300 text-ikea-blue">LinkedIn</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="小雞上工" class="rounded border-gray-300 text-ikea-blue">小雞上工</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="內部員工介紹" class="rounded border-gray-300 text-ikea-blue">內部員工介紹</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="各縣市就業服務處" class="rounded border-gray-300 text-ikea-blue">各縣市就業服務處</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="其他 Others" class="rounded border-gray-300 text-ikea-blue">其他 Others</label>
-    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="就業博覽會" class="rounded border-gray-300 text-ikea-blue">就業博覽會</label>
-</div>
+                                <select id="select-channel" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
+                                    <option value="">請選擇申請平台...</option>
+                                    <option value="104人力銀行">104 人力銀行</option>
+                                    <option value="LinkedIn / Cake">LinkedIn / Cake</option>
+                                    <option value="IKEA 官網招募專區">IKEA 官網招募專區</option>
+                                    <option value="內部員工介紹">內部員工介紹</option>
+                                    <option value="就業博覽會 / 學校招募會">就業博覽會 / 學校招募會</option>
+                                    <option value="分店現場海報 / 社群媒體">分店現場海報 / 社群媒體</option>
+                                </select>
                                 <p id="err-channel" class="hidden text-red-600 text-xs font-bold mt-1.5">⚠️ 請選擇招募訊息來源</p>
                             </div>
 
@@ -206,16 +205,13 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-gray-100">
                             <div>
                                 <label for="select-age" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">年齡層</label>
-                                <div id="channel-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="104" class="rounded border-gray-300 text-ikea-blue">104</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="1111" class="rounded border-gray-300 text-ikea-blue">1111</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="LinkedIn" class="rounded border-gray-300 text-ikea-blue">LinkedIn</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="小雞上工" class="rounded border-gray-300 text-ikea-blue">小雞上工</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="內部員工介紹" class="rounded border-gray-300 text-ikea-blue">內部員工介紹</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="各縣市就業服務處" class="rounded border-gray-300 text-ikea-blue">各縣市就業服務處</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="其他 Others" class="rounded border-gray-300 text-ikea-blue">其他 Others</label>
-                                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="就業博覽會" class="rounded border-gray-300 text-ikea-blue">就業博覽會</label>
-                                </div>
+                                <select id="select-age" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
+                                    <option value="20歲以下">20 歲以下</option>
+                                    <option value="21-30歲" selected>21 - 30 歲</option>
+                                    <option value="31-40歲">31 - 40 歲</option>
+                                    <option value="41-50歲">41 - 50 歲</option>
+                                    <option value="51歲以上">51 歲以上</option>
+                                </select>
                             </div>
                             <div>
                                 <label for="select-wait" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">投遞到收到面試邀請</label>
@@ -242,7 +238,8 @@
                 <section id="sec-store-specific" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border-2 border-ikea-yellow animate-section">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2<span class="font-extrabold text-ikea-text">招募體驗問卷</span>
+                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
+                            <>分店</h3>
                         </div>
                         <span id="store-specific-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-ikea-yellowLight text-amber-900 border border-amber-300">
                             
@@ -255,13 +252,10 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
                             <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">整體招募體驗與滿意度評估</h3>
-                                <p class="text-xs text-gray-500 mt-0.5">請依實際面試感受勾選最符合的選項</p>
-                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">整體招募體驗與滿意度評估</h3>
                         </div>
                         <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full">
-                            1 非常不同意 ｜ 3 無意見 ｜ 5 非常同意
+                            量表：1 = 非常不同意 ｜ 5 = 非常同意
                         </span>
                     </div>
                     <div id="common-questions-container" class="space-y-4"></div>
@@ -367,7 +361,7 @@
         };
 
         const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', 'Leadership Team'];
-        const EMP_TYPES = ['全職', '兼職', '實習'];
+        const EMP_TYPES = ['全職', '兼職', '', '實習'];
         const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
         const DEFAULT_COPY = {
@@ -479,8 +473,8 @@
             {
                         "id": "q_platform",
                         "type": "checkbox",
-                        "text": "你是從哪個管道看到招募訊息？",
-                        "options": ["104", "1111", "LinkedIn", "小雞上工", "內部員工介紹", "各縣市就業服務處", "其他 Others", "就業博覽會"],
+                        "text": "你在哪些平台上申請職位？ (On which platforms did you apply for this job role?)",
+                        "options": ["1111", "104/打工探吉", "50+", "SO主辦實習或參訪或招募會", "Store自行參加校園或外部招募會或店內招募會", "內部員工轉調", "回任員工", "店內招募看板", "員工介紹"],
                         "required": true
             },
             {
@@ -534,7 +528,7 @@
                         "id": "q_age",
                         "type": "radio",
                         "text": "年齡 (Age Group)",
-                        "options": ["<24", "25-34", "35-44", "45-54", "55-64", "65+"],
+                        "options": ["Below 24", "25-34", "35-44", "45-54", "55-64", "Above 65"],
                         "required": true
             },
             {
@@ -882,10 +876,7 @@
                 } else if (q.type === 'radio') {
                     card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${q.text}${reqStar}</p>`;
                     const grid = document.createElement('div');
-                    const rawOpts = (q.options || []).filter(Boolean);
-                const opts = (q.id === 'q_grade' && runtimeState.activeStore?.deptType !== 'SO')
-                    ? rawOpts.filter(o => !/leadership/i.test(String(o)))
-                    : rawOpts;
+                    const opts = q.options || [];
                     grid.className = opts.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
                     opts.forEach(opt => {
                         const isSel = runtimeState.answers.dynamic[q.id] === opt;
@@ -1004,7 +995,7 @@
             if (runtimeState.answers.department) completed++;
             if (runtimeState.answers.jobLevel) completed++;
             if (runtimeState.answers.empType) completed++;
-            if (document.querySelectorAll('#channel-options-grid input[name="channel"]:checked').length > 0) completed++;
+            if (document.getElementById('select-channel').value) completed++;
             if (runtimeState.answers.format) completed++;
             allReq.forEach(q => { if (isDynamicQuestionAnswered(q)) completed++; });
             const pct = totalReq === 0 ? 100 : Math.min(100, Math.round((completed / totalReq) * 100));
@@ -1039,10 +1030,10 @@
                     if (!firstErrorEl) firstErrorEl = el;
                 }
             });
-            const channelChecked = [...document.querySelectorAll('#channel-options-grid input[name="channel"]:checked')].map(el => el.value);
-            if (!channelChecked.length) {
+            const channelEl = document.getElementById('select-channel');
+            if (!channelEl.value) {
                 document.getElementById('err-channel').classList.remove('hidden');
-                document.getElementById('channel-options-grid').classList.add('error-ring');
+                channelEl.classList.add('error-ring');
                 if (!firstErrorEl) firstErrorEl = channelEl;
             }
 
@@ -1158,20 +1149,12 @@
                 if (runtimeState.activeStore) enterDedicatedStoreMode(runtimeState.activeStore);
                 else showRootStoreLanding();
             });
-            document.querySelectorAll('#channel-options-grid input[name="channel"]').forEach(cb => {
-                cb.addEventListener('change', () => {
-                    const checked = [...document.querySelectorAll('#channel-options-grid input[name="channel"]:checked')].map(el => el.value);
-                    runtimeState.answers.channel = checked.join('、');
-                    if (checked.length) {
-                        document.getElementById('err-channel').classList.add('hidden');
-                        document.getElementById('channel-options-grid').classList.remove('error-ring');
-                    }
-                    updateProgress();
-                });
-            });
-            ['select-age', 'select-wait', 'select-duration'].forEach(id => {
+            ['select-channel', 'select-age', 'select-wait', 'select-duration'].forEach(id => {
                 document.getElementById(id).addEventListener('change', () => {
-                    
+                    if (id === 'select-channel' && document.getElementById(id).value) {
+                        document.getElementById('err-channel').classList.add('hidden');
+                        document.getElementById('select-channel').classList.remove('error-ring');
+                    }
                     updateProgress();
                 });
             });
