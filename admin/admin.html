@@ -152,10 +152,16 @@
 
                 <!-- RBAC Assignment -->
                 <div id="tab-rbac" class="hidden bg-white rounded-2xl p-5 border-2 border-ikea-blue/30 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-base font-extrabold text-ikea-blue">總管理員專區：各店管理員權限指派（admin_users）</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base font-extrabold text-ikea-blue">總管理員專區：各店管理員權限指派（admin_users）與新增加店</h2>
                         <span class="text-xs bg-ikea-blueLight text-ikea-blue font-bold px-2.5 py-1 rounded-full">Super Admin Only</span>
                     </div>
+                    <form id="add-store-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <input id="new-store-code" required placeholder="新店代碼（如 TNN2）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
+                        <input id="new-store-name" required placeholder="新店名稱（如 台南二店）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
+                        <input id="new-store-slug" placeholder="網址 slug（預設同代碼小寫）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-ikea-yellow text-gray-900 text-xs font-black cursor-pointer">+ 新增據點至後台與連結</button>
+                    </form>
                     <form id="role-assign-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <input id="target-uid" required placeholder="管理員 Auth UID" class="rounded-xl border border-gray-300 px-3 py-2 text-xs">
                         <input id="target-email" required placeholder="管理員 Email" class="rounded-xl border border-gray-300 px-3 py-2 text-xs">
@@ -210,17 +216,20 @@
         };
         const APP_ID = 'ikea-tw-survey';
 
-        const STORE_NAMES = {
+        const DEFAULT_STORE_NAMES = {
             TAS: '台北城市店-小巨蛋', NHS: '內湖店', HCS: '新莊店', XDS: '新店店',
             TYS: '桃園店', PUOP: 'Pick-up & Order Point', TCS: '台中店', CYC: '嘉義店',
             KHS: '高雄店', '南紡': '台南店', FFC: '觀音物流中心', SO: '總辦公室'
         };
 
-        const STORE_SLUGS = {
+        const DEFAULT_STORE_SLUGS = {
             TAS: 'tas', NHS: 'nhs', HCS: 'hcs', XDS: 'xds',
             TYS: 'tys', PUOP: 'puop', TCS: 'tcs', CYC: 'cyc',
             KHS: 'khs', '南紡': 'nanfang', FFC: 'ffc', SO: 'so'
         };
+
+        let STORE_NAMES = { ...DEFAULT_STORE_NAMES };
+        let STORE_SLUGS = { ...DEFAULT_STORE_SLUGS };
 
         const DEFAULT_QUESTION_BANK = {
             COMMON: [
@@ -319,12 +328,53 @@
             setupStoreFilterOptions();
             renderStoreLinksGrid();
             if (isSuper) {
+                await loadStoresConfig();
+                setupStoreFilterOptions();
+                renderStoreLinksGrid();
                 setupQuestionBankScope();
                 await loadQuestionBank();
                 renderQuestionBankList();
                 await loadAdminUsers();
             }
             await runDynamicQuery();
+        });
+
+
+        async function loadStoresConfig() {
+            try {
+                const snap = await getDoc(doc(db, 'artifacts', APP_ID, 'public_config', 'stores'));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    STORE_NAMES = { ...DEFAULT_STORE_NAMES, ...(data.names || {}) };
+                    STORE_SLUGS = { ...DEFAULT_STORE_SLUGS, ...(data.slugs || {}) };
+                }
+            } catch (_) {}
+        }
+
+        document.getElementById('add-store-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const codeVal = document.getElementById('new-store-code').value.trim().toUpperCase();
+            const nameVal = document.getElementById('new-store-name').value.trim();
+            const slugVal = (document.getElementById('new-store-slug').value.trim() || codeVal).toLowerCase();
+            if (!codeVal || !nameVal) return;
+
+            STORE_NAMES[codeVal] = nameVal;
+            STORE_SLUGS[codeVal] = slugVal;
+
+            try {
+                await setDoc(doc(db, 'artifacts', APP_ID, 'public_config', 'stores'), {
+                    names: STORE_NAMES,
+                    slugs: STORE_SLUGS,
+                    updatedAt: Date.now()
+                }, { merge: true });
+                setupStoreFilterOptions();
+                renderStoreLinksGrid();
+                setupQuestionBankScope();
+                alert(`已新增據點 ${nameVal} (${codeVal})，並同步至連結清單與題庫選單。`);
+                e.target.reset();
+            } catch (err) {
+                alert('新增據點失敗：' + err.message);
+            }
         });
 
         function getAllowedStores() {
@@ -446,8 +496,23 @@
                 q = query(colRef, where('storeCode', 'in', targetCodes), orderBy('createdAt', 'desc'));
             }
 
-            const snap = await getDocs(q);
-            const rawRows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            let rawRows = [];
+            const statusEl = document.getElementById('query-result-count');
+            statusEl.textContent = '查詢中...';
+            try {
+                const snap = await getDocs(q);
+                rawRows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            } catch (err) {
+                // Fallback without orderBy if composite index is not created yet
+                const fallbackQ = (isSuper && selectedStore === 'ALL')
+                    ? colRef
+                    : (isSuper
+                        ? query(colRef, where('storeCode', '==', selectedStore))
+                        : query(colRef, where('storeCode', 'in', (selectedStore && allowed.includes(selectedStore) ? [selectedStore] : allowed.slice(0, 10)))));
+                const snap2 = await getDocs(fallbackQ);
+                rawRows = snap2.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+                console.warn('Query fallback used (check Firestore index):', err.message);
+            }
             populateFacetOptions(rawRows);
 
             const dateFrom = document.getElementById('q-date-from').value;
@@ -540,15 +605,21 @@
             }
         }
 
+        let qbankScopeBound = false;
         function setupQuestionBankScope() {
             const sel = document.getElementById('qbank-scope');
+            const prev = sel.value || 'COMMON';
             sel.innerHTML = '<option value="COMMON">全店共通題組 (COMMON)</option>' +
                 Object.entries(STORE_NAMES).map(([code, name]) => `<option value="${code}">單店加題／專屬：${name} (${code})</option>`).join('');
-            sel.addEventListener('change', renderQuestionBankList);
+            sel.value = STORE_NAMES[prev] || prev === 'COMMON' ? prev : 'COMMON';
+            if (!qbankScopeBound) {
+                sel.addEventListener('change', renderQuestionBankList);
+                qbankScopeBound = true;
+            }
         }
 
         async function loadQuestionBank() {
-            const snap = await getDoc(doc(db, 'artifacts', APP_ID, 'public', 'config', 'questions'));
+            const snap = await getDoc(doc(db, 'artifacts', APP_ID, 'public_config', 'questions'));
             if (snap.exists() && snap.data().bank) {
                 questionBank = { ...structuredClone(DEFAULT_QUESTION_BANK), ...snap.data().bank };
             }
@@ -628,12 +699,12 @@
             const statusEl = document.getElementById('qbank-status');
             statusEl.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
             try {
-                await setDoc(doc(db, 'artifacts', APP_ID, 'public', 'config', 'questions'), {
+                await setDoc(doc(db, 'artifacts', APP_ID, 'public_config', 'questions'), {
                     bank: questionBank,
                     updatedAt: Date.now(),
                     updatedBy: currentUserProfile.email || currentUserProfile.uid
                 }, { merge: true });
-                statusEl.textContent = '✓ 已儲存至 Firestore（artifacts/ikea-tw-survey/public/config/questions）';
+                statusEl.textContent = '✓ 已儲存至 Firestore（artifacts/ikea-tw-survey/public_config/questions）';
                 statusEl.classList.add('text-emerald-700');
             } catch (err) {
                 statusEl.textContent = '✗ 儲存失敗（請檢查 Firestore Rules 是否允許 super_admin 寫入 config）：' + err.message;
