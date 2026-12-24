@@ -481,6 +481,25 @@
             return true;
         }
 
+
+        async function syncQuestionsFromCloud() {
+            if (!firestoreReady || !firestoreDb) return;
+            try {
+                const { doc, getDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                const snap = await getDoc(doc(firestoreDb, 'artifacts', APP_ID, 'public_config', 'questions'));
+                if (snap.exists() && snap.data().bank) {
+                    const bank = snap.data().bank;
+                    Object.keys(bank).forEach(k => {
+                        if (Array.isArray(bank[k]) && bank[k].length) DEFAULT_QUESTIONS[k] = bank[k];
+                    });
+                    if (runtimeState.activeStore) {
+                        renderDynamicQuestionList('store-specific-questions-container', DEFAULT_QUESTIONS[runtimeState.activeStore.code] || []);
+                        renderDynamicQuestionList('common-questions-container', DEFAULT_QUESTIONS.COMMON || []);
+                    }
+                }
+            } catch (_) {}
+        }
+
         async function flushRetryQueue() {
             if (!firestoreReady || !firestoreDb || retryQueue.length === 0) return;
             const remaining = [];
@@ -497,14 +516,25 @@
 
         function findStoreByParam(param) {
             if (!param) return null;
-            const norm = decodeURIComponent(param).trim().toLowerCase();
-            return STORES.find(s =>
-                (s.active !== false) && (
-                    s.code.toLowerCase() === norm ||
-                    (s.slug && s.slug.toLowerCase() === norm) ||
-                    (s.aliases || []).includes(norm)
-                )
-            ) || null;
+            const norm = String(param).trim().toLowerCase();
+            const found = STORES.find(s =>
+                String(s.code).toLowerCase() === norm ||
+                (Array.isArray(s.aliases) && s.aliases.some(a => String(a).toLowerCase() === norm)) ||
+                (s.slug && String(s.slug).toLowerCase() === norm)
+            );
+            if (found) return found;
+            const upper = String(param).trim().toUpperCase();
+            const deptType = upper === 'SO' ? 'SO' : (upper === 'FFC' ? 'FFC' : 'STORE');
+            return {
+                code: upper,
+                aliases: [norm],
+                name: `${upper} 據點`,
+                enName: `${upper} Location`,
+                region: '動態據點',
+                deptType,
+                slug: norm,
+                active: true
+            };
         }
 
         function extractStoreFromLocation() {
@@ -527,10 +557,45 @@
         document.addEventListener('DOMContentLoaded', async () => {
             applyCopyToUI();
             bindCoreUIEvents();
+            await initFirebaseIfConfigured();
+            await syncStoresFromCloud();
+            await syncQuestionsFromCloud();
             resolveInitialRoute();
             window.addEventListener('hashchange', resolveInitialRoute);
-            await initFirebaseIfConfigured();
         });
+
+        async function syncStoresFromCloud() {
+            if (!firestoreReady || !firestoreDb) return;
+            try {
+                const { doc, getDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                const snap = await getDoc(doc(firestoreDb, 'artifacts', APP_ID, 'public_config', 'stores'));
+                if (!snap.exists()) return;
+                const data = snap.data() || {};
+                const names = data.names || {};
+                const slugs = data.slugs || {};
+                const byCode = new Map(STORES.map(s => [s.code.toUpperCase(), s]));
+                Object.entries(names).forEach(([code, name]) => {
+                    const upper = String(code).trim().toUpperCase();
+                    if (!upper) return;
+                    const existing = byCode.get(upper);
+                    const deptType = upper === 'SO' ? 'SO' : (upper === 'FFC' ? 'FFC' : 'STORE');
+                    byCode.set(upper, {
+                        code: upper,
+                        aliases: existing?.aliases || [upper.toLowerCase()],
+                        name: name || existing?.name || upper,
+                        enName: existing?.enName || upper,
+                        region: existing?.region || '動態據點',
+                        deptType,
+                        slug: slugs[code] || existing?.slug || upper.toLowerCase(),
+                        active: true
+                    });
+                });
+                STORES.length = 0;
+                STORES.push(...byCode.values());
+            } catch (err) {
+                console.warn('syncStoresFromCloud fallback:', err?.message || err);
+            }
+        }
 
         function resolveInitialRoute() {
             const matchedStore = findStoreByParam(extractStoreFromLocation());
@@ -1001,5 +1066,6 @@
             toastTimer = setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 3000);
         }
     </script>
+
 </body>
 </html>
