@@ -159,7 +159,7 @@
                     <form id="add-store-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200">
                         <input id="new-store-code" required placeholder="新店代碼（如 TNN2）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
                         <input id="new-store-name" required placeholder="新店名稱（如 台南二店）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
-                        <input id="new-store-slug" placeholder="網址 slug（預設同代碼小寫）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
+                        <input id="new-store-slug" placeholder="網址簡稱（如 tnn2，勿貼整串網址）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
                         <button type="submit" class="px-4 py-2 rounded-xl bg-ikea-yellow text-gray-900 text-xs font-black cursor-pointer">+ 新增據點至後台與連結</button>
                     </form>
                     <form id="role-assign-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -351,29 +351,45 @@
             } catch (_) {}
         }
 
+        function sanitizeSlug(raw, fallbackCode) {
+            const cleaned = String(raw || '').trim();
+            if (!cleaned) return fallbackCode.toLowerCase();
+            // If user accidentally pasted a full URL, extract the last path segment without .html
+            const withoutQuery = cleaned.split(/[?#]/)[0].replace(/\/+$/, '');
+            const lastSeg = withoutQuery.includes('/') ? withoutQuery.split('/').pop() : withoutQuery;
+            const slug = lastSeg.replace(/\.html$/i, '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+            return slug || fallbackCode.toLowerCase();
+        }
+
         document.getElementById('add-store-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
             const codeVal = document.getElementById('new-store-code').value.trim().toUpperCase();
             const nameVal = document.getElementById('new-store-name').value.trim();
-            const slugVal = (document.getElementById('new-store-slug').value.trim() || codeVal).toLowerCase();
+            const rawSlug = document.getElementById('new-store-slug').value;
+            const slugVal = sanitizeSlug(rawSlug, codeVal);
             if (!codeVal || !nameVal) return;
 
-            STORE_NAMES[codeVal] = nameVal;
-            STORE_SLUGS[codeVal] = slugVal;
+            const nextNames = { ...STORE_NAMES, [codeVal]: nameVal };
+            const nextSlugs = { ...STORE_SLUGS, [codeVal]: slugVal };
 
             try {
                 await setDoc(doc(db, 'artifacts', APP_ID, 'public_config', 'stores'), {
-                    names: STORE_NAMES,
-                    slugs: STORE_SLUGS,
+                    names: nextNames,
+                    slugs: nextSlugs,
                     updatedAt: Date.now()
                 }, { merge: true });
+                STORE_NAMES = nextNames;
+                STORE_SLUGS = nextSlugs;
                 setupStoreFilterOptions();
                 renderStoreLinksGrid();
                 setupQuestionBankScope();
-                alert(`已新增據點 ${nameVal} (${codeVal})，並同步至連結清單與題庫選單。`);
+                alert(`已新增據點 ${nameVal} (${codeVal})，網址 slug：${slugVal}`);
                 e.target.reset();
             } catch (err) {
-                alert('新增據點失敗：' + err.message);
+                const hint = err.code === 'permission-denied'
+                    ? '\n\n請確認 Firebase Console 的 Firestore 規則已包含 public_config/{docId} 的寫入權限並按「發布」。'
+                    : '';
+                alert('新增據點失敗：' + err.message + hint);
             }
         });
 
@@ -444,7 +460,7 @@
             if (isSuper) {
                 const optAll = document.createElement('option');
                 optAll.value = 'ALL';
-                optAll.textContent = '全部 12 個據點';
+                optAll.textContent = `全部 ${Object.keys(STORE_NAMES).length} 個據點`;
                 sel.appendChild(optAll);
             }
             allowed.forEach(code => {
