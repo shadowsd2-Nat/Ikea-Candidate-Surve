@@ -62,7 +62,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- Pure Candidate Top Header (Zero HR buttons) -->
-    <header class="bg-white text-ikea-blue border-b-4 border-ikea-yellow sticky top-0 z-40 shadow-md">
+    <header class="bg-ikea-blue text-white sticky top-0 z-40 shadow-md">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
                 <div class="bg-ikea-blue border-2 border-ikea-yellow px-3.5 py-1 rounded-full flex items-center justify-center shrink-0">
@@ -149,7 +149,7 @@
                 <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 animate-section">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
+                            <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
                             <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">應徵職務與面試基本資訊</h3>
                         </div>
                         <span id="dept-structure-tag" class="text-xs font-bold px-3 py-1 rounded-full bg-ikea-blueLight text-ikea-blue">
@@ -250,19 +250,15 @@
                 <section id="sec-common-questions" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 animate-section">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
+                            <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
                             <div>
                                 <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">整體招募體驗與滿意度評估</h3>
                                 <p class="text-xs text-gray-500 mt-0.5">請依實際面試感受勾選最符合的選項</p>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-gray-700 bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg">
-                            <span>1 非常不同意</span>
-                            <span class="text-gray-300">|</span>
-                            <span>3 無意見</span>
-                            <span class="text-gray-300">|</span>
-                            <span>5 非常同意</span>
-                        </div>
+                        <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full">
+                            1 非常不同意 ｜ 3 無意見 ｜ 5 非常同意
+                        </span>
                     </div>
                     <div id="common-questions-container" class="space-y-4"></div>
                 </section>
@@ -769,7 +765,7 @@
                 btn.type = 'button';
                 const active = runtimeState.landingRegion === reg;
                 btn.className = active
-                    ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-ikea-blue border-b-4 border-ikea-yellow shadow-2xs cursor-pointer'
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-ikea-blue text-white shadow-2xs cursor-pointer'
                     : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer';
                 btn.textContent = reg;
                 btn.addEventListener('click', () => {
@@ -825,7 +821,7 @@
                 btn.type = 'button';
                 const pad = compact ? 'py-2.5 px-2 text-xs' : 'py-2.5 px-3 text-xs sm:text-sm';
                 btn.className = selected
-                    ? `${pad} rounded-xl border-2 border-ikea-blue bg-white text-ikea-blue border-b-4 border-ikea-yellow font-extrabold shadow-2xs transition cursor-pointer text-center`
+                    ? `${pad} rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white font-extrabold shadow-2xs transition cursor-pointer text-center`
                     : `${pad} rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 font-bold transition cursor-pointer text-center`;
                 btn.textContent = item;
                 btn.addEventListener('click', () => {
@@ -892,7 +888,7 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSel
-                            ? 'p-3 rounded-xl border-2 border-ikea-blue bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs sm:text-sm font-extrabold shadow-2xs transition cursor-pointer text-center'
+                            ? 'p-3 rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white text-xs sm:text-sm font-extrabold shadow-2xs transition cursor-pointer text-center'
                             : 'p-3 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 text-xs sm:text-sm font-bold transition cursor-pointer text-center';
                         btn.textContent = opt;
                         btn.addEventListener('click', () => {
@@ -916,7 +912,7 @@
                         btn.className = checked
                             ? 'p-2.5 rounded-xl border-2 border-ikea-blue bg-ikea-blueLight text-ikea-blue font-extrabold text-xs flex items-center gap-2 transition cursor-pointer text-left'
                             : 'p-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-700 font-bold text-xs flex items-center gap-2 transition cursor-pointer text-left';
-                        btn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-white text-ikea-blue border-b-4 border-ikea-yellow' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${opt}</span>`;
+                        btn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-ikea-blue text-white' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${opt}</span>`;
                         btn.addEventListener('click', () => {
                             const next = checked ? currentArr.filter(x => x !== opt) : [...currentArr, opt];
                             runtimeState.answers.dynamic[q.id] = next;
@@ -938,7 +934,7 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSel
-                            ? 'py-3 px-3 rounded-xl border-2 border-ikea-blue bg-white text-ikea-blue border-b-4 border-ikea-yellow font-extrabold text-sm shadow-2xs transition cursor-pointer'
+                            ? 'py-3 px-3 rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white font-extrabold text-sm shadow-2xs transition cursor-pointer'
                             : 'py-3 px-3 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 font-bold text-sm transition cursor-pointer';
                         btn.textContent = opt;
                         btn.addEventListener('click', () => {
@@ -964,7 +960,7 @@
                             rBtn.className = checked
                                 ? 'p-2.5 rounded-xl border-2 border-ikea-blue bg-ikea-blueLight text-ikea-blue font-extrabold text-xs flex items-center gap-2 transition cursor-pointer text-left'
                                 : 'p-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-700 font-bold text-xs flex items-center gap-2 transition cursor-pointer text-left';
-                            rBtn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-white text-ikea-blue border-b-4 border-ikea-yellow' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${reason}</span>`;
+                            rBtn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-ikea-blue text-white' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${reason}</span>`;
                             rBtn.addEventListener('click', () => {
                                 const nextReasons = checked ? currentObj.reasons.filter(r => r !== reason) : [...(currentObj.reasons || []), reason];
                                 runtimeState.answers.dynamic[q.id] = { choice: currentObj.choice, reasons: nextReasons };
