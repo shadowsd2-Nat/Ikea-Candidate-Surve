@@ -79,7 +79,7 @@
             </div>
 
             <div id="header-store-badge" class="hidden items-center gap-1.5 bg-ikea-yellow text-ikea-text px-3.5 py-1.5 rounded-full text-xs font-black shadow-xs shrink-0">
-                <span id="header-store-label">台中店 (TCS)</span>
+                <span id="header-store-label">招募體驗問卷</span>
             </div>
         </div>
 
@@ -238,8 +238,7 @@
                 <section id="sec-store-specific" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border-2 border-ikea-yellow animate-section">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span>
-                            <>分店</h3>
+                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2<span class="font-extrabold text-ikea-text">招募體驗問卷</span>
                         </div>
                         <span id="store-specific-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-ikea-yellowLight text-amber-900 border border-amber-300">
                             
@@ -252,11 +251,18 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
                             <span class="bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">整體招募體驗與滿意度評估</h3>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">整體招募體驗與滿意度評估</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">請依實際面試感受勾選最符合的選項</p>
+                            </div>
                         </div>
-                        <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full">
-                            量表：1 = 非常不同意 ｜ 5 = 非常同意
-                        </span>
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-gray-700 bg-gray-100 border border-gray-200 px-3 py-1.5 rounded-lg">
+                            <span>1 非常不同意</span>
+                            <span class="text-gray-300">|</span>
+                            <span>3 無意見</span>
+                            <span class="text-gray-300">|</span>
+                            <span>5 非常同意</span>
+                        </div>
                     </div>
                     <div id="common-questions-container" class="space-y-4"></div>
                 </section>
@@ -386,8 +392,8 @@
             ]
 };
 
-        const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', ''];
-        const EMP_TYPES = ['全職', '兼職', '', '實習'];
+        const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', 'Leadership Team'];
+        const EMP_TYPES = ['全職', '兼職', '實習'];
         const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
         const DEFAULT_COPY = {
