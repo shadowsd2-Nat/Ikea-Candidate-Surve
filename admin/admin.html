@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan HR 後台管理中心 v10 | Role-Based Portal</title>
+    <title>IKEA Taiwan HR 後台管理中心 v11 | Role-Based Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -21,19 +21,19 @@
     </script>
 </head>
 <body class="bg-ikea-bg text-gray-900 min-h-screen flex flex-col">
-    <header class="bg-ikea-blue text-white sticky top-0 z-30 shadow">
+    <header class="bg-white text-ikea-blue border-b-4 border-ikea-yellow sticky top-0 z-30 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <span class="border-2 border-ikea-yellow text-ikea-yellow font-black px-3 py-0.5 rounded-full text-lg">IKEA</span>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v10（部門／職級／版面調整））</h1>
-                    <p class="text-xs text-blue-100">全部據點連結與 QR Code · 逐題分數展開 · 完整題庫對齊 Excel（22 題）</p>
+                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v11（選項與版面校準））</h1>
+                    <p class="text-xs text-gray-500">全部據點連結與 QR Code · 逐題分數展開 · 完整題庫對齊 Excel（22 題）</p>
                 </div>
             </div>
             <div id="auth-bar" class="hidden items-center gap-3">
                 <span id="role-badge" class="px-3 py-1 rounded-full text-xs font-black bg-ikea-yellow text-gray-900"></span>
-                <span id="user-email" class="text-xs text-blue-100 hidden sm:inline"></span>
-                <button id="btn-logout" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">登出</button>
+                <span id="user-email" class="text-xs text-gray-500 hidden sm:inline"></span>
+                <button id="btn-logout" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold cursor-pointer">登出</button>
             </div>
         </div>
     </header>
@@ -332,7 +332,7 @@
                         "id": "q_platform",
                         "type": "checkbox",
                         "text": "你在哪些平台上申請職位？ (On which platforms did you apply for this job role?)",
-                        "options": ["1111", "104/打工探吉", "50+", "SO主辦實習或參訪或招募會", "Store自行參加校園或外部招募會或店內招募會", "內部員工轉調", "回任員工", "店內招募看板", "員工介紹"],
+                        "options": ["104", "1111", "LinkedIn", "小雞上工", "內部員工介紹", "各縣市就業服務處", "其他 Others", "就業博覽會"],
                         "required": true
             },
             {
@@ -358,18 +358,7 @@
                         ],
                         "required": true
             },
-            {
-                        "id": "q_grade",
-                        "type": "radio",
-                        "text": "你申請的職位類型 (Job Grade you applied)",
-                        "options": [
-                                    "Team Leader (Store) / Leader (Service Office)",
-                                    "Co-worker/ Specialist/ Assistant",
-                                    "Shopkeeper/Manager",
-                                    "Leadership Team (Director/Dept. Head)"
-                        ],
-                        "required": true
-            },
+            {"id": "q_grade", "type": "radio", "text": "你申請的職位類型 (Job Grade you applied)", "options": ["Co-worker / Specialist / Assistant", "Team Leader / Leader", "Shopkeeper / Manager", "Leadership Team (Director/Dept. Head)"], "required": true},
             {
                         "id": "q_emp",
                         "type": "radio",
@@ -386,7 +375,7 @@
                         "id": "q_age",
                         "type": "radio",
                         "text": "年齡 (Age Group)",
-                        "options": ["Below 24", "25-34", "35-44", "45-54", "55-64", "Above 65"],
+                        "options": ["<24", "25-34", "35-44", "45-54", "55-64", "65+"],
                         "required": true
             },
             {

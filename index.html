@@ -62,7 +62,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- Pure Candidate Top Header (Zero HR buttons) -->
-    <header class="bg-ikea-blue text-white sticky top-0 z-40 shadow-md">
+    <header class="bg-white text-ikea-blue border-b-4 border-ikea-yellow sticky top-0 z-40 shadow-md">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
                 <div class="bg-ikea-blue border-2 border-ikea-yellow px-3.5 py-1 rounded-full flex items-center justify-center shrink-0">
@@ -101,7 +101,7 @@
         <section id="root-store-landing" class="hidden space-y-6 animate-section">
             <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 relative overflow-hidden text-center">
                 <div class="absolute top-0 left-0 w-2 h-full bg-ikea-yellow"></div>
-                <span class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+                <span class="inline-block bg-gray-50 text-gray-800 border border-gray-200 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
                     Hej! 歡迎參與 IKEA Taiwan 招募體驗回饋
                 </span>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-ikea-text">請使用面試據點專屬連結或 QR Code 開啟問卷</h2>
@@ -118,7 +118,7 @@
             <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 relative overflow-hidden animate-section">
                 <div class="absolute top-0 left-0 w-2 h-full bg-ikea-yellow"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span id="welcome-badge" class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3 py-1 rounded-full">
+                    <span id="welcome-badge" class="inline-block bg-gray-50 text-gray-800 border border-gray-200 text-xs font-extrabold px-3 py-1 rounded-full">
                         Hej! 感謝你參與 IKEA 面談
                     </span>
                     <button type="button" id="btn-switch-store-fallback" class="hidden text-xs text-gray-400 hover:text-ikea-blue underline cursor-pointer">
@@ -149,10 +149,10 @@
                 <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 animate-section">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
+                            <span class="bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
                             <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">應徵職務與面試基本資訊</h3>
                         </div>
-                        <span id="dept-structure-tag" class="text-xs font-bold px-3 py-1 rounded-full bg-ikea-blueLight text-ikea-blue">
+                        <span id="dept-structure-tag" class="text-xs font-bold px-3 py-1 rounded-full bg-gray-50 text-gray-800 border border-gray-200">
                             分店部門架構
                         </span>
                     </div>
@@ -251,7 +251,7 @@
                 <section id="sec-common-questions" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 animate-section">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
+                            <span class="bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">3</span>
                             <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">整體招募體驗與滿意度評估</h3>
                         </div>
                         <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full">
@@ -286,7 +286,7 @@
                 </svg>
             </div>
             <div>
-                <span class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                <span class="inline-block bg-gray-50 text-gray-800 border border-gray-200 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
                     Tack! 問卷已成功送出
                 </span>
                 <h2 id="ui-thankyou-heading" class="text-2xl sm:text-3xl font-extrabold text-ikea-text">非常感謝你的寶貴回饋！</h2>
@@ -370,7 +370,6 @@
                         "數位暨數據部 Digital & Data"
             ],
             "STORE": [
-                        "大台北市場 Taipei Market",
                         "營運部 Business Navigation",
                         "設計部 C&I",
                         "顧客關係部 Customer Relations",
@@ -501,7 +500,7 @@
                         "id": "q_platform",
                         "type": "checkbox",
                         "text": "你在哪些平台上申請職位？ (On which platforms did you apply for this job role?)",
-                        "options": ["1111", "104/打工探吉", "50+", "SO主辦實習或參訪或招募會", "Store自行參加校園或外部招募會或店內招募會", "內部員工轉調", "回任員工", "店內招募看板", "員工介紹"],
+                        "options": ["104", "1111", "LinkedIn", "小雞上工", "內部員工介紹", "各縣市就業服務處", "其他 Others", "就業博覽會"],
                         "required": true
             },
             {
@@ -527,18 +526,7 @@
                         ],
                         "required": true
             },
-            {
-                        "id": "q_grade",
-                        "type": "radio",
-                        "text": "你申請的職位類型 (Job Grade you applied)",
-                        "options": [
-                                    "Team Leader (Store) / Leader (Service Office)",
-                                    "Co-worker/ Specialist/ Assistant",
-                                    "Shopkeeper/Manager",
-                                    ""
-                        ],
-                        "required": true
-            },
+            {"id": "q_grade", "type": "radio", "text": "你申請的職位類型 (Job Grade you applied)", "options": ["Co-worker / Specialist / Assistant", "Team Leader / Leader", "Shopkeeper / Manager", "Leadership Team (Director/Dept. Head)"], "required": true},
             {
                         "id": "q_emp",
                         "type": "radio",
@@ -555,7 +543,7 @@
                         "id": "q_age",
                         "type": "radio",
                         "text": "年齡 (Age Group)",
-                        "options": ["Below 24", "25-34", "35-44", "45-54", "55-64", "Above 65"],
+                        "options": ["<24", "25-34", "35-44", "45-54", "55-64", "65+"],
                         "required": true
             },
             {
@@ -790,7 +778,7 @@
                 btn.type = 'button';
                 const active = runtimeState.landingRegion === reg;
                 btn.className = active
-                    ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-ikea-blue text-white shadow-2xs cursor-pointer'
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white text-ikea-blue border-b-4 border-ikea-yellow shadow-2xs cursor-pointer'
                     : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer';
                 btn.textContent = reg;
                 btn.addEventListener('click', () => {
@@ -846,7 +834,7 @@
                 btn.type = 'button';
                 const pad = compact ? 'py-2.5 px-2 text-xs' : 'py-2.5 px-3 text-xs sm:text-sm';
                 btn.className = selected
-                    ? `${pad} rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white font-extrabold shadow-2xs transition cursor-pointer text-center`
+                    ? `${pad} rounded-xl border-2 border-ikea-blue bg-white text-ikea-blue border-b-4 border-ikea-yellow font-extrabold shadow-2xs transition cursor-pointer text-center`
                     : `${pad} rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 font-bold transition cursor-pointer text-center`;
                 btn.textContent = item;
                 btn.addEventListener('click', () => {
@@ -903,16 +891,17 @@
                 } else if (q.type === 'radio') {
                     card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${q.text}${reqStar}</p>`;
                     const grid = document.createElement('div');
-                    const baseOpts = q.options || [];
-                const extraSoOpts = (runtimeState.activeStore?.deptType === 'SO' && Array.isArray(q.soOnlyOptions)) ? q.soOnlyOptions : [];
-                const opts = [...baseOpts, ...extraSoOpts];
+                    const rawOpts = q.options || [];
+                const opts = (q.id === 'q_grade' && runtimeState.activeStore?.deptType !== 'SO')
+                    ? rawOpts.filter(o => !/leadership/i.test(String(o)))
+                    : rawOpts;
                     grid.className = opts.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
                     opts.forEach(opt => {
                         const isSel = runtimeState.answers.dynamic[q.id] === opt;
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSel
-                            ? 'p-3 rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white text-xs sm:text-sm font-extrabold shadow-2xs transition cursor-pointer text-center'
+                            ? 'p-3 rounded-xl border-2 border-ikea-blue bg-white text-ikea-blue border-b-4 border-ikea-yellow text-xs sm:text-sm font-extrabold shadow-2xs transition cursor-pointer text-center'
                             : 'p-3 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 text-xs sm:text-sm font-bold transition cursor-pointer text-center';
                         btn.textContent = opt;
                         btn.addEventListener('click', () => {
@@ -934,9 +923,9 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = checked
-                            ? 'p-2.5 rounded-xl border-2 border-ikea-blue bg-ikea-blueLight text-ikea-blue font-extrabold text-xs flex items-center gap-2 transition cursor-pointer text-left'
+                            ? 'p-2.5 rounded-xl border-2 border-ikea-blue bg-gray-50 text-gray-800 border border-gray-200 font-extrabold text-xs flex items-center gap-2 transition cursor-pointer text-left'
                             : 'p-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-700 font-bold text-xs flex items-center gap-2 transition cursor-pointer text-left';
-                        btn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-ikea-blue text-white' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${opt}</span>`;
+                        btn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-white text-ikea-blue border-b-4 border-ikea-yellow' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${opt}</span>`;
                         btn.addEventListener('click', () => {
                             const next = checked ? currentArr.filter(x => x !== opt) : [...currentArr, opt];
                             runtimeState.answers.dynamic[q.id] = next;
@@ -958,7 +947,7 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSel
-                            ? 'py-3 px-3 rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white font-extrabold text-sm shadow-2xs transition cursor-pointer'
+                            ? 'py-3 px-3 rounded-xl border-2 border-ikea-blue bg-white text-ikea-blue border-b-4 border-ikea-yellow font-extrabold text-sm shadow-2xs transition cursor-pointer'
                             : 'py-3 px-3 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 font-bold text-sm transition cursor-pointer';
                         btn.textContent = opt;
                         btn.addEventListener('click', () => {
@@ -982,9 +971,9 @@
                             const rBtn = document.createElement('button');
                             rBtn.type = 'button';
                             rBtn.className = checked
-                                ? 'p-2.5 rounded-xl border-2 border-ikea-blue bg-ikea-blueLight text-ikea-blue font-extrabold text-xs flex items-center gap-2 transition cursor-pointer text-left'
+                                ? 'p-2.5 rounded-xl border-2 border-ikea-blue bg-gray-50 text-gray-800 border border-gray-200 font-extrabold text-xs flex items-center gap-2 transition cursor-pointer text-left'
                                 : 'p-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-700 font-bold text-xs flex items-center gap-2 transition cursor-pointer text-left';
-                            rBtn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-ikea-blue text-white' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${reason}</span>`;
+                            rBtn.innerHTML = `<span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? 'bg-white text-ikea-blue border-b-4 border-ikea-yellow' : 'border border-gray-300 bg-white'}">${checked ? '✓' : ''}</span><span>${reason}</span>`;
                             rBtn.addEventListener('click', () => {
                                 const nextReasons = checked ? currentObj.reasons.filter(r => r !== reason) : [...(currentObj.reasons || []), reason];
                                 runtimeState.answers.dynamic[q.id] = { choice: currentObj.choice, reasons: nextReasons };
