@@ -178,17 +178,47 @@
 
     <!-- QR Code Modal -->
     <div id="qr-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl text-center">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl text-center">
             <h3 id="qr-modal-title" class="text-base font-extrabold text-ikea-blue">據點 QR Code</h3>
-            <p id="qr-modal-url" class="text-[11px] text-gray-500 break-all bg-gray-50 p-2 rounded-lg border"></p>
-            <div class="flex justify-center py-2">
-                <canvas id="qr-canvas"></canvas>
+            <div class="text-left space-y-1">
+                <label for="qr-modal-url-input" class="block text-[11px] font-bold text-gray-600">連結網址（可直接微調）</label>
+                <input id="qr-modal-url-input" type="url" class="w-full text-[11px] text-gray-700 bg-gray-50 px-2.5 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-ikea-blue" placeholder="https://..." />
+                <p id="qr-modal-url" class="hidden"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-left">
+                <div>
+                    <label for="qr-center-mode" class="block text-[11px] font-bold text-gray-600 mb-1">中間圖示</label>
+                    <select id="qr-center-mode" class="w-full text-xs font-bold bg-white border border-gray-300 rounded-lg px-2 py-1.5">
+                        <option value="ikea">IKEA 藍黃標誌</option>
+                        <option value="code">據點代碼徽章</option>
+                        <option value="custom">上傳自訂圖片</option>
+                        <option value="none">無圖片（純淨）</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="qr-color-mode" class="block text-[11px] font-bold text-gray-600 mb-1">QR Code 配色</label>
+                    <select id="qr-color-mode" class="w-full text-xs font-bold bg-white border border-gray-300 rounded-lg px-2 py-1.5">
+                        <option value="#0058A3">IKEA 經典藍</option>
+                        <option value="#111827">高對比純黑</option>
+                    </select>
+                </div>
+            </div>
+            <div id="qr-custom-upload-wrap" class="hidden text-left bg-gray-50 p-2.5 rounded-xl border border-dashed border-gray-300">
+                <label for="qr-logo-upload" class="block text-[11px] font-bold text-gray-600 mb-1">選擇中心 Logo / 圖片（建議正方形、去背或白底）</label>
+                <input id="qr-logo-upload" type="file" accept="image/*" class="text-[11px] w-full file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-ikea-blue file:text-white cursor-pointer" />
+            </div>
+            <div class="flex flex-col items-center justify-center py-2">
+                <div class="p-3 bg-white rounded-2xl border border-gray-200 shadow-sm inline-flex items-center justify-center">
+                    <canvas id="qr-canvas" class="max-w-[260px] w-full h-auto"></canvas>
+                </div>
+                <p class="text-[11px] text-emerald-700 font-semibold mt-2">已啟用最高容錯等級 H（30%），含圖片仍可穩定掃描</p>
             </div>
             <div class="flex justify-center gap-2">
-                <a id="qr-download-link" download="ikea-survey-qr.png" class="px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold">下載 PNG</a>
-                <button type="button" id="qr-close-btn" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold cursor-pointer">關閉</button>
+                <a id="qr-download-link" download="ikea-survey-qr.png" class="px-5 py-2.5 rounded-xl bg-ikea-blue hover:bg-blue-800 text-white text-xs font-extrabold transition">下載高解析 PNG</a>
+                <button type="button" id="qr-close-btn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-bold hover:bg-gray-50 cursor-pointer">關閉</button>
             </div>
         </div>
+    </div>
     </div>
 
     <script type="module">
@@ -436,16 +466,148 @@
             });
         }
 
-        function openQrModal(code, url) {
-            document.getElementById('qr-modal-title').textContent = `${STORE_NAMES[code] || code} (${code}) 問卷 QR Code`;
-            document.getElementById('qr-modal-url').textContent = url;
+        let currentQrCode = 'SURVEY';
+        let currentQrCustomImg = null;
+        let qrControlsBound = false;
+
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function renderQrCanvasWithOptions() {
             const canvas = document.getElementById('qr-canvas');
             const dl = document.getElementById('qr-download-link');
+            const urlInput = document.getElementById('qr-modal-url-input');
+            const urlHidden = document.getElementById('qr-modal-url');
+            const mode = document.getElementById('qr-center-mode')?.value || 'ikea';
+            const darkColor = document.getElementById('qr-color-mode')?.value || '#0058A3';
+            const url = (urlInput?.value || urlHidden?.textContent || '').trim();
+            if (!canvas || !url) return;
+            if (urlHidden) urlHidden.textContent = url;
+            if (dl) dl.download = `IKEA-QR-${currentQrCode || 'SURVEY'}.png`;
+
+            const size = 320;
+            const opts = {
+                width: size,
+                margin: 3,
+                errorCorrectionLevel: 'H',
+                color: { dark: darkColor, light: '#FFFFFF' }
+            };
+
+            const drawCenterOverlay = () => {
+                const ctx = canvas.getContext('2d');
+                if (!ctx || mode === 'none') return;
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+
+                if (mode === 'ikea') {
+                    const bw = Math.round(canvas.width * 0.28);
+                    const bh = Math.round(canvas.height * 0.14);
+                    const pad = 5;
+                    ctx.fillStyle = '#FFFFFF';
+                    drawRoundedRectPath(ctx, cx - bw / 2 - pad, cy - bh / 2 - pad, bw + pad * 2, bh + pad * 2, 10);
+                    ctx.fill();
+                    ctx.fillStyle = '#0058A3';
+                    drawRoundedRectPath(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 7);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFDB00';
+                    ctx.font = `900 ${Math.round(bh * 0.54)}px Inter, "Noto Sans TC", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('IKEA', cx, cy + 1);
+                } else if (mode === 'code') {
+                    const label = String(currentQrCode || 'TW').slice(0, 6).toUpperCase();
+                    const bw = Math.round(canvas.width * 0.26);
+                    const bh = Math.round(canvas.height * 0.15);
+                    const pad = 5;
+                    ctx.fillStyle = '#FFFFFF';
+                    drawRoundedRectPath(ctx, cx - bw / 2 - pad, cy - bh / 2 - pad, bw + pad * 2, bh + pad * 2, 10);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFDB00';
+                    drawRoundedRectPath(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 7);
+                    ctx.fill();
+                    ctx.fillStyle = '#0058A3';
+                    ctx.font = `900 ${Math.round(bh * 0.46)}px Inter, "Noto Sans TC", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(label, cx, cy + 1);
+                } else if (mode === 'custom' && currentQrCustomImg) {
+                    const box = Math.round(canvas.width * 0.21);
+                    const pad = 6;
+                    ctx.fillStyle = '#FFFFFF';
+                    drawRoundedRectPath(ctx, cx - box / 2 - pad, cy - box / 2 - pad, box + pad * 2, box + pad * 2, 12);
+                    ctx.fill();
+                    ctx.save();
+                    drawRoundedRectPath(ctx, cx - box / 2, cy - box / 2, box, box, 8);
+                    ctx.clip();
+                    ctx.drawImage(currentQrCustomImg, cx - box / 2, cy - box / 2, box, box);
+                    ctx.restore();
+                }
+            };
+
             if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
-                window.QRCode.toCanvas(canvas, url, { width: 220, margin: 2 }, (err) => {
-                    if (!err) dl.href = canvas.toDataURL('image/png');
+                window.QRCode.toCanvas(canvas, url, opts, (err) => {
+                    if (!err) {
+                        drawCenterOverlay();
+                        if (dl) dl.href = canvas.toDataURL('image/png');
+                    }
                 });
             }
+        }
+
+        function bindQrModalControls() {
+            if (qrControlsBound) return;
+            qrControlsBound = true;
+            const modeSel = document.getElementById('qr-center-mode');
+            const colorSel = document.getElementById('qr-color-mode');
+            const urlInput = document.getElementById('qr-modal-url-input');
+            const uploadWrap = document.getElementById('qr-custom-upload-wrap');
+            const fileInput = document.getElementById('qr-logo-upload');
+
+            if (modeSel) {
+                modeSel.addEventListener('change', () => {
+                    if (uploadWrap) uploadWrap.classList.toggle('hidden', modeSel.value !== 'custom');
+                    renderQrCanvasWithOptions();
+                });
+            }
+            if (colorSel) colorSel.addEventListener('change', renderQrCanvasWithOptions);
+            if (urlInput) urlInput.addEventListener('input', renderQrCanvasWithOptions);
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            currentQrCustomImg = img;
+                            renderQrCanvasWithOptions();
+                        };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+
+        function openQrModal(code, url) {
+            currentQrCode = code || 'SURVEY';
+            bindQrModalControls();
+            document.getElementById('qr-modal-title').textContent = `${STORE_NAMES[code] || code} (${code}) 問卷 QR Code`;
+            document.getElementById('qr-modal-url').textContent = url;
+            const urlInput = document.getElementById('qr-modal-url-input');
+            if (urlInput) urlInput.value = url;
+            renderQrCanvasWithOptions();
             const modal = document.getElementById('qr-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -940,23 +1102,8 @@
     }
   }
 
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn || !/產\s*QR/i.test(btn.textContent || '')) return;
-    setTimeout(() => {
-      const modal = document.getElementById('qr-modal');
-      const canvas = document.getElementById('qr-canvas');
-      const urlText = (document.getElementById('qr-modal-url')?.textContent || '').trim();
-      const dl = document.getElementById('qr-download-link');
-      if (modal && canvas && urlText) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
-          window.QRCode.toCanvas(canvas, urlText, { width: 200, margin: 2 }, (err) => {
-            if (err) drawQrFallback(canvas, urlText);
-            if (dl) dl.href = canvas.toDataURL('image/png');
-          });
-        } else {
+  /* duplicate QR overwrite listener removed in v42 */
+} else {
           drawQrFallback(canvas, urlText);
           if (dl) dl.href = canvas.toDataURL('image/png');
         }
