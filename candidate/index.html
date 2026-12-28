@@ -252,8 +252,6 @@
                             5 非常同意 <span class="text-[10px] font-normal text-gray-500">Strongly Agree</span>
                         </div>
                     </div>
-                        
-                    </div>
                     <div id="common-questions-container" class="space-y-4"></div>
                 </section>
 
@@ -1135,8 +1133,8 @@
 
             const btn = document.getElementById('btn-submit-survey');
             const label = document.getElementById('submit-btn-label');
-            btn.disabled = true;
-            label.textContent = '正在送出...';
+            if (btn) btn.disabled = true;
+            if (label) label.textContent = '正在送出...';
 
             let cloudOk = false;
             try {
@@ -1161,6 +1159,10 @@
 
             const surveyView = document.getElementById('dedicated-survey-view');
             if (surveyView) surveyView.classList.add('hidden');
+            const formEl = document.getElementById('candidate-survey-form');
+            if (formEl) formEl.classList.add('hidden');
+            const progEl = document.getElementById('progress-bar-container');
+            if (progEl) progEl.classList.add('hidden');
             const thankYouView = document.getElementById('thank-you-view');
             if (thankYouView) thankYouView.classList.remove('hidden');
 
