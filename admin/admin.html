@@ -618,14 +618,14 @@
         function populateFacetOptions(rows) {
             const deptSel = document.getElementById('q-department');
             const roleSel = document.getElementById('q-role-emp');
-            const prevDept = deptSel.value;
-            const prevRole = roleSel.value;
+            const prevDept = deptSel.value || 'ALL';
+            const prevRole = roleSel.value || 'ALL';
             const depts = [...new Set(rows.map(r => r.department).filter(Boolean))];
             const roles = [...new Set(rows.map(r => r.roleInfo).filter(Boolean))];
-            deptSel.innerHTML = '' + depts.map(d => ``).join('');
-            roleSel.innerHTML = '' + roles.map(r => ``).join('');
-            if (depts.includes(prevDept)) deptSel.value = prevDept;
-            if (roles.includes(prevRole)) roleSel.value = prevRole;
+            deptSel.innerHTML = '<option value="ALL">全部部門</option>' + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+            roleSel.innerHTML = '<option value="ALL">全部職級 / 僱用</option>' + roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+            deptSel.value = (prevDept === 'ALL' || depts.includes(prevDept)) ? prevDept : 'ALL';
+            roleSel.value = (prevRole === 'ALL' || roles.includes(prevRole)) ? prevRole : 'ALL';
         }
 
         function parseRecordMillis(row) {
@@ -693,8 +693,8 @@
                 const dStr = toDateStr(r);
                 if (dateFrom && dStr && dStr < dateFrom) return false;
                 if (dateTo && dStr && dStr > dateTo) return false;
-                if (dept !== 'ALL' && r.department !== dept) return false;
-                if (roleEmp !== 'ALL' && r.roleInfo !== roleEmp) return false;
+                if (dept && dept !== 'ALL' && r.department !== dept) return false;
+                if (roleEmp && roleEmp !== 'ALL' && r.roleInfo !== roleEmp) return false;
                 return true;
             });
 
@@ -753,12 +753,12 @@
                 const raw = r.rawAnswers || {};
                 return `
                     <tr>
-                        <td class="p-3 text-xs">${esc(toDateStr(r.createdAt) || r.time || '')}</td>
+                        <td class="p-3 text-xs">${esc(toDateStr(r) || r.time || '')}</td>
                         <td class="p-3 font-bold">${esc(r.storeName || r.storeCode)} (${esc(r.storeCode)})</td>
                         <td class="p-3">${esc(r.department || '')}</td>
                         <td class="p-3 text-xs">${esc(r.roleInfo || '')}</td>
                         <td class="p-3 font-extrabold text-emerald-700">${esc(r.commonAvg || '-')}</td>
-                        ${qKeys.map(k => `<td class="p-3 text-xs">${esc(formatAnswerValue(raw[k]))}</td>`).join('')}
+                        ${qKeys.map(k => `<td class="p-3 text-xs">${esc(formatAnswerValue(raw[k] !== undefined ? raw[k] : r[k]))}</td>`).join('')}
                         ${isSuper ? `<td class="p-3"><button data-id="${esc(r.id)}" class="btn-del text-red-600 hover:underline text-xs font-bold cursor-pointer">刪除</button></td>` : ''}
                     </tr>
                 `;
