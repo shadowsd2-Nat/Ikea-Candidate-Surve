@@ -855,17 +855,18 @@
         function formatBilingualQuestionText(raw) {
             const s = String(raw || '').trim();
             if (!s) return '';
+            const subCls = 'block text-[10.5px] font-normal text-gray-400 mt-0.5 leading-snug';
             if (s.includes('\n')) {
                 const parts = s.split('\n');
                 const main = esc(parts[0].trim());
                 const sub = esc(parts.slice(1).join(' ').trim());
-                return `${main}<span class="block text-[11px] font-medium text-gray-500 mt-0.5 leading-snug">${sub}</span>`;
+                return `<span class="text-[15px] font-bold text-ikea-text leading-snug">${main}</span><span class="${subCls}">${sub}</span>`;
             }
             const m = s.match(/^(.*?)\s*(\([^)]+\))\s*$/);
             if (m) {
-                return `${esc(m[1].trim())}<span class="block text-[11px] font-medium text-gray-500 mt-0.5 leading-snug">${esc(m[2].trim())}</span>`;
+                return `<span class="text-[15px] font-bold text-ikea-text leading-snug">${esc(m[1].trim())}</span><span class="${subCls}">${esc(m[2].trim())}</span>`;
             }
-            return esc(s);
+            return `<span class="text-[15px] font-bold text-ikea-text leading-snug">${esc(s)}</span>`;
         }
 
         function renderDynamicQuestionList(containerId, questions) {
@@ -880,12 +881,12 @@
                 const card = document.createElement('div');
                 card.id = `q-card-${q.id}`;
                 card.className = 'p-4 sm:p-5 rounded-xl bg-gray-50 border border-gray-200 space-y-3 transition';
-                const reqStar = q.required ? '<span class="text-red-600 ml-1">*</span>' : '';
+                const reqStar = q.required ? '<span class="text-red-600 font-extrabold mr-1">*</span>' : '';
                 const numPrefix = `<span class="text-ikea-blue font-extrabold mr-1.5">${idx + 1}.</span>`;
 
                 if (q.type === 'likert') {
                     card.className = 'p-4 rounded-xl bg-gray-50 border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3 transition';
-                    card.innerHTML = `<div class="text-sm font-bold text-ikea-text md:w-3/5">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</div>`;
+                    card.innerHTML = `<div class="text-ikea-text md:w-3/5 leading-snug">${numPrefix}${reqStar}${formatBilingualQuestionText(q.text)}</div>`;
                     const rightWrap = document.createElement('div');
                     rightWrap.className = 'flex items-center justify-between md:justify-end gap-2 md:w-2/5';
                     const btns = document.createElement('div');
@@ -909,7 +910,7 @@
                     rightWrap.appendChild(btns);
                     card.appendChild(rightWrap);
                 } else if (q.type === 'radio') {
-                    card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</p>`;
+                    card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${reqStar}${formatBilingualQuestionText(q.text)}</p>`;
                     const grid = document.createElement('div');
                     const opts = (q.id === 'q_grade' && String(runtimeState.activeStore?.code || '').toUpperCase() !== 'SO') ? (q.options || []).filter(o => !/leadership/i.test(String(o))) : (q.options || []);
                     grid.className = opts.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
@@ -931,7 +932,7 @@
                     });
                     card.appendChild(grid);
                 } else if (q.type === 'checkbox') {
-                    card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${q.text} <span class="text-xs font-normal text-gray-500">(可複選)</span>${reqStar}</p>`;
+                    card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${reqStar}${q.text} <span class="text-xs font-normal text-gray-500">(可複選)</span></p>`;
                     const grid = document.createElement('div');
                     grid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2';
                     const currentArr = Array.isArray(runtimeState.answers.dynamic[q.id]) ? runtimeState.answers.dynamic[q.id] : [];
@@ -955,7 +956,7 @@
                     card.appendChild(grid);
                 } else if (q.type === 'khs_conditional') {
                     card.className = 'p-4 sm:p-5 rounded-xl bg-ikea-yellowLight/60 border-2 border-ikea-yellow space-y-3.5';
-                    card.innerHTML = `<div><p class="text-sm font-extrabold text-ikea-text">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</p><p class="text-xs text-gray-600 mt-0.5">點選後將自動展開對應的考量重點多選題：</p></div>`;
+                    card.innerHTML = `<div><p class="text-sm font-extrabold text-ikea-text">${numPrefix}${reqStar}${formatBilingualQuestionText(q.text)}</p><p class="text-xs text-gray-600 mt-0.5">點選後將自動展開對應的考量重點多選題：</p></div>`;
                     const tier1Grid = document.createElement('div');
                     tier1Grid.className = 'grid grid-cols-3 gap-2.5';
                     const currentObj = runtimeState.answers.dynamic[q.id] || { choice: '', reasons: [] };
@@ -1003,7 +1004,7 @@
                         card.appendChild(subWrap);
                     }
                 } else if (q.type === 'text') {
-                    card.innerHTML = `<label class="block text-sm font-bold text-ikea-text">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</label>`;
+                    card.innerHTML = `<label class="block text-sm font-bold text-ikea-text">${numPrefix}${reqStar}${formatBilingualQuestionText(q.text)}</label>`;
                     const textarea = document.createElement('textarea');
                     textarea.rows = 2;
                     textarea.placeholder = '請輸入你的想法或建議...';
