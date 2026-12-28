@@ -235,10 +235,17 @@
                     </div>
                 </section>
 
-                <!-- SECTION 2: STORE-SPECIFIC QUESTIONS (unused, kept hidden with proper closing tag) -->
-                <section id="sec-store-specific" class="hidden">
-                    <div id="store-specific-questions-container"></div>
-                </section>
+                <!-- SECTION 2: STORE-SPECIFIC QUESTIONS -->
+                <section id="sec-store-specific" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-xs border-2 border-ikea-yellow animate-section">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span><span class="font-extrabold text-ikea-text">招募體驗問卷</span>
+                        </div>
+                        <span id="store-specific-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-ikea-yellowLight text-amber-900 border border-amber-300">
+                            
+                        </span>
+                    </div>
+                    
 
                 <!-- SECTION 3: GLOBAL COMMON QUESTIONS -->
                 <section id="sec-common-questions" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 animate-section">
@@ -265,7 +272,7 @@
                     </button>
                     <button type="submit" id="btn-submit-survey"
                         class="w-full sm:w-auto px-10 py-4 rounded-full bg-ikea-blue hover:bg-ikea-blueDark text-white font-extrabold text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span id="submit-btn-label">送出問卷</span>
+                        <span id="submit-btn-label"></span>
                         <svg class="w-5 h-5 text-ikea-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                         </svg>
@@ -592,9 +599,8 @@
                         if (Array.isArray(bank[k]) && bank[k].length) DEFAULT_QUESTIONS[k] = bank[k];
                     });
                     if (runtimeState.activeStore) {
-                        // store-specific section intentionally hidden
-                        const commonQs = Array.isArray(DEFAULT_QUESTIONS.COMMON) ? DEFAULT_QUESTIONS.COMMON : [];
-            renderDynamicQuestionList('common-questions-container', commonQs);
+                        if (false) renderDynamicQuestionList('store-specific-questions-container', DEFAULT_QUESTIONS[runtimeState.activeStore.code] || []);
+                        renderDynamicQuestionList('common-questions-container', DEFAULT_QUESTIONS.COMMON || []);
                     }
                 }
             } catch (_) {}
@@ -734,8 +740,7 @@
             const storeSpecificEl = document.getElementById('store-specific-questions-container')?.closest('section,div[id*="store-specific"]'); if (storeSpecificEl) storeSpecificEl.classList.add('hidden');
 
             
-            const commonQs = Array.isArray(DEFAULT_QUESTIONS.COMMON) ? DEFAULT_QUESTIONS.COMMON : [];
-            renderDynamicQuestionList('common-questions-container', commonQs);
+            renderDynamicQuestionList('common-questions-container', DEFAULT_QUESTIONS.COMMON || []);
             updateProgress();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -753,7 +758,7 @@
 
         function renderLandingRegionTabs() {
             const regions = ['全部據點', '北區', '桃竹區', '中區', '南區', '物流中心', '總辦公室'];
-            const container = document.getElementById('landing-region-tabs'); if (!container) return;
+            const container = document.getElementById('landing-region-tabs');
             container.innerHTML = '';
             regions.forEach(reg => {
                 const btn = document.createElement('button');
@@ -773,7 +778,7 @@
         }
 
         function renderLandingStoreCards() {
-            const grid = document.getElementById('landing-stores-grid'); if (!grid) return;
+            const grid = document.getElementById('landing-stores-grid');
             grid.innerHTML = '';
             const list = runtimeState.landingRegion === '全部據點' ? STORES : STORES.filter(s => s.region === runtimeState.landingRegion);
             list.forEach(store => {
@@ -1029,11 +1034,10 @@
                 }
             });
             const channelChecked = [...document.querySelectorAll('#channel-options-grid input[name="channel"]:checked')].map(el => el.value);
-            const channelEl = { value: channelChecked.join(',') };
             if (!channelChecked.length) {
                 document.getElementById('err-channel').classList.remove('hidden');
                 document.getElementById('channel-options-grid').classList.add('error-ring');
-                if (!firstErrorEl) firstErrorEl = document.getElementById('channel-options-grid');
+                if (!firstErrorEl) firstErrorEl = channelEl;
             }
 
             const store = runtimeState.activeStore;
@@ -1177,7 +1181,15 @@
     </script>
 
 
-
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('store-specific-questions-container');
+  if (el) {
+    const card = el.closest('.bg-white, section, [class*="border"]');
+    if (card) card.style.display = 'none';
+  }
+});
+</script>
 
 </body>
 </html>
