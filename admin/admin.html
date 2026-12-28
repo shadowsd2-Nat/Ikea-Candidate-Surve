@@ -885,11 +885,15 @@
         });
 
         async function loadAdminUsers() {
-            const snap = await getDocs(collection(db, 'admin_users'));
-            document.getElementById('admin-users-list').innerHTML = snap.docs.map(d => {
-                const u = d.data();
-                return `<div class="py-1.5 flex flex-wrap justify-between gap-2"><span><b>${esc(u.email || d.id)}</b> · ${esc(u.role)}</span><span class="text-gray-500">據點: ${esc((u.allowedStores || []).join(', '))}</span></div>`;
-            }).join('') || '尚無其他管理員紀錄';
+            const target = document.getElementById('admin-users-list');
+            if (!target) return;
+            try {
+                const snap = await getDocs(collection(db, 'admin_users'));
+                target.innerHTML = snap.docs.map(d => {
+                    const u = d.data();
+                    return `<div class="py-1.5 flex flex-wrap justify-between gap-2"><span><b>${esc(u.email || d.id)}</b> · ${esc(u.role)}</span><span class="text-gray-500">據點: ${esc((u.allowedStores || []).join(', '))}</span></div>`;
+                }).join('') || '尚無其他管理員紀錄';
+            } catch (_) {}
         }
 
         function exportPerQuestionCsv() {
