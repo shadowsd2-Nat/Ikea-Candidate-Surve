@@ -561,9 +561,7 @@
             document.getElementById('progress-bar-container').classList.remove('hidden');
 
             renderSection1Fields(store);
-            }
 
-            
             const commonQs = Array.isArray(DEFAULT_QUESTIONS.COMMON) ? DEFAULT_QUESTIONS.COMMON : [];
             renderDynamicQuestionList('common-questions-container', commonQs);
             updateProgress();
