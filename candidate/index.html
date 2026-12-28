@@ -243,9 +243,7 @@
                                 <p class="text-xs text-gray-500 mt-0.5">請依實際面試感受勾選最符合的選項 <span class="text-[11px] text-gray-400">Select the option that best matches your experience</span></p>
                             </div>
                         </div>
-                        <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full">
-                            1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span> ｜ 5 非常同意 <span class="text-[10px] font-normal text-gray-500">Strongly Agree</span>
-                        </span>
+                        <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full whitespace-nowrap shrink-0">1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span> ｜ 5 非常同意 <span class="text-[10px] font-normal text-gray-500">Strongly Agree</span></span>
                     </div>
                     <div id="common-questions-container" class="space-y-4"></div>
                 </section>
@@ -891,7 +889,7 @@
                         btn.className = isSel
                             ? 'p-3 rounded-xl border-2 border-ikea-blue bg-ikea-blue text-white text-xs sm:text-sm font-extrabold shadow-2xs transition cursor-pointer text-center'
                             : 'p-3 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-800 text-xs sm:text-sm font-bold transition cursor-pointer text-center';
-                        btn.innerHTML = (stateKey === 'format' && opt === '面對面') ? '面對面<span class=\"block text-[10px] font-medium text-gray-500\">In-person</span>' : (stateKey === 'format' && opt === '視訊 TEAMS') ? '視訊 TEAMS<span class=\"block text-[10px] font-medium text-gray-500\">Video (Teams)</span>' : esc(opt);
+                        btn.textContent = opt;
                         btn.addEventListener('click', () => {
                             runtimeState.answers.dynamic[q.id] = opt;
                             card.classList.remove('error-ring');
