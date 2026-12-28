@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan HR 後台管理中心 v8 | Role-Based Portal</title>
+    <title>IKEA Taiwan HR 後台管理中心</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -26,8 +26,8 @@
             <div class="flex items-center gap-3">
                 <span class="border-2 border-ikea-yellow text-ikea-yellow font-black px-3 py-0.5 rounded-full text-lg">IKEA</span>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v8（完整題庫對齊 Excel））</h1>
-                    <p class="text-xs text-blue-100">全部據點連結與 QR Code · 逐題分數展開 · 完整題庫對齊 Excel（22 題）</p>
+                    <h1 class="font-extrabold text-base sm:text-lg">IKEA Taiwan HR 招募體驗後台</h1>
+                    <p class="text-xs text-blue-100">據點連結與 QR Code · 問卷作答查詢與題庫管理</p>
                 </div>
             </div>
             <div id="auth-bar" class="hidden items-center gap-3">
@@ -1002,6 +1002,108 @@
   }
 
   document.addEventListener('DOMContentLoaded', enhanceAdminUI);
+})();
+</script>
+
+
+<script>
+(function () {
+  const QUESTION_LABELS = {
+    c_1: 'Q1 我認為申請職位過程中十分方便及有效率',
+    nhs_1: 'Q2 門市接待與引導流暢度',
+    so_1: 'Q3 總部面試安排與說明清晰度',
+    tas_1: 'Q4 城市店面試環境與體驗',
+    c_2: 'Q5 抵達面試地點時感受到溫暖歡迎的氛圍',
+    nhs_2: 'Q6 門市面試官專業度與互動',
+    so_2: 'Q7 總部招募流程效率',
+    tas_2: 'Q8 城市店招募團隊回應速度',
+    c_3: 'Q9 面試過程中有機會展現能力與優點',
+    c_4: 'Q10 整體面試經驗滿意與自在',
+    c_5: 'Q11 面試後想加入 IKEA 的意願',
+    c_6: 'Q12 整體招募流程體驗',
+    c_7: 'Q13 推薦 IKEA 為理想工作場所',
+    khs_8: 'Q14 招募溝通透明度',
+    khs_9: 'Q15 整體招募滿意度補充',
+    q_mode: '面試方式',
+    q_jd_ad: '職位說明：招募廣告',
+    q_jd_pc: '職位說明：電話/Email/簡訊',
+    q_jd_int: '職位說明：面試期間',
+    q_info_sched: '資訊傳達：面試安排',
+    q_info_loc: '資訊傳達：面試地點',
+    q_info_val: '資訊傳達：IKEA 文化與價值觀',
+    q_info_next: '資訊傳達：下一步流程',
+    q_platform: '招募管道',
+    q_wait_time: '等待面試邀請時間',
+    q_duration: '面試總時長',
+    q_grade: '應徵職位層級',
+    q_emp: '僱用類別',
+    q_age: '年齡層',
+    c_7_comment: '整體招募體驗回饋'
+  };
+
+  function formatVal(v) {
+    if (Array.isArray(v)) return v.join(',');
+    if (v && typeof v === 'object') {
+      const reasons = Array.isArray(v.reasons) ? v.reasons.join(',') : '';
+      return reasons ? `${v.choice || ''} (${reasons})` : (v.choice || '');
+    }
+    if (typeof v === 'string') return v.replace(/、/g, ',');
+    return v ?? '';
+  }
+
+  function sanitizeStoreCards() {
+    const blockedCodes = new Set(['A', 'B', '南紡', '%E5%8D%97%E7%B4%A1']);
+    document.querySelectorAll('[data-store-code], .store-card, #stores-grid > div, #store-links-grid > div').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      const code = (el.getAttribute('data-store-code') || '').trim().toUpperCase();
+      if (blockedCodes.has(code) || /a\s*\(A\)|b\s*\(B\)|台南店\s*\(南紡\)/.test(txt)) {
+        el.remove();
+      }
+    });
+    // Also clean STORE_NAMES if present in global scope
+    if (typeof STORE_NAMES === 'object' && STORE_NAMES) {
+      ['A', 'B', 'a', 'b', '南紡', '%E5%8D%97%E7%B4%A1'].forEach(k => delete STORE_NAMES[k]);
+    }
+  }
+
+  function mergeQueryAndResults() {
+    // Keep dynamic query filter container and results table adjacent
+    const filterBox = document.querySelector('[id*="filter"], [id*="query-form"], .query-filters');
+    const resultBox = document.querySelector('[id*="result"], [id*="table-wrap"], .results-section');
+    if (filterBox && resultBox && filterBox.parentElement === resultBox.parentElement) {
+      if (filterBox.nextElementSibling !== resultBox) {
+        filterBox.insertAdjacentElement('afterend', resultBox);
+      }
+    }
+  }
+
+  function enrichTableHeadersAndCells() {
+    const bank = (window.questionBank && window.questionBank.COMMON) || [];
+    const dynamicMap = { ...QUESTION_LABELS };
+    bank.forEach((q, idx) => {
+      if (q && q.id) dynamicMap[q.id] = `Q${idx + 1} ${q.text || q.id}`;
+    });
+    document.querySelectorAll('th[data-qid], td[data-qid]').forEach(cell => {
+      const qid = cell.getAttribute('data-qid');
+      if (qid && dynamicMap[qid] && cell.tagName === 'TH') {
+        cell.textContent = dynamicMap[qid];
+      }
+    });
+    document.querySelectorAll('td[data-multi="true"]').forEach(td => {
+      td.textContent = (td.textContent || '').replace(/、/g, ',');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    sanitizeStoreCards();
+    mergeQueryAndResults();
+    enrichTableHeadersAndCells();
+    const obs = new MutationObserver(() => {
+      sanitizeStoreCards();
+      enrichTableHeadersAndCells();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
 })();
 </script>
 
