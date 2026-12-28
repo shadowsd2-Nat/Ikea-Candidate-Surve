@@ -236,17 +236,17 @@
                 <!-- SECTION 3: GLOBAL COMMON QUESTIONS -->
                 <section id="sec-common-questions" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-gray-200 animate-section">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5 pb-3.5 border-b border-gray-100">
-                        <div class="flex items-start gap-3 min-w-0">
+                        <div class="flex flex-wrap sm:flex-nowrap items-start gap-3 min-w-0 flex-1">
                             <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
                             <div class="min-w-0">
-                                <h3 class="text-base sm:text-lg font-extrabold text-ikea-text leading-snug flex flex-wrap items-baseline gap-x-2 gap-y-0.5"><span>整體招募體驗與滿意度評估<span class="text-xs font-semibold text-gray-500 whitespace-nowrap">Overall Experience &amp; Satisfaction</span></span></h3>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text leading-snug flex items-baseline gap-2.5 flex-nowrap"><span class="whitespace-nowrap">整體招募體驗與滿意度評估</span><span class="text-xs sm:text-sm font-semibold text-gray-500 whitespace-nowrap">Overall Experience &amp; Satisfaction</span></h3>
                                 <p class="text-xs text-gray-500 mt-1 leading-relaxed">
                                     請依實際面試感受勾選最符合的選項
                                     <span class="block text-[11px] text-gray-400 mt-0.5">Select the option that best matches your experience</span>
                                 </p>
                             </div>
                         </div>
-                        <div class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 self-start lg:self-center">
+                        <div class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 self-start sm:self-end lg:mt-6">
                             1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span>
                             <span class="mx-1.5 text-blue-300">｜</span>
                             5 非常同意 <span class="text-[10px] font-normal text-gray-500">Strongly Agree</span>
@@ -357,7 +357,7 @@
                 {
                         "id": "c_1",
                         "type": "likert",
-                        "text": "我認為申請職位過程中十分方便及有效率 (I found the application process convenient and efficient)\nEasy & efficient application process",
+                        "text": "我認為申請職位過程中十分方便及有效率\n(I found the application process convenient and efficient)",
                         "required": true
                 },
                 {
@@ -572,7 +572,21 @@
                 if (snap.exists() && snap.data().bank) {
                     const bank = snap.data().bank;
                     Object.keys(bank).forEach(k => {
-                        if (Array.isArray(bank[k]) && bank[k].length) DEFAULT_QUESTIONS[k] = bank[k];
+                        if (Array.isArray(bank[k]) && bank[k].length) {
+                            if (k === 'COMMON') {
+                                const defaultMap = new Map((DEFAULT_QUESTIONS.COMMON || []).map(q => [q.id, q.text]));
+                                DEFAULT_QUESTIONS[k] = bank[k].map(q => {
+                                    const cur = String(q.text || '');
+                                    const defTxt = defaultMap.get(q.id);
+                                    if (defTxt && !cur.includes('(') && !cur.includes('\n')) {
+                                        return { ...q, text: defTxt };
+                                    }
+                                    return q;
+                                });
+                            } else {
+                                DEFAULT_QUESTIONS[k] = bank[k];
+                            }
+                        }
                     });
                     if (runtimeState.activeStore) {
                         // store-specific section intentionally hidden
@@ -838,6 +852,22 @@
             });
         }
 
+        function formatBilingualQuestionText(raw) {
+            const s = String(raw || '').trim();
+            if (!s) return '';
+            if (s.includes('\n')) {
+                const parts = s.split('\n');
+                const main = esc(parts[0].trim());
+                const sub = esc(parts.slice(1).join(' ').trim());
+                return `${main}<span class="block text-[11px] font-medium text-gray-500 mt-0.5 leading-snug">${sub}</span>`;
+            }
+            const m = s.match(/^(.*?)\s*(\([^)]+\))\s*$/);
+            if (m) {
+                return `${esc(m[1].trim())}<span class="block text-[11px] font-medium text-gray-500 mt-0.5 leading-snug">${esc(m[2].trim())}</span>`;
+            }
+            return esc(s);
+        }
+
         function renderDynamicQuestionList(containerId, questions) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
@@ -855,7 +885,7 @@
 
                 if (q.type === 'likert') {
                     card.className = 'p-4 rounded-xl bg-gray-50 border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3 transition';
-                    card.innerHTML = `<div class="text-sm font-bold text-ikea-text md:w-3/5">${numPrefix}${q.text}${reqStar}</div>`;
+                    card.innerHTML = `<div class="text-sm font-bold text-ikea-text md:w-3/5">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</div>`;
                     const rightWrap = document.createElement('div');
                     rightWrap.className = 'flex items-center justify-between md:justify-end gap-2 md:w-2/5';
                     const btns = document.createElement('div');
@@ -879,7 +909,7 @@
                     rightWrap.appendChild(btns);
                     card.appendChild(rightWrap);
                 } else if (q.type === 'radio') {
-                    card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${q.text}${reqStar}</p>`;
+                    card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</p>`;
                     const grid = document.createElement('div');
                     const opts = (q.id === 'q_grade' && String(runtimeState.activeStore?.code || '').toUpperCase() !== 'SO') ? (q.options || []).filter(o => !/leadership/i.test(String(o))) : (q.options || []);
                     grid.className = opts.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
@@ -925,7 +955,7 @@
                     card.appendChild(grid);
                 } else if (q.type === 'khs_conditional') {
                     card.className = 'p-4 sm:p-5 rounded-xl bg-ikea-yellowLight/60 border-2 border-ikea-yellow space-y-3.5';
-                    card.innerHTML = `<div><p class="text-sm font-extrabold text-ikea-text">${numPrefix}${q.text}${reqStar}</p><p class="text-xs text-gray-600 mt-0.5">點選後將自動展開對應的考量重點多選題：</p></div>`;
+                    card.innerHTML = `<div><p class="text-sm font-extrabold text-ikea-text">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</p><p class="text-xs text-gray-600 mt-0.5">點選後將自動展開對應的考量重點多選題：</p></div>`;
                     const tier1Grid = document.createElement('div');
                     tier1Grid.className = 'grid grid-cols-3 gap-2.5';
                     const currentObj = runtimeState.answers.dynamic[q.id] || { choice: '', reasons: [] };
@@ -973,7 +1003,7 @@
                         card.appendChild(subWrap);
                     }
                 } else if (q.type === 'text') {
-                    card.innerHTML = `<label class="block text-sm font-bold text-ikea-text">${numPrefix}${q.text}${reqStar}</label>`;
+                    card.innerHTML = `<label class="block text-sm font-bold text-ikea-text">${numPrefix}${formatBilingualQuestionText(q.text)}${reqStar}</label>`;
                     const textarea = document.createElement('textarea');
                     textarea.rows = 2;
                     textarea.placeholder = '請輸入你的想法或建議...';
