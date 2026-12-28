@@ -660,13 +660,13 @@
 
             let q;
             if (isSuper && selectedStore === 'ALL') {
-                q = query(colRef, orderBy('createdAt', 'desc'));
+                q = colRef;
             } else if (isSuper) {
-                q = query(colRef, where('storeCode', '==', selectedStore), orderBy('createdAt', 'desc'));
+                q = query(colRef, where('storeCode', '==', selectedStore));
             } else {
                 const targetCodes = selectedStore && allowed.includes(selectedStore) ? [selectedStore] : allowed.slice(0, 10);
                 if (!targetCodes.length) { currentRows = []; renderPerQuestionTable(); return; }
-                q = query(colRef, where('storeCode', 'in', targetCodes), orderBy('createdAt', 'desc'));
+                q = query(colRef, where('storeCode', 'in', targetCodes));
             }
 
             let rawRows = [];
@@ -674,17 +674,13 @@
             statusEl.textContent = '查詢中...';
             try {
                 const snap = await getDocs(q);
-                rawRows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                rawRows = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => parseRecordMillis(b) - parseRecordMillis(a));
             } catch (err) {
-                // Fallback without orderBy if composite index is not created yet
-                const fallbackQ = (isSuper && selectedStore === 'ALL')
-                    ? colRef
-                    : (isSuper
-                        ? query(colRef, where('storeCode', '==', selectedStore))
-                        : query(colRef, where('storeCode', 'in', (selectedStore && allowed.includes(selectedStore) ? [selectedStore] : allowed.slice(0, 10)))));
-                const snap2 = await getDocs(fallbackQ);
-                rawRows = snap2.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => parseRecordMillis(b) - parseRecordMillis(a));
-                console.warn('Query fallback used (check Firestore index):', err.message);
+                console.error('Query error:', err);
+                statusEl.textContent = '查詢失敗：' + (err.message || err);
+                return;
             }
             populateFacetOptions(rawRows);
 
