@@ -126,11 +126,11 @@
             <div id="super-admin-panel" class="hidden space-y-4">
                 <div class="flex flex-wrap gap-2">
                     <button type="button" data-tab="questions" class="admin-tab px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold cursor-pointer">題目管理（全店共通題庫）</button>
-                    <button type="button" data-tab="rbac" class="admin-tab px-4 py-2 rounded-xl bg-white border border-gray-300 text-gray-700 text-xs font-bold cursor-pointer">各店管理員權限指派</button>
+                    <button type="button" data-tab="rbac" class="hidden admin-tab px-4 py-2 rounded-xl bg-white border border-gray-300 text-gray-700 text-xs font-bold cursor-pointer">各店管理員權限指派</button>
                 </div>
 
                 <!-- 3. 題庫管理：明確區分「全店共通 (COMMON)」與「單店專屬/加題」，並支援題項數動態擴充 -->
-                <div id="tab-questions" class="bg-white rounded-2xl p-5 border-2 border-ikea-blue/30 space-y-4">
+                <div id="tab-questions" class="hidden bg-white rounded-2xl p-5 border-2 border-ikea-blue/30 space-y-4">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div class="space-y-1">
                             <h2 class="text-base font-extrabold text-ikea-blue">總管理員專區：問卷題庫設定（共通 1~7 + 單店 8, 9, 10... 彈性擴充）</h2>
@@ -1274,6 +1274,45 @@
       }
     }, 60);
   }, true);
+})();
+</script>
+
+
+<script>
+(function () {
+  function tuneAdminLayoutAndEmptyState() {
+    const rbacBtn = document.querySelector('button[data-tab="rbac"]');
+    if (rbacBtn) rbacBtn.classList.add('hidden');
+    const rbacPanel = document.getElementById('tab-rbac');
+    if (rbacPanel) rbacPanel.classList.add('hidden');
+
+    const qBtn = document.querySelector('button[data-tab="questions"]');
+    const qPanel = document.getElementById('tab-questions');
+    if (qBtn && qPanel && !qBtn.dataset.v12Bound) {
+      qBtn.dataset.v12Bound = '1';
+      qBtn.addEventListener('click', () => {
+        setTimeout(() => qPanel.classList.remove('hidden'), 0);
+      });
+    }
+
+    const tbody = document.getElementById('submissions-tbody');
+    if (tbody && tbody.children.length === 1) {
+      const txt = (tbody.textContent || '').trim();
+      if (txt.includes('查無符合條件的回收資料')) {
+        const td = tbody.querySelector('td');
+        if (td && !td.dataset.v12Hint) {
+          td.dataset.v12Hint = '1';
+          td.innerHTML = '查無符合條件的回收資料（若剛填寫問卷，請確認 Firebase Firestore <code>submissions</code> 是否有寫入或日期區間是否包含今日）';
+        }
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    tuneAdminLayoutAndEmptyState();
+    const obs = new MutationObserver(tuneAdminLayoutAndEmptyState);
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
 })();
 </script>
 
