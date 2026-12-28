@@ -667,6 +667,10 @@
             }
         }
 
+        function normalizeQuestionType(t) {
+            return t === 'text' ? 'text' : 'likert';
+        }
+
         function getQuestionLabel(q) {
             if (!q) return '';
             if (typeof q === 'string') return q;
@@ -683,12 +687,7 @@
             container.innerHTML = list.map((q, idx) => `
                 <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                     <span class="sm:col-span-1 text-xs font-black text-ikea-blue">#${idx + 1}</span>
-                    <select data-idx="${idx}" class="q-type sm:col-span-2 rounded-lg border border-gray-300 px-2 py-1.5 text-xs font-bold bg-white">
-                        
-                        
-                        
-                        
-                    </select>
+                    <select data-idx="${idx}" class="q-type sm:col-span-2 rounded-lg border border-gray-300 px-2 py-1.5 text-xs font-bold bg-white"><option value="likert" ${q.type !== 'text' ? 'selected' : ''}>1. 向量表</option><option value="text" ${q.type === 'text' ? 'selected' : ''}>2. 填空</option></select>
                     <input data-idx="${idx}" class="q-text sm:col-span-5 rounded-lg border border-gray-300 px-3 py-1.5 text-xs bg-white" value="${esc(q.text || '')}" placeholder="題目內容">
                     <label class="sm:col-span-1 flex items-center gap-1 text-xs font-bold">
                         <input type="checkbox" data-idx="${idx}" class="q-req" ${q.required ? 'checked' : ''}> 必填
@@ -701,9 +700,7 @@
                 </div>
             `).join('') || '<p class="text-xs text-gray-400">此據點目前無額外題目，可按「+ 新增題目」新增第 8、9、10 題。</p>';
 
-            container.querySelectorAll('.q-type').forEach(el => el.addEventListener('change', e => {
-                questionBank[scope][Number(e.target.dataset.idx)].type = e.target.value;
-            }));
+            container.querySelectorAll('.q-type').forEach(el => el.addEventListener('change', e => { const i = Number(e.target.dataset.idx); const val = e.target.value === 'text' ? 'text' : 'likert'; if (questionBank[scope] && questionBank[scope][i]) questionBank[scope][i].type = val; }));
             container.querySelectorAll('.q-text').forEach(el => el.addEventListener('input', e => {
                 questionBank[scope][Number(e.target.dataset.idx)].text = e.target.value;
             }));
