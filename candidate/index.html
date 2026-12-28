@@ -365,6 +365,188 @@
             thankYouHeading: '非常感謝你的寶貴回饋！'
         };
 
+        const DEFAULT_QUESTIONS = {
+        "COMMON": [
+                {
+                        "id": "c_1",
+                        "type": "likert",
+                        "text": "我認為申請職位過程中十分方便及有效率 (I found the application process convenient and efficient)",
+                        "required": true
+                },
+                {
+                        "id": "c_2",
+                        "type": "likert",
+                        "text": "抵達面試地點時，感受到溫暖歡迎的氛圍 (I feel welcome when I arrive to the interview venue)",
+                        "required": true
+                },
+                {
+                        "id": "c_3",
+                        "type": "likert",
+                        "text": "在面試過程中我有機會展現自己的能力和優點 (I get a chance to demonstrate my ability and strength during the interview)",
+                        "required": true
+                },
+                {
+                        "id": "c_4",
+                        "type": "likert",
+                        "text": "整體而言，我對這次面試的經驗感到滿意和自在 (Overall, I found the interview experience satisfied and comfortable)",
+                        "required": true
+                },
+                {
+                        "id": "c_5",
+                        "type": "likert",
+                        "text": "面試後我很想加入 IKEA (I am keen on joining IKEA family after the interview)",
+                        "required": true
+                },
+                {
+                        "id": "c_6",
+                        "type": "likert",
+                        "text": "整體而言，我在整個由了解 IKEA 職位描述到面試的招募過程中獲得了很好的體驗",
+                        "required": true
+                },
+                {
+                        "id": "c_7",
+                        "type": "likert",
+                        "text": "我會推薦 IKEA 作為理想工作的地方 (I would recommend IKEA as a great place to work)",
+                        "required": true
+                },
+                {
+                        "id": "q_mode",
+                        "type": "radio",
+                        "text": "你是採用甚麼方式進行面試？ (Which kind of interview have you conducted?)",
+                        "options": [
+                                "面對面面試 Face to face interview",
+                                "視訊面試 TEAMS interview",
+                                "兩者皆是 Both"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "q_jd_ad",
+                        "type": "likert",
+                        "text": "清楚了解職位說明與要求：招募廣告 (Job advertisement)",
+                        "required": true
+                },
+                {
+                        "id": "q_jd_pc",
+                        "type": "likert",
+                        "text": "清楚了解職位說明與要求：收到人才與文化部的電話/email/簡訊",
+                        "required": true
+                },
+                {
+                        "id": "q_jd_int",
+                        "type": "likert",
+                        "text": "清楚了解職位說明與要求：面試期間 (During the Interview)",
+                        "required": true
+                },
+                {
+                        "id": "q_info_sched",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：面試安排 (Interview schedule)",
+                        "required": true
+                },
+                {
+                        "id": "q_info_loc",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：面試地點 (Interview location)",
+                        "required": true
+                },
+                {
+                        "id": "q_info_val",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：IKEA 文化與價值觀 (IKEA Culture & Value)",
+                        "required": true
+                },
+                {
+                        "id": "q_info_next",
+                        "type": "likert",
+                        "text": "資訊傳達清楚有效：面試後下一步的招募流程（申請狀態或時間表）",
+                        "required": true
+                },
+                {
+                        "id": "q_platform",
+                        "type": "checkbox",
+                        "text": "你是從哪個管道看到招募訊息？",
+                        "options": [
+                                "104",
+                                "1111",
+                                "LinkedIn",
+                                "小雞上工",
+                                "內部員工介紹",
+                                "各縣市就業服務處",
+                                "其他 Others",
+                                "就業博覽會"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "q_wait_time",
+                        "type": "radio",
+                        "text": "從職位申請到收到面試邀請，整個過程一共花了多久時間？",
+                        "options": [
+                                "少於一星期 Less than 1 week",
+                                "一至兩星期 1-2 weeks",
+                                "超過兩星期 More than 2 weeks"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "q_duration",
+                        "type": "radio",
+                        "text": "這次的面試一共花了多長時間？ (How long did it take for the interview?)",
+                        "options": [
+                                "1.5小時或以上 1.5 hours or above",
+                                "30分鐘 以內 within 30 minutes",
+                                "30分鐘至1小時 30 minutes to 1 hour",
+                                "1小時至1.5小時 1 hour to 1.5 hours"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "q_grade",
+                        "type": "radio",
+                        "text": "你申請的職位類型 (Job Grade you applied)",
+                        "options": [
+                                "Team Leader (Store) / Leader (Service Office)",
+                                "Co-worker/ Specialist/ Assistant",
+                                "Shopkeeper/Manager",
+                                "Leadership Team (Director/Dept. Head)"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "q_emp",
+                        "type": "radio",
+                        "text": "你申請的職位類別 (Employment Type you applied)",
+                        "options": [
+                                "全職 Full Time",
+                                "兼職 Part Time",
+                                "實習 Internship"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "q_age",
+                        "type": "radio",
+                        "text": "年齡 (Age Group)",
+                        "options": [
+                                "<24",
+                                "25-34",
+                                "35-44",
+                                "45-54",
+                                "55-64",
+                                "65+"
+                        ],
+                        "required": true
+                },
+                {
+                        "id": "c_7_comment",
+                        "type": "text",
+                        "text": "你認為整體的招募體驗如何？（最欣賞的地方、需要改進的地方等）",
+                        "required": false
+                }
+        ]
+};
+
         let retryQueue = loadRetryQueue();
         let firestoreDb = null;
         let firestoreReady = false;
