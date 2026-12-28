@@ -182,7 +182,7 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div id="block-channel">
-                                <label for="select-channel" class="block text-sm font-bold text-ikea-text mb-2">你是從哪個管道看到招募訊息？ <span class="text-red-600">*</span></label>
+                                <label for="channel-options-grid" class="block text-sm font-bold text-ikea-text mb-2">你是從哪個管道看到招募訊息？ <span class="text-red-600">*</span></label>
                                 <div id="channel-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="104" class="rounded border-gray-300 text-ikea-blue">104</label>
                                     <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800"><input type="checkbox" name="channel" value="1111" class="rounded border-gray-300 text-ikea-blue">1111</label>
@@ -312,7 +312,7 @@
 
     <footer class="border-t border-gray-200 bg-white mt-auto">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 text-xs text-gray-400 text-center">
-            © Inter IKEA Systems B.V. · IKEA Taiwan People &amp; Culture
+            IKEA Taiwan People &amp; Culture
         </div>
     </footer>
 
@@ -1033,10 +1033,10 @@
                     if (!firstErrorEl) firstErrorEl = el;
                 }
             });
-            const channelEl = document.getElementById('select-channel');
-            if (!channelEl.value) {
+            const channelChecked = [...document.querySelectorAll('#channel-options-grid input[name="channel"]:checked')].map(el => el.value);
+            if (!channelChecked.length) {
                 document.getElementById('err-channel').classList.remove('hidden');
-                channelEl.classList.add('error-ring');
+                document.getElementById('channel-options-grid').classList.add('error-ring');
                 if (!firstErrorEl) firstErrorEl = channelEl;
             }
 
@@ -1152,12 +1152,19 @@
                 if (runtimeState.activeStore) enterDedicatedStoreMode(runtimeState.activeStore);
                 else showRootStoreLanding();
             });
-            ['select-channel', 'select-age', 'select-wait', 'select-duration'].forEach(id => {
-                document.getElementById(id).addEventListener('change', () => {
-                    if (id === 'select-channel' && document.getElementById(id).value) {
+            document.querySelectorAll('#channel-options-grid input[name="channel"]').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checked = [...document.querySelectorAll('#channel-options-grid input[name="channel"]:checked')].map(el => el.value);
+                    runtimeState.answers.channel = checked.join('、');
+                    if (checked.length) {
                         document.getElementById('err-channel').classList.add('hidden');
-                        document.getElementById('select-channel').classList.remove('error-ring');
+                        document.getElementById('channel-options-grid').classList.remove('error-ring');
                     }
+                    updateProgress();
+                });
+            });
+            ['select-age', 'select-wait', 'select-duration'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', () => {
                     updateProgress();
                 });
             });
