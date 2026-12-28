@@ -628,9 +628,26 @@
             if (roles.includes(prevRole)) roleSel.value = prevRole;
         }
 
-        function toDateStr(ts) {
-            if (!ts) return '';
-            const d = new Date(Number(ts));
+        function parseRecordMillis(row) {
+            const ts = row && row.createdAt;
+            if (typeof ts === 'number' && Number.isFinite(ts)) return ts;
+            if (ts && typeof ts.toMillis === 'function') return ts.toMillis();
+            if (ts && typeof ts.seconds === 'number') return ts.seconds * 1000;
+            if (ts && !Number.isNaN(Number(ts))) return Number(ts);
+            const tStr = row && row.time;
+            if (typeof tStr === 'string' && tStr.trim()) {
+                const norm = tStr.trim().replace(/\//g, '-').replace(' ', 'T');
+                const d = new Date(norm);
+                if (!Number.isNaN(d.getTime())) return d.getTime();
+            }
+            return 0;
+        }
+        function toDateStr(tsOrRow) {
+            const ms = (tsOrRow && typeof tsOrRow === 'object' && ('time' in tsOrRow || 'createdAt' in tsOrRow))
+                ? parseRecordMillis(tsOrRow)
+                : (tsOrRow && typeof tsOrRow.toMillis === 'function' ? tsOrRow.toMillis() : Number(tsOrRow || 0));
+            if (!ms) return '';
+            const d = new Date(ms);
             if (Number.isNaN(d.getTime())) return '';
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
@@ -666,7 +683,7 @@
                         ? query(colRef, where('storeCode', '==', selectedStore))
                         : query(colRef, where('storeCode', 'in', (selectedStore && allowed.includes(selectedStore) ? [selectedStore] : allowed.slice(0, 10)))));
                 const snap2 = await getDocs(fallbackQ);
-                rawRows = snap2.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+                rawRows = snap2.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => parseRecordMillis(b) - parseRecordMillis(a));
                 console.warn('Query fallback used (check Firestore index):', err.message);
             }
             populateFacetOptions(rawRows);
@@ -677,7 +694,7 @@
             const roleEmp = document.getElementById('q-role-emp').value;
 
             currentRows = rawRows.filter(r => {
-                const dStr = toDateStr(r.createdAt);
+                const dStr = toDateStr(r);
                 if (dateFrom && dStr && dStr < dateFrom) return false;
                 if (dateTo && dStr && dStr > dateTo) return false;
                 if (dept !== 'ALL' && r.department !== dept) return false;
@@ -693,6 +710,7 @@
             rows.forEach(r => {
                 const raw = r.rawAnswers || {};
                 Object.keys(raw).forEach(k => keys.add(k));
+                Object.keys(r || {}).forEach(k => { if (/^c_\d+$/.test(k)) keys.add(k); });
             });
             return [...keys].sort((a, b) => {
                 const numA = Number((a.match(/(\d+)$/) || [0, 999])[1]);
