@@ -119,17 +119,17 @@
                 <div class="absolute top-0 left-0 w-2 h-full bg-ikea-yellow"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span id="welcome-badge" class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3 py-1 rounded-full">
-                        Hej! 感謝你參與 IKEA 面談
+                        Hej! 感謝你參與 IKEA 面談 <span class="text-[10px] font-semibold text-blue-500 ml-1">Thank you for interviewing with IKEA</span>
                     </span>
                     <button type="button" id="btn-switch-store-fallback" class="hidden text-xs text-gray-400 hover:text-ikea-blue underline cursor-pointer">
                         切換其他分店
                     </button>
                 </div>
                 <h2 id="ui-welcome-heading" class="text-xl sm:text-2xl font-extrabold text-ikea-text">
-                    你的真實感受，幫助我們創造更好的工作體驗
+                    你的真實感受，幫助我們創造更好的工作體驗<span class="block text-sm font-semibold text-gray-500 mt-1">Your honest feedback helps us create a better workplace experience.</span>
                 </h2>
                 <p id="ui-welcome-desc" class="text-sm text-ikea-subtext mt-2 leading-relaxed">
-                    感謝你撥冗參與面試！請依據你本次的真實感受填寫以下問卷，整個過程僅需約 3 分鐘。
+                    感謝你撥冗參與面試！請依據你本次的真實感受填寫以下問卷，整個過程僅需約 3 分鐘。<span class="block text-xs text-gray-400 mt-1">Thank you for taking the time to interview. This survey takes about 3 minutes.</span>
                 </p>
 
                 <div class="mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2.5">
@@ -137,7 +137,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                     </svg>
                     <p id="ui-privacy-notice" class="text-xs sm:text-sm text-emerald-900 font-medium leading-relaxed">
-                        本問卷採填寫結果僅供招募體驗優化分析，不會影響您的面試與錄取評估。
+                        本問卷採填寫結果僅供招募體驗優化分析，不會影響您的面試與錄取評估。<span class="block text-xs text-emerald-700/80 mt-0.5">Responses are used solely to improve recruitment experience and will not affect your hiring evaluation.</span>
                     </p>
                 </div>
             </div>
@@ -239,14 +239,22 @@
                         <div class="flex items-start gap-3 min-w-0">
                             <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
                             <div class="min-w-0">
-                                <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text leading-snug">整體招募體驗與滿意度評估</h3>
-                                <p class="text-xs font-semibold text-gray-500 mt-0.5">Overall Experience &amp; Satisfaction</p>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text leading-snug">
+                                    整體招募體驗與滿意度評估
+                                    <span class="text-xs sm:text-sm font-semibold text-gray-500 ml-1.5">Overall Experience &amp; Satisfaction</span>
+                                </h3>
                                 <p class="text-xs text-gray-500 mt-1 leading-relaxed">
                                     請依實際面試感受勾選最符合的選項
-                                    <span class="text-[11px] text-gray-400 ml-1">Select the option that best matches your experience</span>
+                                    <span class="block text-[11px] text-gray-400 mt-0.5">Select the option that best matches your experience</span>
                                 </p>
                             </div>
                         </div>
+                        <div class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 self-start lg:self-center">
+                            1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span>
+                            <span class="mx-1.5 text-blue-300">｜</span>
+                            5 非常同意 <span class="text-[10px] font-normal text-gray-500">Strongly Agree</span>
+                        </div>
+                    </div>
                         <div class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 self-start lg:self-center">
                             1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span>
                             <span class="mx-1.5 text-blue-300">｜</span>
@@ -274,31 +282,14 @@
         </div>
 
         <!-- VIEW C: THANK YOU SCREEN -->
-        <div id="thank-you-view" class="hidden bg-white rounded-2xl p-8 sm:p-10 shadow-md border-2 border-ikea-blue text-center space-y-6 animate-section">
-            <div class="w-20 h-20 rounded-full bg-ikea-yellow text-ikea-blue flex items-center justify-center mx-auto shadow-sm">
-                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+        <div id="thank-you-view" class="hidden bg-white rounded-2xl p-8 sm:p-12 shadow-xs border border-ikea-blue text-center space-y-4 animate-section">
+            <div class="w-16 h-16 rounded-full bg-ikea-yellow text-ikea-blue flex items-center justify-center mx-auto shadow-xs">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                 </svg>
             </div>
-            <div>
-                <span class="inline-block bg-ikea-blueLight text-ikea-blue text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
-                    Tack! 問卷已成功送出
-                </span>
-                <h2 id="ui-thankyou-heading" class="text-2xl sm:text-3xl font-extrabold text-ikea-text">非常感謝你的寶貴回饋！</h2>
-                <p id="ui-thankyou-desc" class="text-sm text-ikea-subtext mt-2 max-w-lg mx-auto leading-relaxed">
-你的每一則意見都將幫助 IKEA 持續打造更溫暖、透明的求職體驗。
-                </p>
-                <p id="submission-sync-status" class="text-xs font-bold text-emerald-700 mt-2"></p>
-            </div>
-
-            <div id="submission-receipt-box" class="max-w-xl mx-auto bg-gray-50 rounded-2xl p-5 border border-gray-200 text-left text-sm space-y-2.5"></div>
-
-            <div class="pt-2">
-                <button type="button" id="btn-submit-another"
-                    class="px-8 py-3.5 rounded-full bg-ikea-blue hover:bg-ikea-blueDark text-white font-extrabold text-sm shadow-md transition cursor-pointer">
-                    再填寫一份問卷
-                </button>
-            </div>
+            <h2 id="ui-thankyou-heading" class="text-2xl sm:text-3xl font-extrabold text-ikea-text">非常感謝你的寶貴回饋！</h2>
+            <p class="text-sm sm:text-base text-gray-500 font-medium">Tack! Thank you for your feedback.</p>
         </div>
     </main>
 
