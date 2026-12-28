@@ -236,10 +236,10 @@
                 </section>
 
                 <!-- SECTION 2: STORE-SPECIFIC QUESTIONS -->
-                <section id="sec-store-specific" class="bg-white rounded-2xl p-6 sm:p-8 shadow-xs border-2 border-ikea-yellow animate-section">
+                <section id="sec-store-specific" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-xs border-2 border-ikea-yellow animate-section">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
-                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2<span class="font-extrabold text-ikea-text">招募體驗問卷</span>
+                            <span class="bg-ikea-yellow text-ikea-text text-xs font-black w-7 h-7 rounded-full flex items-center justify-center shrink-0">2</span><span class="font-extrabold text-ikea-text">招募體驗問卷</span>
                         </div>
                         <span id="store-specific-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-ikea-yellowLight text-amber-900 border border-amber-300">
                             
@@ -352,7 +352,7 @@
             { code: 'TCS', aliases: ['tcs'], name: '台中店', enName: 'Taichung Store', region: '中區', deptType: 'STORE', slug: 'tcs', active: true },
             { code: 'CYC', aliases: ['cyc', 'chiayi'], name: '嘉義店', enName: 'Chiayi City Shop', region: '南區', deptType: 'STORE', slug: 'cyc', active: true },
             { code: 'KHS', aliases: ['khs'], name: '高雄店', enName: 'Kaohsiung Store', region: '南區', deptType: 'STORE', slug: 'khs', active: true },
-            { code: '南紡', aliases: ['nanfang', 'tn', 'tainan', '南紡'], name: '台南店', enName: 'Tainan Store', region: '南區', deptType: 'STORE', slug: 'nanfang', active: true },
+            { code: 'TNS', aliases: ['tns', 'nanfang', 'tn', 'tainan'], name: '台南店', enName: 'Tainan Store', region: '南區', deptType: 'STORE', slug: 'nanfang', active: true },
             { code: 'FFC', aliases: ['ffc'], name: '觀音物流中心', enName: 'Guanyin Central Fulfillment', region: '物流中心', deptType: 'FFC', slug: 'ffc', active: true },
             { code: 'SO', aliases: ['so'], name: '總辦公室', enName: 'Service Office', region: '總辦公室', deptType: 'SO', slug: 'so', active: true }
         ];
@@ -522,7 +522,6 @@
                         "options": [
                                     "全職 Full Time",
                                     "兼職 Part Time",
-                                    "",
                                     "實習 Internship"
                         ],
                         "required": true
@@ -808,7 +807,8 @@
             document.getElementById('dept-field-label').innerHTML = `${store.name} 應徵部門 <span class="text-red-600">*</span>`;
 
             renderPillOptions('department-options-grid', depts, 'department', 'err-department', 'block-department');
-            renderPillOptions('joblevel-options-grid', JOB_LEVELS, 'jobLevel', 'err-joblevel', 'block-joblevel');
+            const levels = (store && String(store.code).toUpperCase() === 'SO') ? JOB_LEVELS : JOB_LEVELS.filter(l => !/leadership/i.test(l));
+            renderPillOptions('joblevel-options-grid', levels, 'jobLevel', 'err-joblevel', 'block-joblevel');
             renderPillOptions('emptype-options-grid', EMP_TYPES, 'empType', 'err-emptype', 'block-emptype');
             renderPillOptions('format-options-grid', INTERVIEW_FORMATS, 'format', 'err-format', 'block-format', true);
         }
@@ -879,7 +879,7 @@
                 } else if (q.type === 'radio') {
                     card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${q.text}${reqStar}</p>`;
                     const grid = document.createElement('div');
-                    const opts = q.options || [];
+                    const opts = (q.id === 'q_grade' && String(runtimeState.activeStore?.code || '').toUpperCase() !== 'SO') ? (q.options || []).filter(o => !/leadership/i.test(String(o))) : (q.options || []);
                     grid.className = opts.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
                     opts.forEach(opt => {
                         const isSel = runtimeState.answers.dynamic[q.id] === opt;

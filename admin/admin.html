@@ -162,17 +162,7 @@
                         <input id="new-store-slug" placeholder="網址簡稱（如 tnn2，勿貼整串網址）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs bg-white">
                         <button type="submit" class="px-4 py-2 rounded-xl bg-ikea-yellow text-gray-900 text-xs font-black cursor-pointer">+ 新增據點至後台與連結</button>
                     </form>
-                    <form id="role-assign-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                        <input id="target-uid" required placeholder="管理員 Auth UID" class="rounded-xl border border-gray-300 px-3 py-2 text-xs">
-                        <input id="target-email" required placeholder="管理員 Email" class="rounded-xl border border-gray-300 px-3 py-2 text-xs">
-                        <select id="target-role" class="rounded-xl border border-gray-300 px-3 py-2 text-xs font-bold">
-                            <option value="store_manager">各店管理員 (store_manager)</option>
-                            <option value="super_admin">總管理員 (super_admin)</option>
-                        </select>
-                        <input id="target-stores" placeholder="授權分店代碼（逗號分隔，如 NHS,XDS）" class="rounded-xl border border-gray-300 px-3 py-2 text-xs">
-                        <button type="submit" class="sm:col-span-4 justify-self-start px-4 py-2 rounded-xl bg-ikea-blue text-white text-xs font-extrabold cursor-pointer">儲存權限設定</button>
-                    </form>
-                    <div id="admin-users-list" class="text-xs text-gray-700 divide-y divide-gray-100 border rounded-xl p-3 bg-gray-50"></div>
+                    
                 </div>
             </div>
 
@@ -219,13 +209,13 @@
         const DEFAULT_STORE_NAMES = {
             TAS: '台北城市店-小巨蛋', NHS: '內湖店', HCS: '新莊店', XDS: '新店店',
             TYS: '桃園店', PUOP: 'Pick-up & Order Point', TCS: '台中店', CYC: '嘉義店',
-            KHS: '高雄店', '南紡': '台南店', FFC: '觀音物流中心', SO: '總辦公室'
+            KHS: '高雄店', 'TNS': '台南店', FFC: '觀音物流中心', SO: '總辦公室'
         };
 
         const DEFAULT_STORE_SLUGS = {
             TAS: 'tas', NHS: 'nhs', HCS: 'hcs', XDS: 'xds',
             TYS: 'tys', PUOP: 'puop', TCS: 'tcs', CYC: 'cyc',
-            KHS: 'khs', '南紡': 'nanfang', FFC: 'ffc', SO: 'so'
+            KHS: 'khs', 'TNS': 'nanfang', FFC: 'ffc', SO: 'so'
         };
 
         let STORE_NAMES = { ...DEFAULT_STORE_NAMES };
@@ -933,5 +923,87 @@
             return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
         }
     </script>
+
+<script>
+(function () {
+  function getQuestionList() {
+    const bank = window.questionBank || window.DEFAULT_QUESTIONS || {};
+    const common = Array.isArray(bank.COMMON) ? bank.COMMON : [];
+    return common;
+  }
+
+  function enhanceAdminUI() {
+    const allButtons = [...document.querySelectorAll('button, a')];
+    const qBtn = allButtons.find(el => /題目管理/.test(el.textContent || ''));
+    const resetBtn = allButtons.find(el => /^(重設|清除|Reset)/i.test((el.textContent || '').trim()));
+
+    const qSection = [...document.querySelectorAll('section, div')].find(el =>
+      el.id && /question|bank|editor/i.test(el.id) && /題目管理|題庫/.test(el.textContent || '')
+    );
+
+    if (qBtn && qSection) {
+      qBtn.addEventListener('click', () => {
+        document.querySelectorAll('[data-admin-view], .admin-tab-panel').forEach(p => p.classList.add('hidden'));
+        qSection.classList.remove('hidden');
+        qSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, true);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          const tbody = document.querySelector('table tbody');
+          if (tbody) tbody.innerHTML = '';
+          const countEl = document.querySelector('[id*="result-count"], [id*="summary"]');
+          if (countEl) countEl.textContent = '0 筆';
+        }, 0);
+      });
+    }
+
+    // Filter Leadership Team in admin dropdowns/lists for non-SO
+    document.querySelectorAll('select').forEach(sel => {
+      if (/level|grade|職級/i.test(sel.id || sel.name || '')) {
+        [...sel.options].forEach(opt => {
+          if (/leadership/i.test(opt.value || opt.textContent || '')) {
+            opt.hidden = true;
+          }
+        });
+      }
+    });
+  }
+
+  // Wrap table rendering / CSV export if present to include all Q1..Qn questions with label + value
+  const origExportCsv = window.exportSubmissionsCSV;
+  if (typeof origExportCsv === 'function') {
+    window.exportSubmissionsCSV = function (rows) {
+      const qs = getQuestionList();
+      if (!Array.isArray(rows) || !rows.length || !qs.length) return origExportCsv.apply(this, arguments);
+      const headers = ['時間', '據點代碼', '據點名稱', '部門', '職級', '僱用類別', ...qs.map((q, i) => `Q${i + 1} ${q.text}`)];
+      const lines = [headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(',')];
+      rows.forEach(r => {
+        const raw = r.rawAnswers || r.answers || {};
+        const vals = [
+          r.time || '', r.storeCode || '', r.storeName || '', r.department || '', r.jobLevel || '', r.empType || '',
+          ...qs.map(q => {
+            const v = raw[q.id];
+            if (Array.isArray(v)) return v.join('、');
+            if (v && typeof v === 'object') return `${v.choice || ''}${(v.reasons || []).length ? ' (' + v.reasons.join('、') + ')' : ''}`;
+            return v ?? '';
+          })
+        ];
+        lines.push(vals.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ikea-survey-responses.csv';
+      a.click();
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', enhanceAdminUI);
+})();
+</script>
+
 </body>
 </html>
