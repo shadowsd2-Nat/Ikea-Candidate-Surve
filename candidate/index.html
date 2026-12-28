@@ -855,7 +855,7 @@
         function formatBilingualQuestionText(raw) {
             const s = String(raw || '').trim();
             if (!s) return '';
-            const subCls = 'block text-[10.5px] font-normal text-gray-400 mt-0.5 leading-snug';
+            const subCls = 'block text-[12px] font-normal text-gray-500 mt-0.5 leading-snug pl-5';
             if (s.includes('\n')) {
                 const parts = s.split('\n');
                 const main = esc(parts[0].trim());
