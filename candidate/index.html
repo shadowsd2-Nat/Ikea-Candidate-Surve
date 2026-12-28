@@ -797,6 +797,15 @@
             renderPillOptions('format-options-grid', INTERVIEW_FORMATS, 'format', 'err-format', 'block-format', true);
         }
 
+        function esc(v) {
+            return String(v ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function renderPillOptions(containerId, items, stateKey, errorId, blockId, compact = false) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
