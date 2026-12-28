@@ -207,11 +207,13 @@
                             <div>
                                 <label for="select-age" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">年齡層</label>
                                 <select id="select-age" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                                    <option value="20歲以下">20 歲以下</option>
-                                    <option value="21-30歲" selected>21 - 30 歲</option>
-                                    <option value="31-40歲">31 - 40 歲</option>
-                                    <option value="41-50歲">41 - 50 歲</option>
-                                    <option value="51歲以上">51 歲以上</option>
+                                    <option value="">請選擇年齡層</option>
+                                    <option value="Below 24">Below 24</option>
+                                    <option value="25-34">25-34</option>
+                                    <option value="35-44">35-44</option>
+                                    <option value="45-54">45-54</option>
+                                    <option value="55-64">55-64</option>
+                                    <option value="Above 65">Above 65</option>
                                 </select>
                             </div>
                             <div>
@@ -466,16 +468,7 @@
                         "id": "q_platform",
                         "type": "checkbox",
                         "text": "你是從哪個管道看到招募訊息？",
-                        "options": [
-                                "104",
-                                "1111",
-                                "LinkedIn",
-                                "小雞上工",
-                                "內部員工介紹",
-                                "各縣市就業服務處",
-                                "其他 Others",
-                                "就業博覽會"
-                        ],
+                        "options": ["1111", "104/打工探吉", "50+", "SO主辦實習或參訪或招募會", "Store自行參加校園或外部招募會或店內招募會", "內部員工轉調", "回任員工", "店內招募看板", "員工介紹"],
                         "required": true
                 },
                 {
@@ -528,14 +521,7 @@
                         "id": "q_age",
                         "type": "radio",
                         "text": "年齡 (Age Group)",
-                        "options": [
-                                "<24",
-                                "25-34",
-                                "35-44",
-                                "45-54",
-                                "55-64",
-                                "65+"
-                        ],
+                        "options": ["Below 24", "25-34", "35-44", "45-54", "55-64", "Above 65"],
                         "required": true
                 },
                 {
