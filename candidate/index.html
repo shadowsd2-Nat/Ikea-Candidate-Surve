@@ -150,7 +150,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2.5">
                             <span class="bg-ikea-blue text-white text-xs font-extrabold w-7 h-7 rounded-full flex items-center justify-center shrink-0">1</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">應徵職務與面試基本資訊</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-ikea-text">應徵職務與面試基本資訊 <span class="block sm:inline text-xs font-semibold text-gray-500">Role &amp; Interview Info</span></h3>
                         </div>
                         <span id="dept-structure-tag" class="text-xs font-bold px-3 py-1 rounded-full bg-ikea-blueLight text-ikea-blue">
                             分店部門架構
@@ -160,7 +160,7 @@
                     <div class="space-y-6">
                         <div id="block-department" class="bg-gray-50 p-4 sm:p-5 rounded-xl border border-gray-200">
                             <label id="dept-field-label" class="block text-sm font-extrabold text-ikea-text mb-3">
-                                應徵部門 <span class="text-red-600">*</span>
+                                應徵部門 <span class="text-[11px] font-semibold text-gray-500">Department</span> <span class="text-red-600">*</span>
                             </label>
                             <div id="department-options-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                             <p id="err-department" class="hidden text-red-600 text-xs font-bold mt-2">⚠️ 請選擇你的應徵部門</p>
@@ -168,13 +168,13 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div id="block-joblevel">
-                                <label class="block text-sm font-bold text-ikea-text mb-2.5">應徵職位層級 <span class="text-red-600">*</span></label>
+                                <label class="block text-sm font-bold text-ikea-text mb-2.5">應徵職位層級 <span class="text-[11px] font-semibold text-gray-500">Job Level</span> <span class="text-red-600">*</span></label>
                                 <div id="joblevel-options-grid" class="grid grid-cols-1 gap-2"></div>
                                 <p id="err-joblevel" class="hidden text-red-600 text-xs font-bold mt-1.5">⚠️ 請選擇職位層級</p>
                             </div>
 
                             <div id="block-emptype">
-                                <label class="block text-sm font-bold text-ikea-text mb-2.5">僱用類別 <span class="text-red-600">*</span></label>
+                                <label class="block text-sm font-bold text-ikea-text mb-2.5">僱用類別 <span class="text-[11px] font-semibold text-gray-500">Employment Type</span> <span class="text-red-600">*</span></label>
                                 <div id="emptype-options-grid" class="grid grid-cols-1 gap-2"></div>
                                 <p id="err-emptype" class="hidden text-red-600 text-xs font-bold mt-1.5">⚠️ 請選擇僱用類別</p>
                             </div>
@@ -182,7 +182,7 @@
 
                         <div class="space-y-6">
                             <div id="block-channel">
-                                <label for="channel-options-grid" class="block text-sm font-bold text-ikea-text mb-2">你是從哪個管道看到招募訊息？ <span class="text-red-600">*</span></label>
+                                <label for="channel-options-grid" class="block text-sm font-bold text-ikea-text mb-2">你是從哪個管道看到招募訊息？ <span class="text-[11px] font-semibold text-gray-500">Recruitment Channel</span> <span class="text-red-600">*</span></label>
                                 <div id="channel-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800 leading-snug "><input type="checkbox" name="channel" value="1111" class="rounded border-gray-300 text-ikea-blue shrink-0"><span>1111</span></label><label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800 leading-snug "><input type="checkbox" name="channel" value="104/打工探吉" class="rounded border-gray-300 text-ikea-blue shrink-0"><span>104/打工探吉</span></label><label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800 leading-snug "><input type="checkbox" name="channel" value="50+" class="rounded border-gray-300 text-ikea-blue shrink-0"><span>50+</span></label><label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800 leading-snug "><input type="checkbox" name="channel" value="SO主辦實習或參訪或招募會" class="rounded border-gray-300 text-ikea-blue shrink-0"><span>SO主辦實習或參訪或招募會</span></label>
                                     <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue cursor-pointer text-xs sm:text-sm font-bold text-gray-800 leading-snug sm:col-span-2"><input type="checkbox" name="channel" value="Store自行參加校園或外部招募會或店內招募會" class="rounded border-gray-300 text-ikea-blue shrink-0"><span>Store自行參加校園或外部招募會或店內招募會</span></label>
@@ -200,19 +200,19 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-gray-100">
                             <div>
-                                <label for="select-age" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">年齡層</label>
+                                <label for="select-age" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">年齡層 <span class="text-[11px] font-semibold text-gray-500">Age Group</span></label>
                                 <select id="select-age" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
-                                    <option value="">請選擇年齡層</option>
-                                    <option value="Below 24">Below 24</option>
+                                    <option value="">請選擇 / Please select</option>
+                                    <option value="Below 24">Below 24（24歲以下）</option>
                                     <option value="25-34">25-34</option>
                                     <option value="35-44">35-44</option>
                                     <option value="45-54">45-54</option>
                                     <option value="55-64">55-64</option>
-                                    <option value="Above 65">Above 65</option>
+                                    <option value="Above 65">Above 65（65歲以上）</option>
                                 </select>
                             </div>
                             <div>
-                                <label for="select-wait" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">投遞到收到面試邀請</label>
+                                <label for="select-wait" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">投遞到收到面試邀請 <span class="text-[11px] font-semibold text-gray-500">Invite Wait Time</span></label>
                                 <select id="select-wait" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
                                     <option value="少於一星期">少於一星期</option>
                                     <option value="一至兩星期">一至兩星期</option>
@@ -220,7 +220,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="select-duration" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">本次面試總時長</label>
+                                <label for="select-duration" class="block text-xs sm:text-sm font-bold text-ikea-text mb-1.5">本次面試總時長 <span class="text-[11px] font-semibold text-gray-500">Interview Duration</span></label>
                                 <select id="select-duration" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-ikea-blue">
                                     <option value="30分鐘以內">30 分鐘以內</option>
                                     <option value="30分鐘至1小時" selected>30 分鐘至 1 小時</option>
@@ -244,7 +244,7 @@
                             </div>
                         </div>
                         <span class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3 py-1 rounded-full">
-                            1 非常不同意 ｜ 3 無意見 ｜ 5 非常同意
+                            1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span> ｜ 3 中立 <span class="text-[10px] font-normal text-gray-500">Neutral</span> ｜ 5 非常同意 <span class="text-[10px] font-normal text-gray-500">Strongly Agree</span>
                         </span>
                     </div>
                     <div id="common-questions-container" class="space-y-4"></div>
