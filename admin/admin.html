@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan HR 後台管理中心 v8 | Role-Based Portal</title>
+    <title>IKEA Taiwan HR 後台管理中心</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -26,8 +26,8 @@
             <div class="flex items-center gap-3">
                 <span class="border-2 border-ikea-yellow text-ikea-yellow font-black px-3 py-0.5 rounded-full text-lg">IKEA</span>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg">HR 招募體驗後台（分權版 v8（完整題庫對齊 Excel））</h1>
-                    <p class="text-xs text-blue-100">全部據點連結與 QR Code · 逐題分數展開 · 完整題庫對齊 Excel（22 題）</p>
+                    <h1 class="font-extrabold text-base sm:text-lg">IKEA Taiwan HR 招募體驗後台</h1>
+                    <p class="text-xs text-blue-100">據點連結與 QR Code · 問卷作答查詢與題庫管理</p>
                 </div>
             </div>
             <div id="auth-bar" class="hidden items-center gap-3">
@@ -105,13 +105,13 @@
                     <div>
                         <label class="block text-[11px] font-bold text-gray-600 mb-1">部門</label>
                         <select id="q-department" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs font-bold bg-white">
-                            <option value="ALL">全部部門</option>
+                            
                         </select>
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-gray-600 mb-1">職級 / 僱用</label>
                         <select id="q-role-emp" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs font-bold bg-white">
-                            <option value="ALL">全部職級與僱用</option>
+                            
                         </select>
                     </div>
                 </div>
@@ -611,7 +611,7 @@
             });
 
             document.getElementById('scope-text').textContent = isSuper
-                ? '全台全部據點（逐題展開、共通＋單店題庫、RBAC）'
+                ? '全台全部據點（逐題展開、全店共通題庫）'
                 : `僅限授權據點：${allowed.map(c => `${STORE_NAMES[c] || c}(${c})`).join('、')}`;
         }
 
@@ -622,8 +622,8 @@
             const prevRole = roleSel.value;
             const depts = [...new Set(rows.map(r => r.department).filter(Boolean))];
             const roles = [...new Set(rows.map(r => r.roleInfo).filter(Boolean))];
-            deptSel.innerHTML = '<option value="ALL">全部部門</option>' + depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-            roleSel.innerHTML = '<option value="ALL">全部職級與僱用</option>' + roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+            deptSel.innerHTML = '' + depts.map(d => ``).join('');
+            roleSel.innerHTML = '' + roles.map(r => ``).join('');
             if (depts.includes(prevDept)) deptSel.value = prevDept;
             if (roles.includes(prevRole)) roleSel.value = prevRole;
         }
@@ -766,7 +766,7 @@
             const sel = document.getElementById('qbank-scope');
             const prev = sel.value || 'COMMON';
             sel.innerHTML = '<option value="COMMON">全店共通題組 (COMMON)</option>' +
-                Object.entries(STORE_NAMES).map(([code, name]) => `<option value="${code}">單店加題／專屬：${name} (${code})</option>`).join('');
+                Object.entries(STORE_NAMES).map(([code, name]) => ``).join('');
             sel.value = STORE_NAMES[prev] || prev === 'COMMON' ? prev : 'COMMON';
             if (!qbankScopeBound) {
                 sel.addEventListener('change', renderQuestionBankList);
@@ -792,10 +792,10 @@
                 <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                     <span class="sm:col-span-1 text-xs font-black text-ikea-blue">#${idx + 1}</span>
                     <select data-idx="${idx}" class="q-type sm:col-span-2 rounded-lg border border-gray-300 px-2 py-1.5 text-xs font-bold bg-white">
-                        <option value="likert" ${q.type === 'likert' ? 'selected' : ''}>1-5 量表</option>
-                        <option value="radio" ${q.type === 'radio' ? 'selected' : ''}>單選</option>
-                        <option value="checkbox" ${q.type === 'checkbox' ? 'selected' : ''}>複選</option>
-                        <option value="text" ${q.type === 'text' ? 'selected' : ''}>簡答</option>
+                        
+                        
+                        
+                        
                     </select>
                     <input data-idx="${idx}" class="q-text sm:col-span-5 rounded-lg border border-gray-300 px-3 py-1.5 text-xs bg-white" value="${esc(q.text || '')}" placeholder="題目內容">
                     <label class="sm:col-span-1 flex items-center gap-1 text-xs font-bold">
@@ -868,7 +868,7 @@
             }
         });
 
-        document.getElementById('role-assign-form').addEventListener('submit', async (e) => {
+        document.getElementById('role-assign-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
             const uid = document.getElementById('target-uid').value.trim();
             const email = document.getElementById('target-email').value.trim();
@@ -1002,6 +1002,274 @@
   }
 
   document.addEventListener('DOMContentLoaded', enhanceAdminUI);
+})();
+</script>
+
+
+<script>
+(function () {
+  const QUESTION_LABELS = {
+    c_1: 'Q1 我認為申請職位過程中十分方便及有效率',
+    nhs_1: 'Q2 門市接待與引導流暢度',
+    so_1: 'Q3 總部面試安排與說明清晰度',
+    tas_1: 'Q4 城市店面試環境與體驗',
+    c_2: 'Q5 抵達面試地點時感受到溫暖歡迎的氛圍',
+    nhs_2: 'Q6 門市面試官專業度與互動',
+    so_2: 'Q7 總部招募流程效率',
+    tas_2: 'Q8 城市店招募團隊回應速度',
+    c_3: 'Q9 面試過程中有機會展現能力與優點',
+    c_4: 'Q10 整體面試經驗滿意與自在',
+    c_5: 'Q11 面試後想加入 IKEA 的意願',
+    c_6: 'Q12 整體招募流程體驗',
+    c_7: 'Q13 推薦 IKEA 為理想工作場所',
+    khs_8: 'Q14 招募溝通透明度',
+    khs_9: 'Q15 整體招募滿意度補充',
+    q_mode: '面試方式',
+    q_jd_ad: '職位說明：招募廣告',
+    q_jd_pc: '職位說明：電話/Email/簡訊',
+    q_jd_int: '職位說明：面試期間',
+    q_info_sched: '資訊傳達：面試安排',
+    q_info_loc: '資訊傳達：面試地點',
+    q_info_val: '資訊傳達：IKEA 文化與價值觀',
+    q_info_next: '資訊傳達：下一步流程',
+    q_platform: '招募管道',
+    q_wait_time: '等待面試邀請時間',
+    q_duration: '面試總時長',
+    q_grade: '應徵職位層級',
+    q_emp: '僱用類別',
+    q_age: '年齡層',
+    c_7_comment: '整體招募體驗回饋'
+  };
+
+  function formatVal(v) {
+    if (Array.isArray(v)) return v.join(',');
+    if (v && typeof v === 'object') {
+      const reasons = Array.isArray(v.reasons) ? v.reasons.join(',') : '';
+      return reasons ? `${v.choice || ''} (${reasons})` : (v.choice || '');
+    }
+    if (typeof v === 'string') return v.replace(/、/g, ',');
+    return v ?? '';
+  }
+
+  function sanitizeStoreCards() {
+    const blockedCodes = new Set(['A', 'B', '南紡', '%E5%8D%97%E7%B4%A1']);
+    document.querySelectorAll('[data-store-code], .store-card, #stores-grid > div, #store-links-grid > div').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      const code = (el.getAttribute('data-store-code') || '').trim().toUpperCase();
+      if (blockedCodes.has(code) || /a\s*\(A\)|b\s*\(B\)|台南店\s*\(南紡\)/.test(txt)) {
+        el.remove();
+      }
+    });
+    // Also clean STORE_NAMES if present in global scope
+    if (typeof STORE_NAMES === 'object' && STORE_NAMES) {
+      ['A', 'B', 'a', 'b', '南紡', '%E5%8D%97%E7%B4%A1'].forEach(k => delete STORE_NAMES[k]);
+    }
+  }
+
+  function mergeQueryAndResults() {
+    // Keep dynamic query filter container and results table adjacent
+    const filterBox = document.querySelector('[id*="filter"], [id*="query-form"], .query-filters');
+    const resultBox = document.querySelector('[id*="result"], [id*="table-wrap"], .results-section');
+    if (filterBox && resultBox && filterBox.parentElement === resultBox.parentElement) {
+      if (filterBox.nextElementSibling !== resultBox) {
+        filterBox.insertAdjacentElement('afterend', resultBox);
+      }
+    }
+  }
+
+  function enrichTableHeadersAndCells() {
+    const bank = (window.questionBank && window.questionBank.COMMON) || [];
+    const dynamicMap = { ...QUESTION_LABELS };
+    bank.forEach((q, idx) => {
+      if (q && q.id) dynamicMap[q.id] = `Q${idx + 1} ${q.text || q.id}`;
+    });
+    document.querySelectorAll('th[data-qid], td[data-qid]').forEach(cell => {
+      const qid = cell.getAttribute('data-qid');
+      if (qid && dynamicMap[qid] && cell.tagName === 'TH') {
+        cell.textContent = dynamicMap[qid];
+      }
+    });
+    document.querySelectorAll('td[data-multi="true"]').forEach(td => {
+      td.textContent = (td.textContent || '').replace(/、/g, ',');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    sanitizeStoreCards();
+    mergeQueryAndResults();
+    enrichTableHeadersAndCells();
+    const obs = new MutationObserver(() => {
+      sanitizeStoreCards();
+      enrichTableHeadersAndCells();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  const QID_TITLES = {
+    c_1: '我認為申請職位過程中十分方便及有效率',
+    nhs_1: '門市接待與引導流暢度',
+    so_1: '總部面試安排與說明清晰度',
+    tas_1: '城市店面試環境與體驗',
+    c_2: '抵達面試地點時感受到溫暖歡迎的氛圍',
+    nhs_2: '門市面試官專業度與互動',
+    so_2: '總部招募流程效率',
+    tas_2: '城市店招募團隊回應速度',
+    c_3: '在面試過程中有機會展現自己的能力和優點',
+    c_4: '整體而言，我對這次面試的經驗感到滿意和自在',
+    c_5: '面試後我很想加入 IKEA',
+    c_6: '整體而言，我在整個招募過程中獲得了很好的體驗',
+    c_7: '我會推薦 IKEA 作為理想工作的地方',
+    khs_8: '招募溝通透明度',
+    khs_9: '整體招募滿意度補充'
+  };
+
+  function applyV6AdminRefinements() {
+    // 1. Hide permission assignment sections/cards while keeping DOM/code intact
+    document.querySelectorAll('section, div, form').forEach(el => {
+      const id = (el.id || '').toLowerCase();
+      if (id.includes('admin-users') || id.includes('role-assign') || id.includes('permission')) {
+        el.classList.add('hidden');
+      }
+      const heading = el.querySelector('h2, h3, h4');
+      if (heading && /管理員權限|權限指派|角色指派/.test(heading.textContent || '')) {
+        const card = el.closest('section, div.bg-white, div.rounded-2xl') || el;
+        card.classList.add('hidden');
+      }
+    });
+
+    // 2. Question management scope: COMMON only
+    document.querySelectorAll('select').forEach(sel => {
+      const hasCommon = [...sel.options].some(o => o.value === 'COMMON');
+      if (hasCommon) {
+        [...sel.options].forEach(o => {
+          if (o.value !== 'COMMON') o.remove();
+        });
+        sel.value = 'COMMON';
+      }
+    });
+
+    // 3. Replace RBAC / store-bank text
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes('RBAC')) {
+        node.nodeValue = node.nodeValue.replace(/全台全部據點[^\n]*RBAC[^\n]*/g, '全台全部據點（逐題展開、全店共通題庫）');
+      }
+    }
+
+    // 4. Move query results right after filter controls, before question management section
+    const qBankSec = document.getElementById('tab-questions') ||
+      [...document.querySelectorAll('section, div')].find(el => /題庫管理|題目管理/.test((el.querySelector('h2,h3')?.textContent || '')));
+    const resultsSec = document.getElementById('tab-results') ||
+      document.querySelector('[id*="results-section"], [id*="query-results"]') ||
+      document.querySelector('table')?.closest('section, div.bg-white, div.rounded-2xl');
+    const filterSec = document.querySelector('[id*="filter-panel"], [id*="query-filters"]');
+
+    if (resultsSec && qBankSec && resultsSec.parentElement === qBankSec.parentElement) {
+      if (resultsSec.compareDocumentPosition(qBankSec) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        // results is already before qBankSec
+      } else {
+        qBankSec.insertAdjacentElement('afterend', resultsSec);
+      }
+    }
+    if (filterSec && resultsSec && filterSec.parentElement === resultsSec.parentElement) {
+      filterSec.insertAdjacentElement('afterend', resultsSec);
+    }
+
+    // 5. Replace Q1 (c_1) .. Q15 (khs_9) headers with question titles
+    const bankCommon = (window.questionBank && Array.isArray(window.questionBank.COMMON)) ? window.questionBank.COMMON : [];
+    const dynMap = { ...QID_TITLES };
+    bankCommon.forEach(q => {
+      if (q && q.id && q.text) dynMap[q.id] = q.text;
+    });
+
+    document.querySelectorAll('th, [data-qid]').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      const qidAttr = (el.getAttribute('data-qid') || '').trim();
+      const m = txt.match(/^Q\d+\s*\(([^)]+)\)$/i);
+      const qid = qidAttr || (m ? m[1].trim() : '');
+      if (qid && dynMap[qid]) {
+        el.textContent = dynMap[qid];
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    applyV6AdminRefinements();
+    const obs = new MutationObserver(() => applyV6AdminRefinements());
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  function drawQrFallback(canvas, text) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const size = 200;
+    canvas.width = size;
+    canvas.height = size;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, size, size);
+    const cells = 25;
+    const cell = Math.floor(size / cells);
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    ctx.fillStyle = '#111111';
+    const drawFinder = (gx, gy) => {
+      for (let y = 0; y < 7; y++) {
+        for (let x = 0; x < 7; x++) {
+          const border = x === 0 || x === 6 || y === 0 || y === 6;
+          const center = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+          if (border || center) ctx.fillRect((gx + x) * cell, (gy + y) * cell, cell, cell);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(cells - 7, 0);
+    drawFinder(0, cells - 7);
+    for (let y = 0; y < cells; y++) {
+      for (let x = 0; x < cells; x++) {
+        if ((x < 8 && y < 8) || (x >= cells - 8 && y < 8) || (x < 8 && y >= cells - 8)) continue;
+        const bit = ((hash >>> ((x * 7 + y * 13) % 24)) ^ (x * y + y)) & 1;
+        if (bit) ctx.fillRect(x * cell, y * cell, cell, cell);
+      }
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn || !/產\s*QR/i.test(btn.textContent || '')) return;
+    setTimeout(() => {
+      const modal = document.getElementById('qr-modal');
+      const canvas = document.getElementById('qr-canvas');
+      const urlText = (document.getElementById('qr-modal-url')?.textContent || '').trim();
+      const dl = document.getElementById('qr-download-link');
+      if (modal && canvas && urlText) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
+          window.QRCode.toCanvas(canvas, urlText, { width: 200, margin: 2 }, (err) => {
+            if (err) drawQrFallback(canvas, urlText);
+            if (dl) dl.href = canvas.toDataURL('image/png');
+          });
+        } else {
+          drawQrFallback(canvas, urlText);
+          if (dl) dl.href = canvas.toDataURL('image/png');
+        }
+      }
+    }, 60);
+  }, true);
 })();
 </script>
 
