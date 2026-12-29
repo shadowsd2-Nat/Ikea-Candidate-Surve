@@ -197,23 +197,6 @@
             </div>
         </div>
     </div>
-            <div id="qr-custom-upload-wrap" class="hidden text-left bg-gray-50 p-2.5 rounded-xl border border-dashed border-gray-300">
-                <label for="qr-logo-upload" class="block text-[11px] font-bold text-gray-600 mb-1">選擇中心 Logo / 圖片（建議正方形、去背或白底）</label>
-                <input id="qr-logo-upload" type="file" accept="image/*" class="text-[11px] w-full file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-ikea-blue file:text-white cursor-pointer" />
-            </div>
-            <div class="flex flex-col items-center justify-center py-2">
-                <div class="p-3 bg-white rounded-2xl border border-gray-200 shadow-sm inline-flex items-center justify-center">
-                    <canvas id="qr-canvas" class="max-w-[260px] w-full h-auto"></canvas>
-                </div>
-                <p class="text-[11px] text-emerald-700 font-semibold mt-2">已啟用最高容錯等級 H（30%），含圖片仍可穩定掃描</p>
-            </div>
-            <div class="flex justify-center gap-2">
-                <a id="qr-download-link" download="ikea-survey-qr.png" class="px-5 py-2.5 rounded-xl bg-ikea-blue hover:bg-blue-800 text-white text-xs font-extrabold transition">下載高解析 PNG</a>
-                <button type="button" id="qr-close-btn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-bold hover:bg-gray-50 cursor-pointer">關閉</button>
-            </div>
-        </div>
-    </div>
-    </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -998,55 +981,7 @@
 </script>
 
 
-<script>
-(function () {
-  function drawQrFallback(canvas, text) {
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const size = 200;
-    canvas.width = size;
-    canvas.height = size;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, size, size);
-    const cells = 25;
-    const cell = Math.floor(size / cells);
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    ctx.fillStyle = '#111111';
-    const drawFinder = (gx, gy) => {
-      for (let y = 0; y < 7; y++) {
-        for (let x = 0; x < 7; x++) {
-          const border = x === 0 || x === 6 || y === 0 || y === 6;
-          const center = x >= 2 && x <= 4 && y >= 2 && y <= 4;
-          if (border || center) ctx.fillRect((gx + x) * cell, (gy + y) * cell, cell, cell);
-        }
-      }
-    };
-    drawFinder(0, 0);
-    drawFinder(cells - 7, 0);
-    drawFinder(0, cells - 7);
-    for (let y = 0; y < cells; y++) {
-      for (let x = 0; x < cells; x++) {
-        if ((x < 8 && y < 8) || (x >= cells - 8 && y < 8) || (x < 8 && y >= cells - 8)) continue;
-        const bit = ((hash >>> ((x * 7 + y * 13) % 24)) ^ (x * y + y)) & 1;
-        if (bit) ctx.fillRect(x * cell, y * cell, cell, cell);
-      }
-    }
-  }
 
-  /* duplicate QR overwrite listener removed in v42 */
-} else {
-          drawQrFallback(canvas, urlText);
-          if (dl) dl.href = canvas.toDataURL('image/png');
-        }
-      }
-    }, 60);
-  }, true);
-})();
-</script>
 
 
 <script>
