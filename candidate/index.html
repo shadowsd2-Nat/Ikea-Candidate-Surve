@@ -836,9 +836,9 @@
 
         function renderSection1Fields(store) {
             const depts = DEPARTMENTS_BY_TYPE[store.deptType] || DEPARTMENTS_BY_TYPE.STORE;
-            const tagMap = { SO: '總辦公室部門架構', FFC: '物流中心作業架構', STORE: '門市營運部門架構' };
+            //const tagMap = { SO: '總辦公室部門架構', FFC: '物流中心作業架構', STORE: '門市營運部門架構' };
             document.getElementById('dept-structure-tag').textContent = tagMap[store.deptType];
-            document.getElementById('dept-field-label').innerHTML = `${store.name} 應徵部門 <span class="text-red-600">*</span>`;
+            document.getElementById('dept-field-label').innerHTML = `${store.name} 應徵部門 <span class="text-[11px] font-semibold text-gray-500">Department</span><span class="text-red-600">*</span>`;
 
             renderPillOptions('department-options-grid', depts, 'department', 'err-department', 'block-department');
             const levels = (store && String(store.code).toUpperCase() === 'SO') ? JOB_LEVELS : JOB_LEVELS.filter(l => !/leadership/i.test(l));
