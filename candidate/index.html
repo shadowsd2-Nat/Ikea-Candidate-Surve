@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan 求職者面試體驗問卷調查 | Candidate Experience Survey</title>
+    <title>IKEA Taiwan 求職者體驗問卷調查 | Candidate Experience Survey</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -123,20 +123,34 @@
                         切換其他分店
                     </button>
                 </div>
-                <h2 id="ui-welcome-heading" class="text-xl sm:text-2xl font-extrabold text-ikea-text">
-                    跟我們說說你的想法吧！<span class="block text-sm font-semibold text-gray-500 mt-1">Your honest feedback helps us create a better workplace experience.</span>
+                <h2 id="ui-welcome-heading" class="text-xl sm:text-2xl font-extrabold text-ikea-text leading-snug">
+                    跟我們說說你的想法吧！
+                    <span class="block text-sm sm:text-base font-semibold text-gray-500 mt-1">We'd love to hear from you!</span>
                 </h2>
-                <p id="ui-welcome-desc" class="text-sm text-ikea-subtext mt-2 leading-relaxed">
-                    謝謝你花時間認識 IKEA，也讓我們有機會認識你！<br>這次的面試還順利嗎？有沒有讓你印象深刻的地方，或是覺得我們可以做得更好的地方？<br>跟我們分享你的真實想法，你的回饋能幫助我們讓面試體驗變得更好!!<span class="block text-xs text-gray-400 mt-1">Thank you for taking the time to interview. This survey takes about 3 minutes.</span>
-                </p>
+                <div id="ui-welcome-desc" class="mt-3 space-y-2.5 text-sm text-ikea-subtext leading-relaxed">
+                    <p>
+                        <span class="block text-ikea-text">謝謝你花時間認識 IKEA，也讓我們有機會認識你！</span>
+                        <span class="block text-xs text-gray-500 mt-0.5">Thank you for taking the time to get to know IKEA and giving us the chance to get to know you!</span>
+                    </p>
+                    <p>
+                        <span class="block text-ikea-text">這次的面試還順利嗎？有沒有讓你印象深刻的地方，或是覺得我們可以做得更好的地方？</span>
+                        <span class="block text-xs text-gray-500 mt-0.5">How was your interview experience? Anything you particularly liked, or something we could do better?</span>
+                    </p>
+                    <p>
+                        <span class="block text-ikea-text">跟我們分享你的真實想法，你的回饋能幫助我們讓面試體驗變得更好!!</span>
+                        <span class="block text-xs text-gray-500 mt-0.5">Tell us what you really think! Your feedback helps us create a better interview experience for everyone.</span>
+                    </p>
+                </div>
 
                 <div class="mt-4 bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2.5">
                     <svg class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                     </svg>
-                    <p id="ui-privacy-notice" class="text-xs sm:text-sm text-emerald-900 font-medium leading-relaxed">
-                        ※ 隱私聲明：請放心，你的回饋僅用於 IKEA 內部改善招募與面試體驗，不會影響你的面試評估或錄取結果。<span class="block text-xs text-emerald-700/80 mt-0.5">Responses are used solely to improve recruitment experience and will not affect your hiring evaluation.</span>
-                    </p>
+                    <div id="ui-privacy-notice" class="text-xs sm:text-sm text-emerald-900 font-medium leading-relaxed">
+                        <p class="font-bold">※ 隱私聲明 · Privacy Notice</p>
+                        <p class="mt-0.5">請放心，你的回饋僅用於 IKEA 內部改善招募與面試體驗，不會影響你的面試評估或錄取結果。</p>
+                        <p class="text-xs text-emerald-700/90 mt-0.5 font-normal">Your feedback is only used to help IKEA improve our recruitment and interview experience. It won't affect your interview assessment or hiring decision.</p>
+                    </div>
                 </div>
             </div>
 
@@ -340,11 +354,14 @@
         const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
         const DEFAULT_COPY = {
-            mainTitle: 'IKEA Taiwan 求職者面試體驗問卷調查',
+            mainTitle: 'IKEA Taiwan 求職者體驗問卷調查',
             subTitle: 'Candidate Experience Survey · 招募體驗回饋',
             welcomeHeading: '跟我們說說你的想法吧！',
+            welcomeHeadingEn: "We'd love to hear from you!",
             welcomeDesc: '謝謝你花時間認識 IKEA，也讓我們有機會認識你！\n這次的面試還順利嗎？有沒有讓你印象深刻的地方，或是覺得我們可以做得更好的地方？\n跟我們分享你的真實想法，你的回饋能幫助我們讓面試體驗變得更好!!',
+            welcomeDescEn: 'Thank you for taking the time to get to know IKEA and giving us the chance to get to know you!\nHow was your interview experience? Anything you particularly liked, or something we could do better?\nTell us what you really think! Your feedback helps us create a better interview experience for everyone.',
             privacyNotice: '※ 隱私聲明：請放心，你的回饋僅用於 IKEA 內部改善招募與面試體驗，不會影響你的面試評估或錄取結果。',
+            privacyNoticeEn: "Your feedback is only used to help IKEA improve our recruitment and interview experience. It won't affect your interview assessment or hiring decision.",
             thankYouHeading: '非常感謝你的寶貴回饋！'
         };
 
@@ -736,14 +753,40 @@
                 ? `IKEA ${runtimeState.activeStore.name}｜${DEFAULT_COPY.mainTitle.replace(/^IKEA Taiwan\s*/i, '')}`
                 : DEFAULT_COPY.mainTitle;
             document.getElementById('header-sub-title').textContent = DEFAULT_COPY.subTitle;
-            document.getElementById('ui-welcome-heading').textContent = DEFAULT_COPY.welcomeHeading;
+
+            const headingEl = document.getElementById('ui-welcome-heading');
+            if (headingEl) {
+                const enHeading = DEFAULT_COPY.welcomeHeadingEn || '';
+                headingEl.innerHTML = enHeading
+                    ? `${esc(DEFAULT_COPY.welcomeHeading)}<span class="block text-sm sm:text-base font-semibold text-gray-500 mt-1">${esc(enHeading)}</span>`
+                    : esc(DEFAULT_COPY.welcomeHeading);
+            }
+
             const welcomeDescEl = document.getElementById('ui-welcome-desc');
             if (welcomeDescEl) {
-                welcomeDescEl.classList.add('whitespace-pre-line');
-                welcomeDescEl.textContent = DEFAULT_COPY.welcomeDesc;
+                const zhLines = String(DEFAULT_COPY.welcomeDesc || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                const enLines = String(DEFAULT_COPY.welcomeDescEn || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                const maxLen = Math.max(zhLines.length, enLines.length);
+                let html = '';
+                for (let i = 0; i < maxLen; i++) {
+                    const zh = zhLines[i] ? `<span class="block text-ikea-text">${esc(zhLines[i])}</span>` : '';
+                    const en = enLines[i] ? `<span class="block text-xs text-gray-500 mt-0.5">${esc(enLines[i])}</span>` : '';
+                    html += `<p>${zh}${en}</p>`;
                 }
-            document.getElementById('ui-privacy-notice').textContent = DEFAULT_COPY.privacyNotice;
-            document.getElementById('ui-thankyou-heading').textContent = DEFAULT_COPY.thankYouHeading;
+                welcomeDescEl.innerHTML = html;
+            }
+
+            const privacyEl = document.getElementById('ui-privacy-notice');
+            if (privacyEl) {
+                const zhPrivacy = String(DEFAULT_COPY.privacyNotice || '').replace(/^※\s*隱私聲明[:：]\s*/, '');
+                const enPrivacy = DEFAULT_COPY.privacyNoticeEn || '';
+                privacyEl.innerHTML = `<p class="font-bold">※ 隱私聲明 · Privacy Notice</p>` +
+                    `<p class="mt-0.5">${esc(zhPrivacy)}</p>` +
+                    (enPrivacy ? `<p class="text-xs text-emerald-700/90 mt-0.5 font-normal">${esc(enPrivacy)}</p>` : '');
+            }
+
+            const thankEl = document.getElementById('ui-thankyou-heading');
+            if (thankEl) thankEl.textContent = DEFAULT_COPY.thankYouHeading;
         }
 
         function renderLandingRegionTabs() {
