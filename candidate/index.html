@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKEA Taiwan 求職者體驗問卷調查 | Candidate Experience Survey</title>
+    <title>IKEA Taiwan 求職者面試體驗問卷調查 | Candidate Experience Survey</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -737,7 +737,11 @@
                 : DEFAULT_COPY.mainTitle;
             document.getElementById('header-sub-title').textContent = DEFAULT_COPY.subTitle;
             document.getElementById('ui-welcome-heading').textContent = DEFAULT_COPY.welcomeHeading;
-            document.getElementById('ui-welcome-desc').textContent = DEFAULT_COPY.welcomeDesc;
+            const welcomeDescEl = document.getElementById('ui-welcome-desc');
+            if (welcomeDescEl) {
+                welcomeDescEl.classList.add('whitespace-pre-line');
+                welcomeDescEl.textContent = DEFAULT_COPY.welcomeDesc;
+                }
             document.getElementById('ui-privacy-notice').textContent = DEFAULT_COPY.privacyNotice;
             document.getElementById('ui-thankyou-heading').textContent = DEFAULT_COPY.thankYouHeading;
         }
