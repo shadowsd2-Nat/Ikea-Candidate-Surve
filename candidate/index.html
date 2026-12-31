@@ -284,7 +284,7 @@
                         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
                             <div>
                                 <h4 class="text-base font-extrabold text-ikea-blue">二、職位資訊與招募溝通 <span class="block sm:inline text-xs font-semibold text-gray-500 sm:ml-1.5">Job Information &amp; Recruitment Communication</span></h4>
-                                <p class="text-xs text-gray-500 mt-1">請依實際招募溝通與面試感受勾選（1 非常不同意 ～ 5 非常同意）</p>
+                                <!-- <p class="text-xs text-gray-500 mt-1">請依實際招募溝通與面試感受勾選（1 非常不同意 ～ 5 非常同意）</p> -->
                             </div>
                             <div class="text-xs font-bold text-ikea-blue bg-ikea-blueLight px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 self-start lg:self-center">
                                 1 非常不同意 <span class="text-[10px] font-normal text-gray-500">Strongly Disagree</span>
@@ -373,14 +373,14 @@
         ];
 
         const DEPARTMENTS_BY_TYPE = {
-            STORE: ['銷售部 Sales', '餐廳 IFB (IKEA Food)', '顧客關係部 CR', '物流部 In-store Logistics', '顧客支援中心 CSC', '設計部 Com&In', '分店辦公室 Store Office'],
-            SO: ['People & Culture', 'IT', 'Digital & Data', 'Marketing', 'Sales', 'Com&In', 'Customer Fulfilment', 'Sustainability', 'IKEA Food', 'Finance / Business Nav.'],
-            FFC: ['進貨與上架作業 Inbound', '揀貨與出貨作業 Outbound', '庫存與品質管理 Inventory & QA', '設備維護與廠務 Facility', '物流行政與支援 Admin']
+            STORE: ['銷售部 Sales', '後勤物流部 LOG ', '顧客關係部 CR', '餐飲部 F&B', '設計部 C&I', '人才與文化部 P&C', '訂購取貨中心 PUOP', ' 企業業務部 IB', '營運管理部 BN'],
+            SO: ['財務暨行政管理部Finance', '人才與文化部 P&C', '資訊管理部IT', '開發暨工程管理部PED', '市場行銷部Marketing', '銷售部Sales', '宜家餐飲總部 IKEA Food', '顧客配送暨服務部CFF', '室內設計暨服務部CC&I', '顧客體驗部 CE', '數位暨數據部 D&D', '永續發展部 Sustainability'],
+            FFC: ['營運支援 OS', '庫存管理 3S', '供應鏈營運GF', '人才與文化部 P&C']
         };
 
         const JOB_LEVELS = ['非管理職', '管理職'];
         const EMP_TYPES = ['全職', '兼職', '實習'];
-        const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
+        const INTERVIEW_FORMATS = ['面對面', '視訊面試'];
 
         const DEFAULT_COPY = {
             mainTitle: 'IKEA Taiwan 求職者體驗問卷調查',
@@ -470,8 +470,8 @@
                         "type": "radio",
                         "text": "你是採用甚麼方式進行面試？ (Which kind of interview have you conducted?)",
                         "options": [
-                                "面對面面試 Face to face interview",
-                                "視訊面試 TEAMS interview",
+                                "面對面面試  In-person Interview",
+                                "視訊面試  Online interview",
                                 "兩者皆是 Both"
                         ],
                         "required": true
@@ -934,8 +934,8 @@
                         '實習': 'Internship'
                     },
                     format: {
-                        '面對面': 'In-person',
-                        '視訊 TEAMS': 'Video (Teams)'
+                        '面對面': 'In-person Interview',
+                        '視訊面試': 'Online interview'
                     }
                 };
                 const pillSub = (PILL_SUB_MAP[stateKey] && PILL_SUB_MAP[stateKey][item]) || '';
