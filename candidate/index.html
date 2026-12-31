@@ -390,12 +390,28 @@
         
         const PART2_COMM_QUESTIONS = [
             { id: 'comm_1', type: 'likert', required: true, text: '在招募廣告中，我獲得清楚面試的 1.工作內容與職位要求\n(The job advertisement clearly explained the job responsibilities and requirements.)' },
-            { id: 'comm_2a', type: 'likert', required: true, text: '透過人才與文化部的電話、Email 或簡訊，我能清楚了解：A. 面試時間與安排\n(The People & Culture team clearly communicated Interview Schedule and Arrangements via phone, email or text message.)' },
-            { id: 'comm_2b', type: 'likert', required: true, text: '透過人才與文化部的電話、Email 或簡訊，我能清楚了解：B. 面試方式與相關資訊\n(The People & Culture team clearly communicated Interview Format and Details via phone, email or text message.)' },
-            { id: 'comm_2c', type: 'likert', required: true, text: '透過人才與文化部的電話、Email 或簡訊，我能清楚了解：C. 工作內容與職位要求\n(The People & Culture team clearly communicated Job Responsibilities and Requirements via phone, email or text message.)' },
-            { id: 'comm_3a', type: 'likert', required: true, text: '在面試過程中，我能清楚了解：A. 工作內容與職位要求\n(Job Responsibilities and Requirements were clearly explained during my interview.)' },
-            { id: 'comm_3b', type: 'likert', required: true, text: '在面試過程中，我能清楚了解：B. IKEA 價值觀\n(IKEA Culture & Value were clearly explained during my interview.)' },
-            { id: 'comm_3c', type: 'likert', required: true, text: '在面試過程中，我能清楚了解：C. 面試後的下一步安排與預計時程\n(Next Steps and Expected Timeline After the Interview were clearly explained during my interview.)' }
+            {
+                id: 'comm_2',
+                type: 'likert_group',
+                required: true,
+                text: '透過人才與文化部的電話、Email 或簡訊，我能清楚了解：\n(The People & Culture team clearly communicated the following information via phone, email or text message.)',
+                subItems: [
+                    { key: 'a', id: 'comm_2a', label: 'A. 面試時間與安排', sub: 'Interview Schedule and Arrangements' },
+                    { key: 'b', id: 'comm_2b', label: 'B. 面試方式與相關資訊', sub: 'Interview Format and Details' },
+                    { key: 'c', id: 'comm_2c', label: 'C. 工作內容與職位要求', sub: 'Job Responsibilities and Requirements' }
+                ]
+            },
+            {
+                id: 'comm_3',
+                type: 'likert_group',
+                required: true,
+                text: '在面試過程中，我能清楚了解：\n(The following information was clearly explained during my interview.)',
+                subItems: [
+                    { key: 'a', id: 'comm_3a', label: 'A. 工作內容與職位要求', sub: 'Job Responsibilities and Requirements' },
+                    { key: 'b', id: 'comm_3b', label: 'B. IKEA 價值觀', sub: 'IKEA Culture & Value' },
+                    { key: 'c', id: 'comm_3c', label: 'C. 面試後的下一步安排與預計時程', sub: 'Next Steps and Expected Timeline After the Interview' }
+                ]
+            }
         ];
 
         const DEFAULT_QUESTIONS = {
@@ -990,6 +1006,39 @@
                     });
                     rightWrap.appendChild(btns);
                     card.appendChild(rightWrap);
+                } else if (q.type === 'likert_group') {
+                    card.className = 'p-4 sm:p-5 rounded-xl bg-gray-50 border border-gray-200 space-y-3.5 transition';
+                    card.innerHTML = `<div class="text-ikea-text leading-snug">${numPrefix}${reqStar}${formatBilingualQuestionText(q.text)}</div>`;
+                    const subWrap = document.createElement('div');
+                    subWrap.className = 'space-y-2.5 pt-2 border-t border-gray-200/80';
+                    (q.subItems || []).forEach(sub => {
+                        const row = document.createElement('div');
+                        row.id = `q-sub-${sub.id}`;
+                        row.className = 'p-3 rounded-lg bg-white border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-2.5 transition';
+                        row.innerHTML = `<div class="md:w-3/5 leading-snug"><span class="text-sm font-bold text-ikea-text">${esc(sub.label)}</span><span class="block text-[11px] text-gray-500 mt-0.5">${esc(sub.sub || '')}</span></div>`;
+                        const btns = document.createElement('div');
+                        btns.className = 'flex items-center gap-1.5 sm:gap-2 md:w-2/5 md:justify-end';
+                        [1, 2, 3, 4, 5].forEach(score => {
+                            const isSel = runtimeState.answers.dynamic[sub.id] === score;
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = isSel
+                                ? 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl border-2 border-ikea-blue bg-ikea-blue text-ikea-yellow font-black text-base shadow-2xs scale-105 transition cursor-pointer'
+                                : 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-gray-300 bg-white hover:border-ikea-blue text-gray-700 font-bold text-sm transition cursor-pointer';
+                            btn.textContent = score;
+                            btn.addEventListener('click', () => {
+                                runtimeState.answers.dynamic[sub.id] = score;
+                                row.classList.remove('error-ring');
+                                card.classList.remove('error-ring');
+                                renderDynamicQuestionList(containerId, questions);
+                                updateProgress();
+                            });
+                            btns.appendChild(btn);
+                        });
+                        row.appendChild(btns);
+                        subWrap.appendChild(row);
+                    });
+                    card.appendChild(subWrap);
                 } else if (q.type === 'radio') {
                     card.innerHTML = `<p class="text-sm font-bold text-ikea-text">${numPrefix}${reqStar}${formatBilingualQuestionText(q.text)}</p>`;
                     const grid = document.createElement('div');
@@ -1123,6 +1172,13 @@
         }
 
         function isDynamicQuestionAnswered(q) {
+            if (q.type === 'likert_group') {
+                const subs = q.subItems || [];
+                return subs.every(s => {
+                    const v = runtimeState.answers.dynamic[s.id];
+                    return v !== undefined && v !== null && v !== '';
+                });
+            }
             const val = runtimeState.answers.dynamic[q.id];
             if (q.type === 'khs_conditional') return Boolean(val && val.choice);
             if (q.type === 'checkbox') return Array.isArray(val) && val.length > 0;
@@ -1177,6 +1233,14 @@
                         card.classList.add('error-ring');
                         if (!firstErrorEl) firstErrorEl = card;
                     }
+                    if (q.type === 'likert_group') {
+                        (q.subItems || []).forEach(sub => {
+                            const v = runtimeState.answers.dynamic[sub.id];
+                            if (v === undefined || v === null || v === '') {
+                                document.getElementById(`q-sub-${sub.id}`)?.classList.add('error-ring');
+                            }
+                        });
+                    }
                 }
             });
 
@@ -1191,6 +1255,16 @@
 
             const detailParts = [];
             [...storeQs, ...commonQs, ...PART2_COMM_QUESTIONS].forEach(q => {
+                if (q.type === 'likert_group') {
+                    const prefix = q.id === 'comm_2' ? '二-2' : '二-3';
+                    (q.subItems || []).forEach(sub => {
+                        const sv = runtimeState.answers.dynamic[sub.id];
+                        if (sv !== undefined && sv !== null && sv !== '') {
+                            detailParts.push(`${prefix} ${sub.label}: ${sv}分`);
+                        }
+                    });
+                    return;
+                }
                 const val = runtimeState.answers.dynamic[q.id];
                 if (!val) return;
                 const shortTitle = q.text.slice(0, 14);

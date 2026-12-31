@@ -19,6 +19,7 @@
             }
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body class="bg-ikea-bg text-gray-900 min-h-screen flex flex-col">
     <header class="bg-ikea-blue text-white sticky top-0 z-30 shadow">
@@ -904,6 +905,101 @@
             a.download = `ikea_survey_per_question_${currentUserProfile.role}_${Date.now()}.csv`;
             a.click();
         }
+
+        function exportGroupedExcel() {
+            const commonItems = (questionBank && Array.isArray(questionBank.COMMON) && questionBank.COMMON.length)
+                ? questionBank.COMMON.filter(q => q && q.id)
+                : (typeof DEFAULT_QUESTION_BANK !== 'undefined' && Array.isArray(DEFAULT_QUESTION_BANK.COMMON) ? DEFAULT_QUESTION_BANK.COMMON : []);
+
+            const groups = [
+                { title: '二、職位資訊與招募溝通｜1. 招募廣告清楚說明工作內容與職位要求', subs: [{ label: '1', id: 'comm_1' }] },
+                {
+                    title: '二、職位資訊與招募溝通｜2. 透過人才與文化部的電話、Email 或簡訊，我能清楚了解',
+                    subs: [
+                        { label: 'A', id: 'comm_2a' },
+                        { label: 'B', id: 'comm_2b' },
+                        { label: 'C', id: 'comm_2c' }
+                    ]
+                },
+                {
+                    title: '二、職位資訊與招募溝通｜3. 在面試過程中，我能清楚了解',
+                    subs: [
+                        { label: 'A', id: 'comm_3a' },
+                        { label: 'B', id: 'comm_3b' },
+                        { label: 'C', id: 'comm_3c' }
+                    ]
+                }
+            ];
+
+            const baseHeaders = ['日期', '姓名', '據點代碼', '據點名稱', '部門', '職級 / 僱用', '管道', '面試方式', '均分'];
+            const row0 = [...baseHeaders.map(h => h), ...commonItems.map(q => q.text || q.id)];
+            const row1 = [...baseHeaders.map(() => ''), ...commonItems.map(() => '')];
+            const merges = [];
+
+            baseHeaders.forEach((_, idx) => {
+                merges.push({ s: { r: 0, c: idx }, e: { r: 1, c: idx } });
+            });
+            commonItems.forEach((_, idx) => {
+                const col = baseHeaders.length + idx;
+                merges.push({ s: { r: 0, c: col }, e: { r: 1, c: col } });
+            });
+
+            let colCursor = row0.length;
+            groups.forEach(g => {
+                const startCol = colCursor;
+                g.subs.forEach(sub => {
+                    row0.push(g.title);
+                    row1.push(sub.label);
+                    colCursor++;
+                });
+                const endCol = colCursor - 1;
+                if (endCol > startCol) {
+                    merges.push({ s: { r: 0, c: startCol }, e: { r: 0, c: endCol } });
+                }
+            });
+
+            const dataRows = currentRows.map(r => {
+                const raw = r.rawAnswers || {};
+                const base = [
+                    toDateStr(r) || r.time || '',
+                    r.candidateName || '',
+                    r.storeCode || '',
+                    r.storeName || '',
+                    r.department || '',
+                    r.roleInfo || '',
+                    r.channel || '',
+                    r.format || '',
+                    r.commonAvg || ''
+                ];
+                const cVals = commonItems.map(q => formatAnswerValue(raw[q.id] !== undefined ? raw[q.id] : r[q.id]));
+                const gVals = [];
+                groups.forEach(g => {
+                    g.subs.forEach(sub => {
+                        const v = raw[sub.id] !== undefined ? raw[sub.id] : r[sub.id];
+                        gVals.push(formatAnswerValue(v));
+                    });
+                });
+                return [...base, ...cVals, ...gVals];
+            });
+
+            const aoa = [row0, row1, ...dataRows];
+            if (typeof XLSX !== 'undefined' && XLSX.utils) {
+                const ws = XLSX.utils.aoa_to_sheet(aoa);
+                ws['!merges'] = merges;
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, '問卷明細');
+                XLSX.writeFile(wb, `ikea_survey_grouped_${currentUserProfile.role}_${Date.now()}.xlsx`);
+            } else {
+                const lines = aoa.map(row => row.map(v => `"${String(v ?? '').replaceAll('"', '""')}"`).join(','));
+                const blob = new Blob(['﻿' + lines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `ikea_survey_grouped_${currentUserProfile.role}_${Date.now()}.csv`;
+                a.click();
+            }
+        }
+
 
         function esc(s) {
             return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
