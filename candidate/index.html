@@ -468,7 +468,7 @@
                         "id": "q_platform",
                         "type": "checkbox",
                         "text": "你是從哪個管道看到招募訊息？",
-                        "options": ["1111", "104/打工探吉", "50+", "SO主辦實習或參訪或招募會", "Store自行參加校園或外部招募會或店內招募會", "內部員工轉調", "回任員工", "店內招募看板", "員工介紹"],
+                        "options": ["1111", "104/打工探吉", "校園招募會", "就業博覽會", "政府招募專案", "員工介紹"],
                         "required": true
                 },
                 {
@@ -780,7 +780,7 @@
             if (privacyEl) {
                 const zhPrivacy = String(DEFAULT_COPY.privacyNotice || '').replace(/^※\s*隱私聲明[:：]\s*/, '');
                 const enPrivacy = DEFAULT_COPY.privacyNoticeEn || '';
-                privacyEl.innerHTML = `<p class="font-bold">※ 隱私聲明 · Privacy Notice</p>` +
+                privacyEl.innerHTML = `<p class="font-bold">※ 隱私聲明<br><span class="text-xs font-semibold text-emerald-800">Privacy Notice</span></p>` +
                     `<p class="mt-0.5">${esc(zhPrivacy)}</p>` +
                     (enPrivacy ? `<p class="text-xs text-emerald-700/90 mt-0.5 font-normal">${esc(enPrivacy)}</p>` : '');
             }
