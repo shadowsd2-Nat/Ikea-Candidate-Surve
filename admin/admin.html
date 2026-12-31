@@ -641,11 +641,20 @@
             renderPerQuestionTable();
         }
 
+        const PART2_COMM_QUESTIONS = [
+            { id: 'comm_1', text: '二-1. 招募廣告清楚說明工作內容與職位要求' },
+            { id: 'comm_2a', text: '二-2A. P&C聯繫清楚了解：面試時間與安排' },
+            { id: 'comm_2b', text: '二-2B. P&C聯繫清楚了解：面試方式與相關資訊' },
+            { id: 'comm_2c', text: '二-2C. P&C聯繫清楚了解：工作內容與職位要求' },
+            { id: 'comm_3a', text: '二-3A. 面試中清楚了解：工作內容與職位要求' },
+            { id: 'comm_3b', text: '二-3B. 面試中清楚了解：IKEA 價值觀' },
+            { id: 'comm_3c', text: '二-3C. 面試中清楚了解：面試後下一步安排與預計時程' }
+        ];
         function getCommonQuestionItems() {
-            const list = (questionBank && Array.isArray(questionBank.COMMON) && questionBank.COMMON.length)
-                ? questionBank.COMMON
-                : (typeof DEFAULT_QUESTION_BANK !== 'undefined' && Array.isArray(DEFAULT_QUESTION_BANK.COMMON) ? DEFAULT_QUESTION_BANK.COMMON : []);
-            return list.filter(q => q && q.id);
+            const list = (Array.isArray(questionBank?.COMMON) && questionBank.COMMON.length) ? questionBank.COMMON : [];
+            const existIds = new Set(list.map(x => x.id));
+            const extras = PART2_COMM_QUESTIONS.filter(x => !existIds.has(x.id));
+            return [...list, ...extras];
         }
 
         function extractQuestionKeys(rows) {
@@ -695,6 +704,7 @@
                 return `
                     <tr>
                         <td class="p-3 text-xs">${esc(toDateStr(r) || r.time || '')}</td>
+                        <td class="p-3 font-bold whitespace-nowrap">${esc(r.candidateName || '-')}</td>
                         <td class="p-3 font-bold">${esc(r.storeName || r.storeCode)} (${esc(r.storeCode)})</td>
                         <td class="p-3">${esc(r.department || '')}</td>
                         <td class="p-3 text-xs">${esc(r.roleInfo || '')}</td>
@@ -869,12 +879,13 @@
             const qItems = getCommonQuestionItems();
             const qKeys = qItems.map(q => q.id);
             const qHeaders = qItems.map(q => q.text || q.id);
-            const headers = ['日期', '據點代碼', '據點名稱', '部門', '職級 / 僱用', '管道', '面試方式', '均分', ...qHeaders];
+            const headers = ['日期', '姓名', '據點代碼', '據點名稱', '部門', '職級 / 僱用', '管道', '面試方式', '均分', ...qHeaders];
             const lines = [headers.map(h => `"${String(h).replaceAll('"', '""')}"`).join(',')];
             currentRows.forEach(r => {
                 const raw = r.rawAnswers || {};
                 const base = [
                     toDateStr(r) || r.time || '',
+                    r.candidateName || '',
                     r.storeCode || '',
                     r.storeName || '',
                     r.department || '',
