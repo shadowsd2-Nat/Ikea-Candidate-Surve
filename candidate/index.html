@@ -350,7 +350,7 @@
             FFC: ['進貨與上架作業 Inbound', '揀貨與出貨作業 Outbound', '庫存與品質管理 Inventory & QA', '設備維護與廠務 Facility', '物流行政與支援 Admin']
         };
 
-        const JOB_LEVELS = ['Co-worker / Specialist / Assistant', 'Team Leader / Leader', 'Shopkeeper / Manager', 'Leadership Team'];
+        const JOB_LEVELS = ['非管理職', '管理職'];
         const EMP_TYPES = ['全職', '兼職', '實習'];
         const INTERVIEW_FORMATS = ['面對面', '視訊 TEAMS'];
 
@@ -498,10 +498,8 @@
                         "type": "radio",
                         "text": "你申請的職位類型 (Job Grade you applied)",
                         "options": [
-                                "Team Leader (Store) / Leader (Service Office)",
-                                "Co-worker/ Specialist/ Assistant",
-                                "Shopkeeper/Manager",
-                                "Leadership Team (Director/Dept. Head)"
+                                "非管理職 Non-manager",
+                                "管理職 Manager "                        
                         ],
                         "required": true
                 },
